@@ -29,13 +29,13 @@ class Trie{
             ~Trie() {}
             void clear() {}
 
-            //copy safety
+            //copy safety   
             Trie(const Trie&) = delete; Trie& operator=(const Trie&) = delete; 
             
             TermId getOrCreate(const std::string& word) {}
             TermId find(const std::string& word) const {}
             const std::string& getWord(TermId id) const {}
-
+            int size() const {}
     };
 
 #endif
