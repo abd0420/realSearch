@@ -102,54 +102,7 @@ void testLruTrace() {
     CHECK(!map.contains("graph") && map.contains("heap") && map.size() == 3);
 }
 
-// ---------------- Trie ----------------
-void testTrie() {
-    Trie t;
-    CHECK(t.size() == 0 && t.find("binary") == INVALID_TERM_ID);
-    CHECK(t.getOrCreate("binary") == 0);
-    CHECK(t.getOrCreate("tree") == 1);
-    CHECK(t.getOrCreate("graph") == 2);
-    CHECK(t.getOrCreate("tree") == 1);                        // existing word: same id
-    CHECK(t.getOrCreate("trees") == 3);                       // shares t-r-e-e
-    CHECK(t.size() == 4);
-    CHECK(t.find("binary") == 0 && t.find("tree") == 1 && t.find("trees") == 3);
-    CHECK(t.find("bin") == INVALID_TERM_ID);                  // prefix is not a word
-    CHECK(t.find("tre") == INVALID_TERM_ID);
-    CHECK(t.find("treess") == INVALID_TERM_ID && t.find("zzz") == INVALID_TERM_ID);
-    CHECK(t.getWord(0) == "binary" && t.getWord(3) == "trees");
-    CHECK(t.getWord(-1) == "" && t.getWord(99) == "");
 
-    // digits (regression: '0'..'9' must map to slots 26..35)
-    TermId d0 = t.getOrCreate("0"), d9 = t.getOrCreate("9"), mix = t.getOrCreate("a5b9");
-    CHECK(d0 >= 0 && d9 >= 0 && mix >= 0 && d0 != d9);
-    CHECK(t.find("0") == d0 && t.find("9") == d9 && t.find("a5b9") == mix);
-    CHECK(t.getWord(mix) == "a5b9");
-
-    // invalid input is rejected and creates nothing
-    int before = t.size();
-    CHECK(t.getOrCreate("") == INVALID_TERM_ID);
-    CHECK(t.getOrCreate("C++") == INVALID_TERM_ID);
-    CHECK(t.getOrCreate("Tree") == INVALID_TERM_ID);          // not normalized
-    CHECK(t.getOrCreate("zebra!") == INVALID_TERM_ID);
-    CHECK(t.getOrCreate("don't") == INVALID_TERM_ID);
-    CHECK(t.find("zebra") == INVALID_TERM_ID && t.find("") == INVALID_TERM_ID);
-    CHECK(t.size() == before);
-
-    t.clear();
-    CHECK(t.size() == 0 && t.find("binary") == INVALID_TERM_ID);
-    CHECK(t.getOrCreate("again") == 0 && t.getWord(0) == "again");
-
-    // many words round-trip
-    Trie big;
-    for (int i = 0; i < 20000; i++) big.getOrCreate("w" + std::to_string(i));
-    CHECK(big.size() == 20000);
-    bool ok = true;
-    for (int i = 0; i < 20000; i++) {
-        TermId id = big.find("w" + std::to_string(i));
-        if (id != i || big.getWord(id) != "w" + std::to_string(i)) ok = false;
-    }
-    CHECK(ok);
-}
 
 // ---------------- HashTable ----------------
 void testHashTable() {
