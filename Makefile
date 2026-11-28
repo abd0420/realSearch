@@ -1,30 +1,40 @@
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude
 SAN      = -fsanitize=address,undefined
-HEADERS  = $(wildcard include/*/*.h)
+
+# Headers in include/ and every subfolder (include/ds, include/core, include/parser, ...)
+HEADERS  = $(wildcard include/*.h) $(wildcard include/*/*.h)
+
+# main.cpp + every .cpp inside a subfolder of src/ (src/core, src/query, ...).
+# Nobody has to edit this file when they add a new .cpp or .h.
+SRCS     = src/main.cpp $(wildcard src/*/*.cpp)
+
+# Every tests/test_*.cpp is its own test program (also picked up automatically).
+TEST_NAMES = $(patsubst tests/%.cpp,%,$(wildcard tests/test_*.cpp))
+
+.PHONY: all test clean $(TEST_NAMES)
 
 all: realSearch
 
-realSearch: src/main.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp
+realSearch: $(SRCS) $(HEADERS)
+	$(CXX) $(CXXFLAGS) -o $@ $(SRCS)
 
-test_structures: tests/test_structures.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -o $@ tests/test_structures.cpp
+# build/<test> (normal) and build/<test>_san (AddressSanitizer + UBSan)
+build/%_san: tests/%.cpp $(HEADERS)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) $(SAN) -o $@ $<
 
-test_structures_san: tests/test_structures.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(SAN) -o $@ tests/test_structures.cpp
+build/%: tests/%.cpp $(HEADERS)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) -o $@ $<
 
-test_sorting: tests/test_sorting.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) -o $@ tests/test_sorting.cpp
+# make test_parser        -> build and run just that test (normal + sanitizer)
+$(TEST_NAMES): %: build/% build/%_san
+	./build/$@
+	./build/$@_san
 
-test_sorting_san: tests/test_sorting.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(SAN) -o $@ tests/test_sorting.cpp
-
-test: test_structures test_structures_san test_sorting test_sorting_san
-	./test_structures
-	./test_structures_san
-	./test_sorting
-	./test_sorting_san
+# make test               -> every test
+test: $(TEST_NAMES)
 
 clean:
-	rm -f realSearch test_structures test_structures_san test_sorting test_sorting_san
+	rm -rf build realSearch
