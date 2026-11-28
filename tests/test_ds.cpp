@@ -4,6 +4,7 @@
 #include <cassert>
 #include "ds/Queue.h"
 #include "ds/LinkedList.h"
+#include "ds/Stack.h"
 
 
 int main() {
@@ -48,6 +49,46 @@ int main() {
     assert(hitList.size() == 0);
     assert(hitList.getHead() == nullptr);
 
+    // STACK
+    Stack<std::string> opStack;
+    assert(opStack.isEmpty());
+    assert(opStack.size() == 0);
+
+    // Test underflow exception on empty stack
+    bool threwUnderflow = false;
+    try {
+        opStack.pop();
+    } catch (const std::underflow_error&) {
+        threwUnderflow = true;
+    }
+    assert(threwUnderflow);
+
+    // Push multiple items and verify LIFO order
+    opStack.push("AND");
+    opStack.push("OR");
+    opStack.push("(");
+
+    assert(!opStack.isEmpty());
+    assert(opStack.size() == 3);
+    assert(opStack.getTop() == "(");
+
+    opStack.pop();
+    assert(opStack.getTop() == "OR");
+    assert(opStack.size() == 2);
+
+    // Mutate top via non-const reference
+    opStack.getTop() = "NOT";
+    assert(opStack.getTop() == "NOT");
+
+    // Clear and verify reuse
+    opStack.clear();
+    assert(opStack.isEmpty());
+    assert(opStack.size() == 0);
+
+    opStack.push("DONE");
+    assert(opStack.size() == 1 && opStack.getTop() == "DONE");
+
+
 
     // ---------------- Trie ----------------
     // 3. Trie Tests
@@ -85,7 +126,7 @@ int main() {
     assert(t.getOrCreate("again") == 0 && t.getWord(0) == "again");
 
 
-    std::cout << "[PASS] Queue<T>, LinkedList<T> and Trie passed all tests!\n";
+    std::cout << "[PASS] passed all tests!\n";
     return 0;
 
 }
