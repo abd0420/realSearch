@@ -1,6 +1,7 @@
 #ifndef SORTING_H
 #define SORTING_H
 
+#include <string>
 #include <vector>
 #include "core/Types.h"
 
@@ -54,6 +55,34 @@ inline vector<Result> getTopK(vector<Result> candidates, int k) {
     mergeSortResults(candidates);
     if (static_cast<size_t>(k) < candidates.size()) candidates.resize(k);
     return candidates;
+}
+
+// ---- sorting strings (used by the Indexer so DocIds are the same on every run) ----
+
+inline void mergeStringRanges(vector<string>& v, vector<string>& tmp, int lo, int mid, int hi) {
+    int i = lo, j = mid, k = lo;
+    while (i < mid && j < hi) {
+        if (v[j] < v[i]) tmp[k++] = v[j++];
+        else             tmp[k++] = v[i++];
+    }
+    while (i < mid) tmp[k++] = v[i++];
+    while (j < hi)  tmp[k++] = v[j++];
+    for (int t = lo; t < hi; t++) v[t] = tmp[t];
+}
+
+inline void mergeSortStringRange(vector<string>& v, vector<string>& tmp, int lo, int hi) {
+    if (hi - lo < 2) return;
+    int mid = lo + (hi - lo) / 2;
+    mergeSortStringRange(v, tmp, lo, mid);
+    mergeSortStringRange(v, tmp, mid, hi);
+    mergeStringRanges(v, tmp, lo, mid, hi);
+}
+
+// Ascending (byte-wise) order. O(M log M) comparisons.
+inline void mergeSortStrings(vector<string>& v) {
+    if (v.size() < 2) return;
+    vector<string> scratch(v.size());
+    mergeSortStringRange(v, scratch, 0, static_cast<int>(v.size()));
 }
 
 #endif

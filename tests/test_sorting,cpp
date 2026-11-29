@@ -1,23 +1,26 @@
+#include <algorithm>
 #include <iostream>
 #include <vector>
 #include "algo/Sorting.h"
 
+using namespace std;
+
 static int failures = 0;
 #define CHECK(cond) do { if (!(cond)) { failures++; \
-    std::cout << "FAIL line " << __LINE__ << ": " #cond "\n"; } } while (0)
+    cout << "FAIL line " << __LINE__ << ": " #cond "\n"; } } while (0)
 
 static Result R(DocId d, double s) { Result r; r.doc = d; r.score = s; return r; }
 
-static bool isSorted(const std::vector<Result>& v) {
+static bool isSorted(const vector<Result>& v) {
     for (size_t i = 1; i < v.size(); i++)
         if (resultComesBefore(v[i], v[i - 1])) return false;
     return true;
 }
 
 // Docs are 0..n-1, so a permutation check is: every doc appears once with its original score.
-static bool samePermutation(const std::vector<Result>& before, const std::vector<Result>& after) {
+static bool samePermutation(const vector<Result>& before, const vector<Result>& after) {
     if (before.size() != after.size()) return false;
-    std::vector<int> seen(before.size(), 0);
+    vector<int> seen(before.size(), 0);
     for (size_t i = 0; i < after.size(); i++) {
         DocId d = after[i].doc;
         if (d < 0 || d >= static_cast<int>(before.size()) || seen[d]) return false;
@@ -38,49 +41,66 @@ int main() {
     CHECK(!resultComesBefore(R(2, 0.5), R(2, 0.5)));     // equal is not "before"
 
     // hand-checked small case
-    std::vector<Result> a;
+    vector<Result> a;
     a.push_back(R(0, 0.81)); a.push_back(R(1, 0.0)); a.push_back(R(2, 0.405)); a.push_back(R(3, 0.81));
     mergeSortResults(a);
     CHECK(a.size() == 4 && a[0].doc == 0 && a[1].doc == 3 && a[2].doc == 2 && a[3].doc == 1);
 
     // empty and single
-    std::vector<Result> e; mergeSortResults(e); CHECK(e.empty());
-    std::vector<Result> one(1, R(7, 1.5)); mergeSortResults(one); CHECK(one.size() == 1 && one[0].doc == 7);
+    vector<Result> e; mergeSortResults(e); CHECK(e.empty());
+    vector<Result> one(1, R(7, 1.5)); mergeSortResults(one); CHECK(one.size() == 1 && one[0].doc == 7);
 
     // all equal scores -> ordered by DocId
-    std::vector<Result> same;
+    vector<Result> same;
     for (int d = 9; d >= 0; d--) same.push_back(R(d, 2.0));
     mergeSortResults(same);
     bool byDoc = true; for (int i = 0; i < 10; i++) if (same[i].doc != i) byDoc = false;
     CHECK(byDoc);
 
     // already sorted and reverse sorted
-    std::vector<Result> up, down;
+    vector<Result> up, down;
     for (int d = 0; d < 1000; d++) { up.push_back(R(d, 1000 - d)); down.push_back(R(d, d)); }
-    std::vector<Result> up0 = up, down0 = down;
+    vector<Result> up0 = up, down0 = down;
     mergeSortResults(up); mergeSortResults(down);
     CHECK(isSorted(up) && samePermutation(up0, up));
     CHECK(isSorted(down) && samePermutation(down0, down) && down[0].doc == 999);
 
     // 100,000 random results with many ties
-    std::vector<Result> big;
+    vector<Result> big;
     for (int d = 0; d < 100000; d++) big.push_back(R(d, (nextRand() % 50) / 10.0));
-    std::vector<Result> big0 = big;
+    vector<Result> big0 = big;
     mergeSortResults(big);
     CHECK(isSorted(big) && samePermutation(big0, big));
 
     // getTopK
-    std::vector<Result> c;
+    vector<Result> c;
     for (int d = 0; d < 10; d++) c.push_back(R(d, d * 1.0));
-    std::vector<Result> top3 = getTopK(c, 3);
+    vector<Result> top3 = getTopK(c, 3);
     CHECK(top3.size() == 3 && top3[0].doc == 9 && top3[1].doc == 8 && top3[2].doc == 7);
     CHECK(c.size() == 10 && c[0].doc == 0);                   // caller's vector unchanged
     CHECK(getTopK(c, 0).empty() && getTopK(c, -4).empty());
     CHECK(getTopK(c, 10).size() == 10 && getTopK(c, 1000).size() == 10);
-    CHECK(getTopK(std::vector<Result>(), 5).empty());
-    std::vector<Result> topBig = getTopK(big0, 10);
+    CHECK(getTopK(vector<Result>(), 5).empty());
+    vector<Result> topBig = getTopK(big0, 10);
     CHECK(topBig.size() == 10 && isSorted(topBig) && topBig[0].score == 4.9);
 
-    std::cout << (failures == 0 ? "All sorting tests passed.\n" : "Some sorting checks FAILED.\n");
+
+    // ---- mergeSortStrings (checked against std::sort, which is only a test oracle) ----
+    vector<string> s1; mergeSortStrings(s1); CHECK(s1.empty());
+    vector<string> s2(1, "x"); mergeSortStrings(s2); CHECK(s2.size() == 1 && s2[0] == "x");
+    vector<string> s3;
+    s3.push_back("dataset/trees.html"); s3.push_back("dataset/Graphs.html"); s3.push_back("dataset/sub/a.html");
+    s3.push_back("dataset/sorting.html"); s3.push_back("dataset/graphs.html"); s3.push_back("dataset/sorting.html");
+    s3.push_back("");
+    vector<string> s3expected = s3; sort(s3expected.begin(), s3expected.end());
+    mergeSortStrings(s3);
+    CHECK(s3 == s3expected && s3[0] == "");
+    vector<string> s4;
+    for (int d = 0; d < 20000; d++) s4.push_back("p" + to_string(nextRand() % 5000) + ".html");
+    vector<string> s4expected = s4; sort(s4expected.begin(), s4expected.end());
+    mergeSortStrings(s4);
+    CHECK(s4 == s4expected);
+
+    cout << (failures == 0 ? "All sorting tests passed.\n" : "Some sorting checks FAILED.\n");
     return failures == 0 ? 0 : 1;
 }
