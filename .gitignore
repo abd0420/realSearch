@@ -1,4 +1,5 @@
 build/
 *.exe
 *.o
-.vscode/s
+.vscode/
+dataset/
