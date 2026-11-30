@@ -5,9 +5,9 @@
 #include <vector>
 #include "core/Types.h"
 #include "ds/Trie.h"
-#include "ds/InvertedIndex.h"
 #include "ds/Graph.h"
 #include "ds/HashTable.h"
+#include "ds/InvertedIndex.h"
 
 using namespace std;
 

@@ -1,7 +1,7 @@
 #include "engine/Ranker.h"
 
 #include <cmath>
-#include "algo/Sorting.h"
+#include "algo/sorting.h"
 
 using namespace std;
 

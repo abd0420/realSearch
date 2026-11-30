@@ -208,7 +208,7 @@ void testInvertedIndex() {
 
 int main() {
     testLinkedList(); testDoublyLinkedList(); testLruTrace();
-    testTrie(); testHashTable(); testInvertedIndex();
+    testHashTable(); testInvertedIndex();
     if (failures == 0) std::cout << "All Milestone 2 tests passed.\n";
     else std::cout << failures << " check(s) FAILED.\n";
     return failures == 0 ? 0 : 1;

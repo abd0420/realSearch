@@ -1,11 +1,11 @@
 #include "engine/Indexer.h"
-
 #include <chrono>
 #include <filesystem>
 #include <iostream>
-#include "algo/Sorting.h"
+#include "algo/sorting.h"
 #include "core/Tokenizer.h"
-#include "parser/HtmlParser.h"
+#include "engine/parser/HtmlParser.h"
+#include "ds/InvertedIndex.h"
 
 using namespace std;
 namespace fs = filesystem;

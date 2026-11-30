@@ -2,7 +2,8 @@
 #include <fstream>
 #include <iostream>
 #include "engine/Indexer.h"
-#include "parser/HtmlParser.h"
+#include "engine/parser/HtmlParser.h"
+#include "ds/InvertedIndex.h"
 
 using namespace std;
 namespace fs = filesystem;
