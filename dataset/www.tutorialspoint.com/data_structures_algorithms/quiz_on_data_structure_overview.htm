@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>Quiz on Data Structures Overview</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="keywords" content="Quiz Time, data structures, overview of data structures, types of data structures, data organization, programming data structures">
+<meta name="description" content="Quiz on Data Structures Overview - Explore the fundamentals of data structures, their types, and applications in programming. Understand how to efficiently organize and manage data.">
+<!-- Open Graph Meta Tags for Social Sharing -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quiz on Data Structures Overview">
+<meta property="og:description" content="Quiz on Data Structures Overview - Discover the essential concepts of data structures and learn how they are used to manage and organize data effectively.">
+<meta property="og:url" content="https://www.tutorialspoint.com/data_structures_algorithms/quiz_on_data_structure_overview.htm">
+<meta property="og:image" content="https://www.tutorialspoint.com/images/tp_logo_436.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="436">
+<meta property="og:image:height" content="228">
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quiz on Data Structures Overview">
+<meta name="twitter:description" content="Quiz on Data Structures Overview - Learn about the various types of data structures and their significance in programming for efficient data management.">
+<meta name="twitter:image" content="https://www.tutorialspoint.com/images/tp_logo_436.png">
+<!-- Favicon -->
+<link rel="icon" href="https://www.tutorialspoint.com/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.tutorialspoint.com/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.tutorialspoint.com/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.tutorialspoint.com/images/favicon-16x16.png">
+<link rel="canonical" href="quiz_on_data_structure_overview.htm">
+<link rel="stylesheet" href="https://www.tutorialspoint.com/jobs/styles.css?v=73.N" media="screen, print">
+<script src="https://cdn.adapex.io/hb/aaw.tutorialspoint.js" async></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="tp-topbar">
+        <div class="tp-topbar-inner-page">
+            <div class="tp-topbar-left">
+                <a href="https://www.tutorialspoint.com/" class="tp-topbar-link"><i class="fa-sharp fa-light fa-house"></i><span>Home</span></a>
+                <a href="https://www.tutorialspoint.com/whiteboard.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-chalkboard"></i><span>Whiteboard</span></a>
+                <a href="https://www.tutorialspoint.com/online_graphing_calculator.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-calculator"></i><span>Graphing Calculator</span></a>
+                <a href="https://www.tutorialspoint.com/codingground.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-code"></i><span>Online Compilers</span></a>
+                <a href="https://www.tutorialspoint.com/articles/index.php" class="tp-topbar-link"><i class="fa-sharp fa-light fa-pen-to-square"></i><span>Articles</span></a>
+                <a href="https://www.tutorialspoint.com/online_dev_tools.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-gear"></i><span>Tools</span></a>
+            </div>
+            <div class="tp-topbar-right">
+                <a href="https://www.facebook.com/tutorialspointindia" class="tp-social-link tp-social-fb" title="Facebook" rel="nofollow" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/tutorialspoint" class="tp-social-link tp-social-x" title="X" rel="nofollow" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" class="tp-social-link tp-social-yt" title="YouTube" rel="nofollow" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/company/tutorialspoint/" class="tp-social-link tp-social-li" title="LinkedIn" rel="nofollow" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/tutorialspoint_/" class="tp-social-link tp-social-ig" title="Instagram" rel="nofollow" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="tp-header">
+        <div class="tp-header-inner-page">
+            <div class="tp-header-left">
+                <a href="https://www.tutorialspoint.com" title="Tutorials point">
+                    <svg class="tp-logo-desktop" xmlns="http://www.w3.org/2000/svg" width="226" height="42" viewBox="0 0 226 42" fill="none"><path d="M76.2136 13.8408V27.7576H72.3845V26.1045C71.3229 27.3193 69.7701 27.9689 68.0642 27.9689C64.5731 27.9689 62.1172 26.0042 62.1172 21.7103V13.8461H66.1523V21.1135C66.1523 23.4426 67.1874 24.4778 68.9726 24.4778C70.7577 24.4778 72.1785 23.2895 72.1785 20.7279V13.8461H76.2136V13.8408Z" fill="#40A944"/><path d="M89.1484 20.7959C89.1484 16.6077 92.3807 13.6289 96.8066 13.6289C101.233 13.6289 104.438 16.6024 104.438 20.7959C104.438 24.9894 101.233 27.9629 96.8066 27.9629C92.3807 27.9629 89.1484 24.9894 89.1484 20.7959ZM100.351 20.7959C100.351 18.3928 98.8242 16.9404 96.8066 16.9404C94.7891 16.9404 93.2363 18.3876 93.2363 20.7959C93.2363 23.2043 94.7891 24.6514 96.8066 24.6514C98.8242 24.6514 100.351 23.2043 100.351 20.7959Z" fill="#40A944"/><path d="M115.28 13.6348V17.3582C114.942 17.3318 114.683 17.3054 114.377 17.3054C112.153 17.3054 110.68 18.5202 110.68 21.1873V27.7575H106.645V13.8407H110.5V15.6787C111.482 14.3319 113.141 13.6348 115.285 13.6348H115.28Z" fill="#40A944"/><path d="M117.695 13.8408H121.73V27.7576H117.695V13.8408Z" fill="#40A944"/><path d="M139.119 13.8402V27.757H135.263V26.1514C134.255 27.3661 132.781 27.9629 130.917 27.9629C126.987 27.9629 123.961 25.169 123.961 20.7959C123.961 16.4228 126.987 13.6289 130.917 13.6289C132.623 13.6289 134.07 14.1729 135.079 15.3084V13.8349H139.114L139.119 13.8402ZM135.163 20.7959C135.163 18.3928 133.61 16.9404 131.619 16.9404C129.628 16.9404 128.049 18.3876 128.049 20.7959C128.049 23.2043 129.602 24.6514 131.619 24.6514C133.637 24.6514 135.163 23.2043 135.163 20.7959Z" fill="#40A944"/><path d="M146.402 8.5625H142.367V27.7555H146.402V8.5625Z" fill="#40A944"/><path d="M149.141 26.4622L150.487 23.5679C151.729 24.3707 153.619 24.9147 155.325 24.9147C157.19 24.9147 157.887 24.4235 157.887 23.6471C157.887 21.3708 149.479 23.7 149.479 18.1385C149.479 15.4978 151.861 13.6387 155.917 13.6387C157.829 13.6387 159.952 14.077 161.272 14.8534L159.925 17.7266C158.552 16.9502 157.184 16.6914 155.917 16.6914C154.105 16.6914 153.329 17.2618 153.329 17.9854C153.329 20.3673 161.737 18.0646 161.737 23.5468C161.737 26.1347 159.334 27.9674 155.167 27.9674C152.811 27.9674 150.435 27.3231 149.141 26.4675V26.4622Z" fill="#40A944"/><path d="M178.226 20.9541C178.226 25.0948 175.332 27.8835 171.45 27.8835C169.279 27.8835 167.415 26.9539 166.279 25.1952V32.7742H164.441V14.1515H166.2V16.8398C167.315 15.0283 169.2 14.0459 171.45 14.0459C175.332 14.0459 178.226 16.8398 178.226 20.9541ZM176.388 20.9541C176.388 17.8011 174.191 15.6515 171.318 15.6515C168.445 15.6515 166.248 17.7958 166.248 20.9541C166.248 24.1125 168.418 26.2568 171.318 26.2568C174.218 26.2568 176.388 24.1336 176.388 20.9541Z" fill="#000"/><path d="M180.129 20.9541C180.129 16.919 183.076 14.0459 187.058 14.0459C191.041 14.0459 193.966 16.919 193.966 20.9541C193.966 24.9892 191.046 27.8835 187.058 27.8835C183.071 27.8835 180.129 24.9892 180.129 20.9541ZM192.102 20.9541C192.102 17.7747 189.953 15.6515 187.058 15.6515C184.164 15.6515 181.988 17.7747 181.988 20.9541C181.988 24.1336 184.159 26.2568 187.058 26.2568C189.958 26.2568 192.102 24.1336 192.102 20.9541Z" fill="#000"/><path d="M196.754 14.1523H198.592V27.7575H196.754V14.1523Z" fill="#000"/><path d="M215.288 19.8661V27.7567H213.45V20.051C213.45 17.1778 211.95 15.7043 209.362 15.7043C206.442 15.7043 204.604 17.5159 204.604 20.6161V27.7567H202.766V14.1515H204.524V16.6602C205.507 15.0071 207.345 14.0459 209.695 14.0459C213.006 14.0459 215.283 15.9578 215.283 19.8661H215.288Z" fill="#000"/><path d="M59.3346 24.2389C58.8699 24.5769 58.2731 24.7565 57.6815 24.7565C56.5935 24.7565 55.9756 24.1122 55.9756 22.9185V17.2568H59.4139V14.1512H55.9756V10.2852L51.9405 11.2411V14.1512H50.2188V17.2568H51.9405V22.9714C51.9405 26.2829 53.8313 27.9624 57.1375 27.9624C58.3523 27.9624 59.567 27.6772 60.3962 27.0804L59.3346 24.2336V24.2389Z" fill="#40A944"/><path d="M87.2878 24.2389C86.823 24.5769 86.2262 24.7565 85.6347 24.7565C84.5467 24.7565 83.9287 24.1122 83.9287 22.9185V17.2568H87.367V14.1512H83.9287V10.2852L79.8936 11.2411V14.1512H78.1719V17.2568H79.8936V22.9714C79.8936 26.2829 81.7844 27.9624 85.0907 27.9624C86.3054 27.9624 87.5202 27.6772 88.3494 27.0804L87.2878 24.2336V24.2389Z" fill="#40A944"/><path d="M119.713 11.8222C120.827 11.8222 121.73 10.9189 121.73 9.80465C121.73 8.69039 120.827 7.78711 119.713 7.78711C118.599 7.78711 117.695 8.69039 117.695 9.80465C117.695 10.9189 118.599 11.8222 119.713 11.8222Z" fill="#40A944"/><path d="M197.674 11.8222C198.788 11.8222 199.691 10.9189 199.691 9.80465C199.691 8.69039 198.788 7.78711 197.674 7.78711C196.56 7.78711 195.656 8.69039 195.656 9.80465C195.656 10.9189 196.56 11.8222 197.674 11.8222Z" fill="#40A944"/><path d="M225.15 25.6071C224.633 26.0719 223.909 26.3043 223.133 26.3043C221.606 26.3043 220.803 25.4223 220.803 23.822V15.699H224.918V14.1462H220.803V10.2168L218.965 11.1728V14.1462H217.043V15.699H218.965V23.9223C218.965 26.4311 220.386 27.8782 222.948 27.8782C224.009 27.8782 225.097 27.5666 225.794 26.9222L225.15 25.6019V25.6071Z" fill="#000"/><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                    <svg class="tp-logo-mobile" xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none"><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                </a>
+                <button class="al-panel-toggle" onclick="document.getElementById('alPanel').classList.toggle('open');document.getElementById('alPanelOverlay').classList.toggle('open')" title="Categories">
+                    <i class="fa-sharp fa-light fa-bars"></i>
+                </button>
+                <div class="tp-categories-wrapper">
+                    <button class="tp-categories-btn" onclick="toggleCategoriesDropdown()"><i class="fa-sharp fa-light fa-grid-2"></i><span>Categories</span><i class="fa-sharp fa-light fa-chevron-down"></i></button>
+                    <div class="tp-categories-dropdown category-menu-adjustment" id="categoriesDropdown">
+                        <button class="tp-categories-close" onclick="closeCategoriesDropdown()"><i class="fa-sharp fa-light fa-xmark"></i></button>
+                        <div class="tp-categories-header-title"><h2>Explore <span>Categories</span></h2><p>Find the perfect tutorial for your learning journey</p></div>
+                        <div class="tp-categories-grid">
+                            <a href="https://www.tutorialspoint.com/python_technologies_tutorials.htm" class="tp-cat-link">Python Technologies</a><a href="https://www.tutorialspoint.com/database_tutorials.htm" class="tp-cat-link">Databases</a><a href="https://www.tutorialspoint.com/computer_programming_tutorials.htm" class="tp-cat-link">Computer Programming</a><a href="https://www.tutorialspoint.com/web_development_tutorials.htm" class="tp-cat-link">Web Development</a><a href="https://www.tutorialspoint.com/java_technology_tutorials.htm" class="tp-cat-link">Java Technologies</a><a href="https://www.tutorialspoint.com/computer_science_tutorials.htm" class="tp-cat-link">Computer Science</a><a href="https://www.tutorialspoint.com/mobile_development_tutorials.htm" class="tp-cat-link">Mobile Development</a><a href="https://www.tutorialspoint.com/big_data_tutorials.htm" class="tp-cat-link">Big Data &amp; Analytics</a><a href="https://www.tutorialspoint.com/microsoft_technologies_tutorials.htm" class="tp-cat-link">Microsoft Technologies</a><a href="https://www.tutorialspoint.com/devops_tutorials.htm" class="tp-cat-link">DevOps</a><a href="https://www.tutorialspoint.com/latest_technologies.htm" class="tp-cat-link">Latest Technologies</a><a href="https://www.tutorialspoint.com/machine_learning_tutorials.htm" class="tp-cat-link">Machine Learning</a><a href="https://www.tutorialspoint.com/digital_marketing_tutorials.htm" class="tp-cat-link">Digital Marketing</a><a href="https://www.tutorialspoint.com/software_quality_tutorials.htm" class="tp-cat-link">Software Quality</a><a href="https://www.tutorialspoint.com/management_tutorials.htm" class="tp-cat-link">Management Tutorials</a><a href="https://www.tutorialspoint.com/top-categories.htm" class="tp-cat-link-all"><i class="fa-sharp fa-light fa-grid-2"></i> View All Categories</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-header-right">
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/tutorialslibrary.htm"><i class="fa-sharp fa-light fa-books" style="margin-right:6px;"></i> Tutorials</a>
+                <a class="tp-nav-link" href="https://market.tutorialspoint.com/index.asp"><i class="fa-sharp fa-light fa-circle-play" style="margin-right:6px;color:#ff0000;"></i> Courses</a>
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/jobs/index.htm" style="display:flex!important"><i class="fa-sharp fa-light fa-briefcase" style="margin-right:6px;"></i> Jobs</a>
+                <a class="tp-login-btn" href="https://market.tutorialspoint.com/login.jsp">Login</a>
+            </div>
+        </div>
+    </header>
+    <script>
+    function toggleCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.toggle('active');}
+    function closeCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.remove('active');}
+    document.addEventListener('click',function(e){var dd=document.getElementById('categoriesDropdown');var btn=document.querySelector('.tp-categories-btn');if(dd&&dd.classList.contains('active')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('active');}});
+    </script>
+
+<main class="al-main">
+<div class="tp-header-inner-page al-main-inner">
+<div class="articles-layout-row">
+
+<!-- LEFT PANEL: Tutorial TOC -->
+<div class="al-panel-overlay" id="alPanelOverlay" onclick="document.getElementById('alPanel').classList.remove('open');this.classList.remove('open')"></div>
+<div class="al-panel" id="alPanel">
+    <div class="al-panel-header">
+        <button class="al-panel-close" onclick="document.getElementById('alPanel').classList.remove('open');document.getElementById('alPanelOverlay').classList.remove('open')"><i class="fa-sharp fa-light fa-xmark"></i></button>
+    </div>
+    <script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+tex2jax: { inlineMath: [["$","$"],["\\(","\\)"]] },
+"HTML-CSS": {
+linebreaks: { automatic: true, width: "container" }          
+}
+});
+</script>
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<div class="mini-logo">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/data-structure-mini-logo.jpg" alt="Data Structures &amp; Algorithms Tutorial" />
+</div>
+<ul class="toc chapters">
+<li><a href="index.htm">DSA - Home</a></li>
+<li><a href="data_structure_overview.htm">DSA - Overview</a></li>
+<li><a href="data_structure_environment.htm">DSA - Environment Setup</a></li>
+<li><a href="algorithms_basics.htm">DSA - Algorithms Basics</a></li>
+<li><a href="asymptotic_analysis.htm">DSA - Asymptotic Analysis</a></li>
+<li class="heading">Data Structures</li>
+<li><a href="data_structures_basics.htm">DSA - Data Structure Basics</a></li>
+<li><a href="data_structures_and_types.htm">DSA - Data Structures and Types</a></li>
+<li><a href="array_data_structure.htm">DSA - Array Data Structure</a></li>
+<li><a href="skip_list_data_structure.htm">DSA - Skip List Data Structure</a></li>
+<li class="heading">Linked Lists</a></li>
+<li><a href="linked_list_algorithms.htm">DSA - Linked List Data Structure</a></li>
+<li><a href="doubly_linked_list_algorithm.htm">DSA - Doubly Linked List Data Structure</a></li>
+<li><a href="circular_linked_list_algorithm.htm">DSA - Circular Linked List Data Structure</a></li>
+<li class="heading">Stack &amp; Queue</li>
+<li><a href="stack_algorithm.htm">DSA - Stack Data Structure</a></li>
+<li><a href="expression_parsing.htm">DSA - Expression Parsing</a></li>
+<li><a href="dsa_queue.htm">DSA - Queue Data Structure</a></li>
+<li><a href="circular_queue_data_structure.htm">DSA - Circular Queue Data Structure</a></li>
+<li><a href="priority_queue.htm">DSA - Priority Queue Data Structure</a></li>
+<li><a href="deque_data_structure.htm">DSA - Deque Data Structure</a></li>
+<li class="heading">Searching Algorithms</li>
+<li><a href="searching_algorithms.htm">DSA - Searching Algorithms</a></li>
+<li><a href="linear_search_algorithm.htm">DSA - Linear Search Algorithm</a></li>
+<li><a href="binary_search_algorithm.htm">DSA - Binary Search Algorithm</a></li>
+<li><a href="interpolation_search_algorithm.htm">DSA - Interpolation Search</a></li>
+<li><a href="jump_search_algorithm.htm">DSA - Jump Search Algorithm</a></li>
+<li><a href="exponential_search.htm">DSA - Exponential Search</a></li>
+<li><a href="fibonacci_search.htm">DSA - Fibonacci Search</a></li>
+<li><a href="sublist_search.htm">DSA - Sublist Search</a></li>
+<li><a href="hash_data_structure.htm">DSA - Hash Table</a></li>
+<li class="heading">Sorting Algorithms</li>
+<li><a href="sorting_algorithms.htm">DSA - Sorting Algorithms</a></li>
+<li><a href="bubble_sort_algorithm.htm">DSA - Bubble Sort Algorithm</a></li>
+<li><a href="insertion_sort_algorithm.htm">DSA - Insertion Sort Algorithm</a></li>
+<li><a href="selection_sort_algorithm.htm">DSA - Selection Sort Algorithm</a></li>
+<li><a href="merge_sort_algorithm.htm">DSA - Merge Sort Algorithm</a></li>
+<li><a href="shell_sort_algorithm.htm">DSA - Shell Sort Algorithm</a></li>
+<li><a href="heap_sort_algorithm.htm">DSA - Heap Sort Algorithm</a></li>
+<li><a href="bucket_sort_algorithm.htm">DSA - Bucket Sort Algorithm</a></li>
+<li><a href="counting_sort_algorithm.htm">DSA - Counting Sort Algorithm</a></li>
+<li><a href="radix_sort_algorithm.htm">DSA - Radix Sort Algorithm</a></li>
+<li><a href="quick_sort_algorithm.htm">DSA - Quick Sort Algorithm</a></li>
+<li class="heading">Matrices Data Structure</li>
+<li><a href="matrices_in_data_structures.htm">DSA - Matrices Data Structure</a></li>
+<li><a href="lup_decomposition_in_matrices.htm">DSA - Lup Decomposition In Matrices</a></li>
+<li><a href="lu_decomposition_in_matrices.htm">DSA - Lu Decomposition In Matrices</a></li>
+<li class="heading">Graph Data Structure</li>
+<li><a href="graph_data_structure.htm">DSA - Graph Data Structure</a></li>
+<li><a href="depth_first_traversal.htm">DSA - Depth First Traversal</a></li>
+<li><a href="breadth_first_traversal.htm">DSA - Breadth First Traversal</a></li>
+<li><a href="spanning_tree.htm">DSA - Spanning Tree</a></li>
+<li><a href="topological_sorting.htm">DSA - Topological Sorting</a></li>
+<li><a href="strongly_connected_components.htm">DSA - Strongly Connected Components</a></li>
+<li><a href="biconnected_components.htm">DSA - Biconnected Components</a></li>
+<li><a href="augmenting_path_algorithm.htm">DSA - Augmenting Path</a></li>
+<li><a href="network_flow_problems.htm">DSA - Network Flow Problems</a></li>
+<li><a href="flow_networks.htm">DSA - Flow Networks In Data Structures</a></li>
+<li><a href="edmonds_blossom_algorithm.htm">DSA - Edmonds Blossom Algorithm</a></li>
+<li><a href="maxflow_mincut_theorem.htm">DSA - Maxflow Mincut Theorem</a></li>
+<li class="heading">Tree Data Structure</li>
+<li><a href="tree_data_structure.htm">DSA - Tree Data Structure</a></li>
+<li><a href="tree_traversal.htm">DSA - Tree Traversal</a></li>
+<li><a href="binary_search_tree.htm">DSA - Binary Search Tree</a></li>
+<li><a href="avl_tree_algorithm.htm">DSA - AVL Tree</a></li>
+<li><a href="red_black_trees.htm">DSA - Red Black Trees</a></li>
+<li><a href="b_trees.htm">DSA - B Trees</a></li>
+<li><a href="b_plus_trees.htm">DSA - B+ Trees</a></li>
+<li><a href="splay_trees.htm">DSA - Splay Trees</a></li>
+<li><a href="range_queries.htm">DSA - Range Queries</a></li>
+<li><a href="segment_trees.htm">DSA - Segment Trees</a></li>
+<li><a href="fenwick_tree.htm">DSA - Fenwick Tree</a></li>
+<li><a href="fusion_tree.htm">DSA - Fusion Tree</a></li>
+<li><a href="hashed_array_tree.htm">DSA - Hashed Array Tree</a></li>
+<li><a href="k_ary_tree.htm">DSA - K-Ary Tree</a></li>
+<li><a href="k_d_trees.htm">DSA - Kd Trees</a></li>
+<li><a href="priority_search_tree.htm">DSA - Priority Search Tree Data Structure</a></li> 
+<li class="heading">Recursion</li>
+<li><a href="recursion_basics.htm">DSA - Recursion Algorithms</a></li>
+<li><a href="tower_of_hanoi.htm">DSA - Tower of Hanoi Using Recursion</a></li>
+<li><a href="fibonacci_series.htm">DSA - Fibonacci Series Using Recursion</a></li>
+<li class="heading">Divide and Conquer</li>
+<li><a href="divide_and_conquer.htm">DSA - Divide and Conquer</a></li>
+<li><a href="max_min_problem.htm">DSA - Max-Min Problem</a></li>
+<li><a href="strassens_matrix_multiplication_algorithm.htm">DSA - Strassen's Matrix Multiplication</a></li>
+<li><a href="karatsuba_algorithm.htm">DSA - Karatsuba Algorithm</a></li>
+<li class="heading">Greedy Algorithms</li>
+<li><a href="greedy_algorithms.htm">DSA - Greedy Algorithms</a></li>
+<li><a href="travelling_salesman_problem.htm">DSA - Travelling Salesman Problem (Greedy Approach)</a></li>
+<li><a href="prims_spanning_tree_algorithm.htm">DSA - Prim's Minimal Spanning Tree</a></li>
+<li><a href="kruskals_spanning_tree_algorithm.htm">DSA - Kruskal's Minimal Spanning Tree</a></li>
+<li><a href="dijkstras_shortest_path_algorithm.htm">DSA - Dijkstra's Shortest Path Algorithm</a></li>
+<li><a href="map_colouring_algorithm.htm">DSA - Map Colouring Algorithm</a></li>
+<li><a href="fractional_knapsack_problem.htm">DSA - Fractional Knapsack Problem</a></li>
+<li><a href="job_sequencing_with_deadline.htm">DSA - Job Sequencing with Deadline</a></li>
+<li><a href="optimal_merge_pattern_algorithm.htm">DSA - Optimal Merge Pattern Algorithm</a></li>
+<li class="heading">Dynamic Programming</li>
+<li><a href="dynamic_programming.htm">DSA - Dynamic Programming</a></li>
+<li><a href="matrix_chain_multiplication.htm">DSA - Matrix Chain Multiplication</a></li>
+<li><a href="floyd_warshall_algorithm.htm">DSA - Floyd Warshall Algorithm</a></li>
+<li><a href="01_knapsack_problem.htm">DSA - 0-1 Knapsack Problem</a></li>
+<li><a href="longest_common_subsequence.htm">DSA - Longest Common Sub-sequence Algorithm</a></li>
+<li><a href="travelling_salesman_problem_dynamic_programming.htm">DSA - Travelling Salesman Problem (Dynamic Approach)</a></li>
+<li class="heading">Hashing</li>
+<li><a href="hashing_data_structure.htm">DSA - Hashing Data Structure</a></li>
+<li><a href="collision_in_hashing.htm">DSA - Collision In Hashing</a></li>
+<li class="heading">Disjoint Set</li>
+<li><a href="disjoint_set.htm">DSA - Disjoint Set</a></li>
+<li><a href="path_compression_union_by_rank.htm">DSA - Path Compression And Union By Rank</a></li>
+<li class="heading">Heap</li>
+<li><a href="heap_data_structure.htm">DSA - Heap Data Structure</a></li>
+<li><a href="binary_heaps.htm">DSA - Binary Heap</a></li>
+<li><a href="binomial_heap.htm">DSA - Binomial Heap</a></li>
+<li><a href="fibonacci_heap.htm">DSA - Fibonacci Heap</a></li>
+<li class="heading">Tries Data Structure</li>
+<li><a href="tries.htm">DSA - Tries</a></li>
+<li><a href="standard_tries.htm">DSA - Standard Tries</a></li>
+<li><a href="compressed_tries.htm">DSA - Compressed Tries</a></li>
+<li><a href="suffix_tries.htm">DSA - Suffix Tries</a></li>
+<li class="heading">Treaps</li>
+<li><a href="treaps.htm">DSA - Treaps Data Structure</a></li>
+<li class="heading">Bit Mask</li>
+<li><a href="bit_mask_in_data_structures.htm">DSA - Bit Mask In Data Structures </a></li>
+<li class="heading">Bloom Filter</li>
+<li><a href="bloom_filter_data_structure.htm">DSA - Bloom Filter Data Structure</a></li>
+<li class="heading">Approximation Algorithms</li>
+<li><a href="dsa_approximation_algorithms.htm">DSA - Approximation Algorithms</a></li>
+<li><a href="vertex_cover_algorithm.htm">DSA - Vertex Cover Algorithm</a></li>
+<li><a href="dsa_set_cover_problem.htm">DSA - Set Cover Problem</a></li>
+<li><a href="dsa_travelling_salesman_approximation_algorithm.htm">DSA - Travelling Salesman Problem (Approximation Approach)</a></li>
+<li class="heading">Randomized Algorithms</li>
+<li><a href="dsa_randomized_algorithms.htm">DSA - Randomized Algorithms</a></li>
+<li><a href="dsa_randomized_quick_sort_algorithm.htm">DSA - Randomized Quick Sort Algorithm</a></li>
+<li><a href="dsa_kargers_minimum_cut_algorithm.htm">DSA - Karger’s Minimum Cut Algorithm</a></li>
+<li><a href="dsa_fisher_yates_shuffle_algorithm.htm">DSA - Fisher-Yates Shuffle Algorithm</a></li>
+<li class="heading">Miscellaneous</li>
+<li><a href="infix_to_postfix.htm">DSA - Infix to Postfix</a></li>
+<li><a href="bellmon_ford_shortest_path.htm">DSA - Bellmon Ford Shortest Path</a></li>
+<li><a href="maximum_bipartite_matching.htm">DSA - Maximum Bipartite Matching</a></li>
+<li class="heading">DSA Useful Resources</li>
+<li><a href="data_structures_algorithms_questions_answers.htm">DSA - Questions and Answers</a></li>
+<li><a href="selection_sort_interview_questions.htm">DSA - Selection Sort Interview Questions</a></li>
+<li><a href="merge_sort_interview_questions.htm">DSA - Merge Sort Interview Questions</a></li>
+<li><a href="insertion_sort_interview_questions.htm">DSA - Insertion Sort Interview Questions</a></li>
+<li><a href="heap_sort_interview_questions.htm">DSA - Heap Sort Interview Questions</a></li>
+<li><a href="bubble_sort_interview_questions.htm">DSA - Bubble Sort Interview Questions</a></li>
+<li><a href="bucket_sort_interview_questions_and_answers.htm">DSA - Bucket Sort Interview Questions</a></li>
+<li><a href="radix_sort_interview_questions_and_answers.htm">DSA - Radix Sort Interview Questions</a></li>
+<li><a href="cycle_sort_interview_questions_and_answers.htm">DSA - Cycle Sort Interview Questions</a></li>
+<li><a href="dsa_quick_guide.htm">DSA - Quick Guide</a></li>
+<li><a href="dsa_useful_resources.htm">DSA - Useful Resources</a></li>
+<li><a href="dsa_discussion.htm">DSA - Discussion</a></li>
+</ul>
+    <div class="al-reading-header"><svg class="svg-inline--fa fa-book-open-reader" style="color: #6366f1;" aria-hidden="true" focusable="false" data-prefix="fasdl" data-icon="book-open-reader" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><g class="fa-duotone-group"><path class="fa-secondary" fill="currentColor" d="M32 224.5l0 208.1c68.5 2.7 124.2 13.5 164.4 24.5c17.5 4.8 32.1 9.6 43.6 13.7L240 268l-2.9-2.2c-.2-.1-.5-.3-1.1-.7c-1.3-.8-3.7-2.2-7.4-4c-7.3-3.6-19.6-9-37.9-14.5C158.6 237 107.5 226.8 32 224.5zM192 96a64 64 0 1 0 128 0A64 64 0 1 0 192 96zm80 172l0 202.9c11.5-4.2 26.1-9 43.6-13.7c40.3-11 96-21.8 164.4-24.5l0-208.1c-75.5 2.3-126.6 12.5-158.8 22.2c-18.3 5.5-30.6 10.8-37.9 14.5c-3.7 1.8-6.1 3.2-7.4 4c-.6 .3-.9 .6-1.1 .7L272 268z"></path><path class="fa-primary" fill="currentColor" d="M256 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm0 160A96 96 0 1 0 256 0a96 96 0 1 0 0 192zm0 48s-56.8-42.6-224-47.5c-10.2-.3-20.9-.5-32-.5l0 32L0 432l0 32c160 0 256 48 256 48s96-48 256-48l0-32 0-208 0-32c-11.1 0-21.8 .2-32 .5C312.8 197.4 256 240 256 240zm224-15.5l0 208.1c-68.5 2.7-124.2 13.5-164.4 24.5c-17.5 4.8-32.1 9.6-43.6 13.7L272 268l2.9-2.2c.2-.1 .5-.3 1.1-.7c1.3-.8 3.7-2.2 7.4-4c7.3-3.6 19.6-9 37.9-14.5c32.2-9.7 83.3-19.9 158.8-22.2zM240 470.9c-11.5-4.2-26.1-9-43.6-13.7c-40.3-11-96-21.8-164.4-24.5l0-208.1c75.5 2.3 126.6 12.5 158.8 22.2c18.3 5.5 30.6 10.8 37.9 14.5c3.7 1.8 6.1 3.2 7.4 4c.6 .3 .9 .6 1.1 .7L240 268l0 202.9z"></path></g></svg> Selected Reading</div>
+    <ul class="al-reading-list">
+        <li><a href="https://www.tutorialspoint.com/upsc_ias_exams.htm">UPSC IAS Exams Notes</a></li>
+        <li><a href="https://www.tutorialspoint.com/developers_best_practices/index.htm">Developer's Best Practices</a></li>
+        <li><a href="https://www.tutorialspoint.com/questions_and_answers.htm">Questions and Answers</a></li>
+        <li><a href="https://www.tutorialspoint.com/online-resume-builder.htm">Online Resume Builder</a></li>
+        <li><a href="https://www.tutorialspoint.com/hr_interview_questions/index.htm">HR Interview Questions</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_glossary.htm">Computer Glossary</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_whoiswho.htm">Who is Who</a></li>
+    </ul>
+</div>
+
+<!-- MIDDLE PANEL: Quiz Content -->
+<div class="al-content">
+    <div class="al-detail-card">
+
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;">
+            <a href="https://www.tutorialspoint.com/" style="color:#6366f1;text-decoration:none;">Home</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+            <a href="index.htm" style="color:#6366f1;text-decoration:none;">Data_structures_algorithms</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+            <span>Quiz on Data Structures Overview</span>
+        </nav>
+
+        <div class="al-detail-answer tutorial-content" id="mainContent">
+<h1>Quiz on Data Structures Overview</h1>
+<hr />
+   <div class="adp_top_ads" style="height:90px; overflow: hidden; display: block;width: 728px;">
+      <!-- TAGNAME: 728x90_Top -->
+      <div id='tutorialspointcom47470'></div>
+    </div>
+<hr>
+<div class="clearer"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+   .question {
+      font-weight: bold;
+   }
+   .options {
+      list-style: none;
+      padding: 0;
+   }
+   .options li {
+      margin-top:3px;
+      padding:3px;
+      padding-left:1px !important;
+   }
+   .options li::before {
+      content:none;
+      background-color:transparent !important;
+   }
+   .options li:hover {
+      background-color:#eee !important;
+   }
+   .answer-btn:hover {
+      background-color: #0056b3;
+   }
+   .result-container {
+      text-align: center;
+      margin-top: 20px;
+      display: none;
+   }
+   .result-text {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+   }
+   canvas { max-width: 300px; margin: auto; }
+   .review-btn.enabled { cursor: pointer; opacity: 1; }
+   .review-btn { cursor: not-allowed; opacity: 0.6; }
+   .review-btn.enabled { cursor: pointer; opacity: 1; }
+   .explanation { font-size: 16px; color: #555; margin-top: 5px; text-align: left; display: none; }
+   /* Styling for option items */
+   .option-item {
+       padding: 8px 15px;
+       margin-bottom: 8px;
+       border-radius: 4px;
+       cursor: pointer;
+       transition: background-color 0.2s;
+       position: relative;
+       list-style-type: none;
+   }
+
+   /* Hover effect */
+   .option-item:hover {
+       background-color: #f8f8f8;
+   }
+
+   /* Selected option styling - subtle border and slight background */
+   .option-item.selected {
+       background-color: #f0f0f0;
+       border: 1px solid #d9d9d9;
+   }
+
+/* Option label (A, B, C, D) styling */
+.option-label {
+    font-weight: bold;
+    margin-right: 10px;
+    min-width: 20px;
+    display: inline-block;
+}
+
+/* Option text styling */
+.option-text {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Explanation styling */
+.explanation {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 3px solid #42b983;
+}
+/* Add left padding to option labels */
+.option-item,
+li[id^="Q"] .options li {
+    padding-left: 5px !important; /* Increase this value for more padding */
+}
+
+/* If the options use a different structure with direct A, B, C labels */
+[class^="A."], [class^="B."], [class^="C."], [class^="D."],
+.options .option-label {
+    margin-left: 5px !important;
+    display: inline-block;
+}
+
+/* For specific layout in the image */
+.QA .options > li {
+    padding-left: 5px !important;
+    margin-bottom: 8px;
+}
+
+/* Quiz button styles for new template */
+.quiz-bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 12px 0;
+    border-top: 1px solid #e5e7eb;
+}
+.quiz-bottom-nav .al-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.quiz-bottom-nav .al-btn:hover {
+    background: #f3f4f6;
+}
+.quiz-bottom-nav .al-btn-submit {
+    background: #3b82f6;
+    color: #fff;
+    border-color: #3b82f6;
+}
+.quiz-bottom-nav .al-btn-submit:hover {
+    background: #2563eb;
+}
+.quiz-bottom-nav .al-btn-review {
+    background: #22c55e;
+    color: #fff;
+    border-color: #22c55e;
+}
+.quiz-bottom-nav .al-btn-review:hover {
+    background: #16a34a;
+}
+.quiz-bottom-nav .al-btn-review:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.quiz-bottom-nav .al-btn-review.enabled {
+    cursor: pointer;
+    opacity: 1;
+}
+/* Quiz feedback banners */
+.quiz-feedback-banner {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.quiz-feedback-correct {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+.quiz-feedback-wrong {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+.quiz-feedback-info {
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #bae6fd;
+}
+
+/* Quiz modal */
+.quiz-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+.quiz-modal-overlay.active { display: flex; }
+.quiz-modal {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 36px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    animation: quizModalIn 0.25s ease;
+}
+.quiz-modal-icon {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+}
+.quiz-modal h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 8px;
+}
+.quiz-modal p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 24px;
+    line-height: 1.5;
+}
+.quiz-modal-btn {
+    display: inline-block;
+    padding: 10px 36px;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.quiz-modal-btn:hover { background: #2563eb; }
+@keyframes quizModalIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+</style>
+<div id="quiz"></div>
+<!-- Result and Chart Section -->
+<div class="result-container">
+   <div class="result-text" id="result"></div>
+   <canvas id="resultChart"></canvas>
+</div>
+<!-- Buttons at the bottom -->
+<div class="quiz-bottom-nav">
+<button class="al-btn al-btn-print" id="print-page">
+    <i class="fa-sharp fa-light fa-print"></i> Print Page
+</button>
+<div style="display:flex;gap:8px;">
+    <button class="al-btn al-btn-submit" onclick="submitQuiz()">Submit</button>
+    <button class="al-btn al-btn-review review-btn" onclick="reviewQuiz()" disabled>Review</button>
+</div>
+</div>
+
+<!-- Quiz Modal -->
+<div class="quiz-modal-overlay" id="quizModal" onclick="if(event.target===this)closeQuizModal()">
+    <div class="quiz-modal">
+        <div class="quiz-modal-icon">&#9888;</div>
+        <h3 id="quizModalTitle">Hold on!</h3>
+        <p id="quizModalMsg"></p>
+        <button class="quiz-modal-btn" onclick="closeQuizModal()">OK</button>
+    </div>
+</div>
+
+        </div>
+        <div class="clear"></div>
+
+    <!-- Bottom Ads -->
+    <div class="bottom-library-ads" style="margin:16px auto 5px;text-align:center;">
+        <div class="google-bottom-ads" id="google-bottom-ads">
+            <div>Advertisements</div>
+                         <!-- TAGNAME: 750x300_Bottom_Ad -->
+             <div style="width:750px;height:400px;margin:0 auto;max-width:100%;"><div id='tutorialspointcom47468'></div></div>
+	     
+        </div>
+    </div>
+    </div><!-- /.al-detail-card -->
+</div>
+
+<!-- RIGHT PANEL: ADS -->
+<div class="al-right-panel">
+    <div class="data-sticky" id="google-right-ads">
+        <div class="google-right-ad" style="margin:0px auto!important;margin-top:5px;min-height:280px!important"><div data-aaad='true' data-aa-adunit='/22181265/tutorialspoint_right_sidebar_1'></div></div>
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div data-aaad='true' data-aa-adunit='/22181265/tutorialspoint_right_sidebar_2'></div></div>
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div data-aaad='true' data-aa-adunit='/22181265/tutorialspoint_right_sidebar_3'></div></div>
+    </div>
+</div>
+
+</div>
+</div>
+</main>
+
+<script>
+  const quizData = [{"question":"What is a data structure?","options":["A way to organize data","A type of algorithm","A programming language","A hardware component"],"answer":0,"explanation":"A data structure is a specialized format for organizing and storing data."},{"question":"Which of the following is NOT a type of data structure?","options":["Array","Tree","Queue","Function"],"answer":3,"explanation":"A function is not a data structure; it is a block of code designed to perform a specific task."},{"question":"What is the primary purpose of using data structures in programming?","options":["To use more memory","To improve efficiency","To create graphics","To write comments"],"answer":1,"explanation":"Data structures are used to organize data efficiently, which helps in optimizing the performance of algorithms."},{"question":"Which data structure uses LIFO (Last In First Out) principle?","options":["Queue","Stack","Array","Graph"],"answer":1,"explanation":"A stack follows the LIFO principle where the last element added is the first one to be removed."},{"question":"What is a Graph in terms of data structure?","options":["A collection of nodes and edges","A linear data structure","A type of tree","A sorting algorithm"],"answer":0,"explanation":"A graph is a data structure consisting of a set of nodes connected by edges."}];
+  function loadQuiz() {
+    const quizContainer = document.getElementById("quiz");
+    quizContainer.innerHTML = "";
+    quizData.forEach((q, index) => {
+
+       // Array of option labels (A, B, C, D, etc.)
+       const optionLabels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+       let optionsHTML = q.options.map((option, i) =>
+          `<li class="option-item">
+             <label>
+                <span class="option-label">${optionLabels[i]}.</span>
+                <input type="radio" name="q${index}" value="${i}" style="display:none;">
+                <span class="option-text">${option}</span>
+             </label>
+          </li>`
+       ).join("");
+
+       const qaDiv = document.createElement('div');
+       qaDiv.className = 'QA';
+       qaDiv.innerHTML = `
+          <div class="question">${index + 1}. ${q.question}</div>
+          <ul class="options">${optionsHTML}</ul>
+          <div class="explanation A" id="explanation${index}" style="display:none;"></div>
+          <div class="B">
+             <button type="button" class="btn btn-default btn-xsm" onclick="showQuizAnswer(${index})"><i class="icon icon-sort"></i><span>Show Answer</span></button>
+          </div>
+       `;
+
+       quizContainer.appendChild(qaDiv);
+
+       // Insert the ad div after the second question (index 1)
+      if (index === 1) {
+         // 1. Create the ad unit div
+         const adDiv = document.createElement('div');
+         adDiv.classList.add('inserted-div');
+         // 2. Create the Playstream script
+         const script = document.createElement('script');
+         script.async = true;
+         script.id = 'PS_67ebd889ca6f1325b65a5242';
+         script.type = 'text/javascript';
+         script.src = 'https://player.play-stream.tech/scripts/67ebd889ca6f1325b65a5242.min.js';
+         // 3. Append script to div, then div to the quiz container
+         adDiv.appendChild(script);
+         quizContainer.appendChild(adDiv);
+      }
+
+    });
+
+    // Add event listeners for clicking on option items (since radio buttons are hidden)
+    document.querySelectorAll('.option-item').forEach(item => {
+       item.addEventListener('click', function() {
+          // Get the radio input and question index
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio) {
+             // Clear previous selections in this question
+             const questionOptions = document.querySelectorAll(`input[name="${radio.name}"]`);
+             questionOptions.forEach(option => {
+                option.checked = false;
+                option.closest('li').classList.remove('selected');
+             });
+
+             // Select this option
+             radio.checked = true;
+             this.classList.add('selected');
+
+             // Mark as user selected
+             radio.setAttribute('data-user-selected', 'true');
+
+             // Get the question index from the radio button name
+             const questionIndex = radio.name.replace('q', '');
+
+             // Hide the explanation if it's visible (user is making a new selection)
+             const explanationDiv = document.getElementById(`explanation${questionIndex}`);
+             const buttonSpan = document.querySelector(`.B button[onclick="showQuizAnswer(${questionIndex})"] span`);
+
+             if (explanationDiv && explanationDiv.style.display === "block") {
+                explanationDiv.style.display = "none";
+                if (buttonSpan) {
+                   buttonSpan.textContent = "Show Answer";
+                }
+
+                // Remove highlight background from all options in this question
+                questionOptions.forEach(opt => {
+                   const optItem = opt.closest('li');
+                   if (optItem) {
+                      optItem.style.backgroundColor = "";
+                      optItem.style.borderLeft = "";
+                   }
+                });
+
+                // Remove feedback banner
+                const banner = explanationDiv.parentElement.querySelector('.quiz-feedback-banner');
+                if (banner) banner.remove();
+             }
+          }
+       });
+    });
+  }
+  function showQuizAnswer(index) {
+    const explanationDiv = document.getElementById(`explanation${index}`);
+    const buttonSpan = document.querySelector(`.B button[onclick="showQuizAnswer(${index})"] span`);
+
+    // Check if the explanation is already visible
+    if (explanationDiv.style.display === "block") {
+       // If visible, hide it and change button text to "Show Answer"
+       explanationDiv.style.display = "none";
+       if (buttonSpan) {
+          buttonSpan.textContent = "Show Answer";
+       }
+
+       // Remove all highlights from options
+       const allOptions = document.querySelectorAll(`input[name="q${index}"]`);
+       allOptions.forEach(option => {
+          const optionItem = option.closest('li');
+          if (optionItem) {
+             optionItem.style.backgroundColor = "";
+             optionItem.style.borderLeft = "";
+          }
+       });
+       // Remove feedback banner
+       const banner = explanationDiv.parentElement.querySelector('.quiz-feedback-banner');
+       if (banner) banner.remove();
+    } else {
+       // If hidden, show it and change button text to "Hide Answer"
+       const correctAnswerIndex = quizData[index].answer;
+       const optionLabels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+       const correctOptionLetter = optionLabels[correctAnswerIndex];
+
+       // Check if user selected an answer
+       const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+       let feedbackHTML = '';
+
+       if (selectedOption) {
+          const userAnswer = parseInt(selectedOption.value);
+          if (userAnswer === correctAnswerIndex) {
+             feedbackHTML = `<div class="quiz-feedback-banner quiz-feedback-correct"><i class="fa-sharp fa-light fa-circle-check"></i> Correct! Well done.</div>`;
+          } else {
+             const userLetter = optionLabels[userAnswer];
+             feedbackHTML = `<div class="quiz-feedback-banner quiz-feedback-wrong"><i class="fa-sharp fa-light fa-circle-xmark"></i> Incorrect. You selected (${userLetter}). The correct answer is (${correctOptionLetter}).</div>`;
+             // Highlight wrong answer
+             const wrongOption = selectedOption.closest('li');
+             if (wrongOption) {
+                wrongOption.style.backgroundColor = "#fee2e2";
+                wrongOption.style.borderLeft = "3px solid #ef4444";
+             }
+          }
+       } else {
+          feedbackHTML = `<div class="quiz-feedback-banner quiz-feedback-info"><i class="fa-sharp fa-light fa-circle-info"></i> You did not select any option.</div>`;
+       }
+
+       // Remove old banner if exists
+       const oldBanner = explanationDiv.parentElement.querySelector('.quiz-feedback-banner');
+       if (oldBanner) oldBanner.remove();
+
+       // Insert feedback banner before explanation
+       explanationDiv.insertAdjacentHTML('beforebegin', feedbackHTML);
+
+       explanationDiv.innerHTML = `<span style="color:green;"><b>Answer (${correctOptionLetter}):</b> ${quizData[index].options[correctAnswerIndex]}</span><br>${quizData[index].explanation}`;
+       explanationDiv.style.display = "block";
+       if (buttonSpan) {
+          buttonSpan.textContent = "Hide Answer";
+       }
+
+       // Highlight correct option in green
+       const correctRadio = document.querySelector(`input[name="q${index}"][value="${correctAnswerIndex}"]`);
+       if (correctRadio) {
+          const correctOption = correctRadio.closest('li');
+          if (correctOption) {
+             correctOption.style.backgroundColor = "#dcfce7";
+             correctOption.style.borderLeft = "3px solid #22c55e";
+          }
+       }
+    }
+  }
+
+  function submitQuiz() {
+    let score = 0, attempted = 0;
+    quizData.forEach((q, index) => {
+       // Since we've hidden the radio buttons, we need to check their state
+       const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+       if (selectedOption) {
+          attempted++;
+          if (parseInt(selectedOption.value) === q.answer) score++;
+       }
+    });
+    if (attempted < Math.ceil(quizData.length / 2)) {
+       showQuizModal(`Please attempt at least ${Math.ceil(quizData.length / 2)} questions before submitting.`);
+       return;
+    }
+    document.getElementById("result").innerText = `You scored ${score} out of ${quizData.length}!`;
+    document.querySelector(".review-btn").disabled = false;
+    document.querySelector(".review-btn").classList.add("enabled");
+    document.querySelector(".result-container").style.display = "block";
+
+    // Destroy any existing chart to prevent duplicate rendering
+    if (window.quizResultChart) {
+       window.quizResultChart.destroy();
+    }
+
+    // Create new chart and store reference
+    window.quizResultChart = new Chart(document.getElementById("resultChart"), {
+       type: 'pie',
+       data: {
+          labels: ["Correct", "Incorrect"],
+          datasets: [{
+             data: [score, quizData.length - score],
+             backgroundColor: ["#28a745", "#dc3545"]
+          }]
+       }
+    });
+  }
+
+  function reviewQuiz() {
+    quizData.forEach((q, index) => {
+       showQuizAnswer(index);
+    });
+
+    document.querySelector(".review-btn").disabled = true;
+  }
+
+  function showQuizModal(msg, title) {
+    document.getElementById('quizModalMsg').textContent = msg;
+    document.getElementById('quizModalTitle').textContent = title || 'Hold on!';
+    document.getElementById('quizModal').classList.add('active');
+  }
+  function closeQuizModal() {
+    document.getElementById('quizModal').classList.remove('active');
+  }
+
+  loadQuiz();
+
+</script>
+
+<!-- Footer -->
+<footer class="footer">
+    <ul class="footer__list container">
+        <li><a href="https://www.tutorialspoint.com/about/index.htm">ABOUT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_team.htm">OUR TEAM</a></li><li><a href="https://www.tutorialspoint.com/about/about_careers.htm">CAREERS</a></li><li><a href="https://www.tutorialspoint.com/job_search.php">JOBS</a></li><li><a href="https://www.tutorialspoint.com/about/contact_us.htm">CONTACT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_terms_of_use.htm">TERMS OF USE</a></li><li><a href="https://www.tutorialspoint.com/about/about_privacy.htm">PRIVACY POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/return_refund_policy.htm">REFUND POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/about_cookies.htm">COOKIES POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/faq.htm">FAQ'S</a></li>
+    </ul>
+    <div class="footer__socials container">
+        <img class="footer__logo" src="https://www.tutorialspoint.com/static/images/logo-footer.svg" alt="tutorials point logo">
+        <div class="footer__social-icons">
+            <a rel="nofollow" target="_blank" href="https://www.facebook.com/tutorialspointindia"><i class="fa-brands fa-facebook-f"></i></a>
+            <a target="_blank" href="https://x.com/tutorialspoint" rel="nofollow"><i class="fa-brands fa-x-twitter"></i></a>
+            <a target="_blank" href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" rel="nofollow"><i class="fa-brands fa-youtube"></i></a>
+            <a target="_blank" href="https://www.linkedin.com/company/tutorialspoint/" rel="nofollow"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a target="_blank" href="https://www.instagram.com/tutorialspoint_/" rel="nofollow"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div class="footer__apps">
+            <a href="https://play.google.com/store/apps/details?id=com.tutorialspoint.onlineviewer" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/googleplay.svg" alt="Download Android App"></a>
+            <a href="https://itunes.apple.com/us/app/tutorials-point/id914891263?ls=1&mt=8" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/appstore.svg" alt="Download IOS App"></a>
+        </div>
+    </div>
+    <div class="footer__legal-wrapper">
+        <div class="footer__legal container">
+            <p>Tutorials Point is a leading Ed Tech company striving to provide the best learning material on technical and non-technical subjects.</p>
+            <p class="footer__copyright">Copyright 2026. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Print page */
+var printBtn = document.getElementById('print-page');
+if (printBtn) { printBtn.addEventListener('click', function() { window.print(); }); }
+</script>
+<script src="https://www.tutorialspoint.com/static/js/new-lib-script.js?v-12"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9ZP4VY84"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EX9ZP4VY84');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','854536859149047');fbq('track','PageView');</script>
+</body>
+</html>
