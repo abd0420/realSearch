@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>realSearch</title>
+<style>
+  :root {
+    --bg: #f7f7f7;
+    --ink: #535353;
+    --mute: #8a8a8a;
+    --cloud: #cfcfcf;
+    --font: "Courier New", Courier, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  /* Dino desert scene: save your background image as web/bg.png. The ground line works without it. */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background: url("bg.png") center bottom / cover no-repeat;
+    transition: opacity .4s;
+  }
+  body::after {
+    content: "";
+    position: fixed; left: 0; right: 0; bottom: 14vh; height: 3px; z-index: -2;
+    background: var(--ink);
+  }
+  body.searched::before { opacity: .25; }
+
+  .status {
+    position: fixed; top: 12px; right: 16px;
+    font-size: .75rem; color: var(--mute);
+    background: var(--bg); padding: 2px 8px; border: 2px solid var(--cloud);
+  }
+  .status.bad { color: var(--ink); border-color: var(--ink); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* The search box: the bordered frame from the "no internet" screen, with notches in both sides */
+  .stage {
+    min-height: 72vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: min-height .35s ease, padding .35s ease;
+  }
+  body.searched .stage { min-height: 0; padding: 64px 0 8px; }
+  .frame {
+    position: relative; width: 100%; max-width: 700px;
+    border: 4px solid var(--ink); background: var(--bg);
+    padding: 44px 36px;
+  }
+  .frame::before, .frame::after {
+    content: ""; position: absolute; top: 32%; height: 36%; width: 12px; background: var(--bg);
+  }
+  .frame::before { left: -8px; }
+  .frame::after { right: -8px; }
+  body.searched .frame { padding: 18px 28px; }
+  #q {
+    width: 100%; border: 0; outline: 0; background: transparent;
+    font: inherit; font-size: clamp(1.05rem, 2.6vw, 1.55rem);
+    color: var(--ink); text-align: center; letter-spacing: .08em;
+    caret-color: var(--ink);
+  }
+  #q::placeholder { color: var(--ink); opacity: .85; text-transform: uppercase; }
+  .frame:focus-within { box-shadow: 6px 6px 0 var(--cloud); }
+
+  .hint { margin: 28px 0 10px; font-size: .8rem; color: var(--mute); letter-spacing: .3em; text-transform: uppercase; text-align: center; }
+  body.searched .hint { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  body.searched .chips { margin-top: 14px; }
+  .chip, .btn {
+    font: inherit; font-size: .8rem; color: var(--ink);
+    background: var(--bg); border: 3px solid var(--ink); padding: 4px 12px; cursor: pointer;
+  }
+  .chip:hover, .btn:hover { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+  .meta { margin: 22px 0 14px; font-size: .85rem; background: var(--bg); display: inline-block; padding: 2px 8px; }
+  .meta code { font-family: inherit; color: var(--mute); }
+  .cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .results { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .card { background: var(--bg); border: 3px solid var(--ink); padding: 16px 18px; }
+  .card-head { display: flex; gap: 12px; align-items: baseline; }
+  .rank { font-size: 1.4rem; }
+  .title { font-size: 1.1rem; flex: 1; overflow-wrap: anywhere; }
+  .score { font-size: .9rem; }
+  .path { margin: 2px 0 10px; font-size: .75rem; color: var(--mute); font-weight: 400; overflow-wrap: anywhere; }
+  .snippet { margin: 0 0 14px; font-weight: 400; letter-spacing: .02em; overflow-wrap: anywhere; }
+  mark { background: var(--ink); color: var(--bg); padding: 0 3px; }
+  .card-foot { display: flex; gap: 14px; align-items: center; font-size: .8rem; }
+  .card-foot .links { color: var(--mute); flex: 1; }
+
+  .note { background: var(--bg); border: 3px dashed var(--ink); padding: 18px; }
+  .note b { display: block; margin-bottom: 4px; }
+
+  /* Score breakdown dialog */
+  .modal { position: fixed; inset: 0; background: rgba(83,83,83,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .modal[hidden] { display: none; }
+  .sheet { background: var(--bg); border: 4px solid var(--ink); width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; padding: 22px 24px; box-shadow: 8px 8px 0 var(--ink); }
+  .sheet h2 { margin: 0 0 2px; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .sheet .path { margin-bottom: 18px; }
+  .row { margin: 0 0 14px; }
+  .row-top { display: flex; justify-content: space-between; gap: 10px; }
+  .row small { display: block; color: var(--mute); font-weight: 400; font-size: .72rem; letter-spacing: .02em; }
+  .bar { height: 14px; border: 3px solid var(--ink); margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--ink); width: 0; transition: width .5s steps(12); }
+  .total { display: flex; justify-content: space-between; border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 6px; font-size: 1.05rem; }
+  .sheet .close { margin-top: 18px; }
+
+  @media (max-width: 560px) {
+    .frame { padding: 30px 18px; }
+    .status { position: static; display: block; margin: 8px 12px 0; }
+    .card-head { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="status" id="status">connecting</div>
+
+<main>
+  <section class="stage">
+    <div class="frame">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" autofocus
+             placeholder="Ask realSearch anything" aria-label="Search query">
+    </div>
+    <p class="hint">Press enter to search</p>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">"binary search tree"</button>
+      <button class="chip" type="button">tree AND graph</button>
+      <button class="chip" type="button">sorting NOT quick</button>
+      <button class="chip" type="button">(heap OR stack) AND tree</button>
+    </div>
+  </section>
+
+  <section id="out" hidden>
+    <p class="meta" id="meta" aria-live="polite"></p>
+    <ol class="results" id="results"></ol>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle"></h2>
+    <p class="path" id="mPath"></p>
+    <div id="mRows"></div>
+    <div class="total"><span>Total score</span><span id="mTotal"></span></div>
+    <button class="btn close" id="mClose" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var lastQuery = "", opener = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Escape first, then turn the engine's **word** markers into highlights.
+  function highlight(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<mark>$1</mark>"); }
+
+  function api(path) {
+    return fetch(path).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function offline() {
+    $("status").textContent = "server offline";
+    $("status").className = "status bad";
+  }
+
+  function loadStats() {
+    api("/api/stats").then(function (s) {
+      $("status").textContent = s.numDocs + " pages, " + s.vocabSize + " words, " +
+        s.numEdges + " links, indexed in " + Number(s.buildSeconds).toFixed(3) + " s";
+    }).catch(offline);
+  }
+
+  function search(q) {
+    q = q.trim();
+    if (!q) return;
+    lastQuery = q;
+    document.body.classList.add("searched");
+    $("out").hidden = false;
+    $("results").innerHTML = "";
+    $("meta").className = "meta cursor";
+    $("meta").textContent = "Searching";
+
+    api("/api/search?q=" + encodeURIComponent(q)).then(function (d) {
+      $("meta").className = "meta";
+      var n = d.results.length;
+      $("meta").innerHTML = n + (n === 1 ? " result" : " results") + " in " +
+        Number(d.elapsedMs).toFixed(2) + " ms" +
+        (d.postfix ? "<br><code>Postfix: " + esc(d.postfix) + "</code>" : "");
+      if (!n) {
+        $("results").innerHTML = '<li class="note"><b>No pages matched.</b>Use fewer words, or join them with OR.</li>';
+        return;
+      }
+      $("results").innerHTML = d.results.map(function (r, i) {
+        return '<li class="card">' +
+          '<div class="card-head"><span class="rank">' + (i + 1) + '</span>' +
+          '<span class="title">' + esc(r.title) + '</span>' +
+          '<span class="score">' + Number(r.score).toFixed(3) + '</span></div>' +
+          '<div class="path">' + esc(r.path) + '</div>' +
+          '<p class="snippet">' + highlight(r.snippet || "") + '</p>' +
+          '<div class="card-foot"><span class="links">Linked from ' + Number(r.inDegree) +
+          (Number(r.inDegree) === 1 ? ' page' : ' pages') + '</span>' +
+          '<button class="btn" type="button" data-doc="' + Number(r.doc) + '">Explain score</button></div></li>';
+      }).join("");
+    }).catch(function () {
+      $("meta").className = "meta";
+      $("meta").textContent = "";
+      $("results").innerHTML = '<li class="note"><b>Cannot reach the search server.</b>' +
+        'Start ./realSearch_web from the project root, then search again.</li>';
+      offline();
+    });
+  }
+
+  var PARTS = [
+    ["lexical", "Word match", "How well the page's own words match the query (BM25)"],
+    ["tag", "Title and headings", "Query words found in the title or a heading"],
+    ["anchor", "Link text", "Other pages link here using the query words"],
+    ["proximity", "Word closeness", "Query words appear near each other"],
+    ["authority", "Popularity", "How many pages link to this one"]
+  ];
+
+  function explain(doc, btn) {
+    opener = btn;
+    api("/api/explain?doc=" + encodeURIComponent(doc) + "&q=" + encodeURIComponent(lastQuery)).then(function (e) {
+      $("mTitle").textContent = e.title;
+      $("mPath").textContent = e.path;
+      var total = Number(e.total) || 0;
+      $("mRows").innerHTML = PARTS.map(function (p) {
+        var v = Number(e[p[0]]) || 0;
+        return '<div class="row"><div class="row-top"><span>' + p[1] + '</span><span>' + v.toFixed(3) + '</span></div>' +
+          '<small>' + p[2] + '</small><div class="bar"><i data-w="' + (total > 0 ? (v / total * 100) : 0) + '"></i></div></div>';
+      }).join("");
+      $("mTotal").textContent = total.toFixed(3);
+      $("modal").hidden = false;
+      $("mClose").focus();
+      requestAnimationFrame(function () {
+        document.querySelectorAll(".bar i").forEach(function (b) { b.style.width = b.dataset.w + "%"; });
+      });
+    }).catch(function () { alert("Could not load the score breakdown. Is the server running?"); });
+  }
+
+  function closeModal() {
+    $("modal").hidden = true;
+    if (opener) opener.focus();
+  }
+
+  $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") search(this.value); });
+  $("chips").addEventListener("click", function (e) {
+    if (e.target.classList.contains("chip")) { $("q").value = e.target.textContent; search(e.target.textContent); }
+  });
+  $("results").addEventListener("click", function (e) {
+    if (e.target.dataset && e.target.dataset.doc !== undefined) explain(e.target.dataset.doc, e.target);
+  });
+  $("mClose").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("modal").hidden) closeModal();
+    if (e.key === "/" && document.activeElement !== $("q") && $("modal").hidden) { e.preventDefault(); $("q").focus(); }
+  });
+
+  loadStats();
+</script>
+</body>
+</html>
