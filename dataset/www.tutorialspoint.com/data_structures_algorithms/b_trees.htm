@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>B Trees</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="description" content="B trees are extended binary search trees that are specialized in m-way searching, since the order of B trees is 'm'. Order of a tree is defined as the maximum number of children a node can accommodate.">
+<link rel="icon" href="https://www.tutorialspoint.com/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.tutorialspoint.com/images/apple-touch-icon.png">
+<link rel="canonical" href="b_trees.htm">
+<meta property="og:type" content="article">
+<meta property="og:title" content="B Trees">
+<meta property="og:description" content="B trees are extended binary search trees that are specialized in m-way searching, since the order of B trees is 'm'. Order of a tree is defined as the maximum number of children a node can accommodate.">
+<meta property="og:url" content="https://www.tutorialspoint.com/data_structures_algorithms/b_trees.htm">
+<meta property="og:image" content="https://www.tutorialspoint.com/images/tp_logo_436.png">
+
+<link rel="stylesheet" href="https://www.tutorialspoint.com/jobs/styles.css?v=73.M" media="screen, print">
+
+
+
+<script>
+  window.googletag = window.googletag || {};
+  window.googletag.cmd = window.googletag.cmd || [];
+  window.googletag.cmd.push(() => {
+    window.googletag.pubads().enableAsyncRendering();
+    window.googletag.pubads().disableInitialLoad();
+  }
+  );
+  const injectPgScript = (src, isAsync, onLoadCallback) => {
+    if (!src)
+      return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (isAsync)
+      script.async = isAsync;
+    if (onLoadCallback)
+      script.onload = onLoadCallback;
+    document.head.appendChild(script);
+  }
+    ;
+  const initiatePgAds = () => {
+    !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+      if (success && (tcData.eventStatus === "useractioncomplete" || tcData.eventStatus === "tcloaded" || tcData.gdprApplies === false)) {
+        if (!window._initAds) {
+          window._initAds = true;
+          injectPgScript("https://fms.360yield.com/ow/bundles/live/pubgalaxy/publishers/tutorialspointcom.min.js", true);
+          injectPgScript("//btloader.com/tag?o=5184339635601408&upapi=true", true);
+        }
+      }
+    }
+    );
+  }
+    ;
+  injectPgScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js?network-code=8095840", true, () => {
+    window.googlefc = window.googlefc || {
+      callbackQueue: []
+    };
+    window.googlefc.callbackQueue.push({
+      "CONSENT_API_READY": () => initiatePgAds()
+    });
+  }
+  );
+</script>
+
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="tp-topbar">
+        <div class="tp-topbar-inner-page">
+            <div class="tp-topbar-left">
+                <a href="https://www.tutorialspoint.com/" class="tp-topbar-link"><i class="fa-sharp fa-light fa-house"></i><span>Home</span></a>
+                <a href="https://www.tutorialspoint.com/whiteboard.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-chalkboard"></i><span>Whiteboard</span></a>
+                <a href="https://www.tutorialspoint.com/practice/index.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-rectangle-terminal"></i> <span>Practice Code</span></a>
+                <a href="https://www.tutorialspoint.com/online_graphing_calculator.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-calculator"></i><span>Graphing Calculator</span></a>
+                <a href="https://www.tutorialspoint.com/codingground.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-code"></i><span>Online Compilers</span></a>
+                <a href="https://www.tutorialspoint.com/articles/index.php" class="tp-topbar-link"><i class="fa-sharp fa-light fa-pen-to-square"></i><span>Articles</span></a>
+                <a href="https://www.tutorialspoint.com/online_dev_tools.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-gear"></i><span>Tools</span></a>
+            </div>
+            <div class="tp-topbar-right">
+                <a href="https://www.facebook.com/tutorialspointindia" class="tp-social-link tp-social-fb" title="Facebook" rel="nofollow" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/tutorialspoint" class="tp-social-link tp-social-x" title="X" rel="nofollow" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" class="tp-social-link tp-social-yt" title="YouTube" rel="nofollow" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/company/tutorialspoint/" class="tp-social-link tp-social-li" title="LinkedIn" rel="nofollow" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/tutorialspoint_/" class="tp-social-link tp-social-ig" title="Instagram" rel="nofollow" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="tp-header">
+        <div class="tp-header-inner-page">
+            <div class="tp-header-left">
+                <a href="https://www.tutorialspoint.com" title="Tutorials point">
+                    <svg class="tp-logo-desktop" xmlns="http://www.w3.org/2000/svg" width="226" height="42" viewBox="0 0 226 42" fill="none"><path d="M76.2136 13.8408V27.7576H72.3845V26.1045C71.3229 27.3193 69.7701 27.9689 68.0642 27.9689C64.5731 27.9689 62.1172 26.0042 62.1172 21.7103V13.8461H66.1523V21.1135C66.1523 23.4426 67.1874 24.4778 68.9726 24.4778C70.7577 24.4778 72.1785 23.2895 72.1785 20.7279V13.8461H76.2136V13.8408Z" fill="#40A944"/><path d="M89.1484 20.7959C89.1484 16.6077 92.3807 13.6289 96.8066 13.6289C101.233 13.6289 104.438 16.6024 104.438 20.7959C104.438 24.9894 101.233 27.9629 96.8066 27.9629C92.3807 27.9629 89.1484 24.9894 89.1484 20.7959ZM100.351 20.7959C100.351 18.3928 98.8242 16.9404 96.8066 16.9404C94.7891 16.9404 93.2363 18.3876 93.2363 20.7959C93.2363 23.2043 94.7891 24.6514 96.8066 24.6514C98.8242 24.6514 100.351 23.2043 100.351 20.7959Z" fill="#40A944"/><path d="M115.28 13.6348V17.3582C114.942 17.3318 114.683 17.3054 114.377 17.3054C112.153 17.3054 110.68 18.5202 110.68 21.1873V27.7575H106.645V13.8407H110.5V15.6787C111.482 14.3319 113.141 13.6348 115.285 13.6348H115.28Z" fill="#40A944"/><path d="M117.695 13.8408H121.73V27.7576H117.695V13.8408Z" fill="#40A944"/><path d="M139.119 13.8402V27.757H135.263V26.1514C134.255 27.3661 132.781 27.9629 130.917 27.9629C126.987 27.9629 123.961 25.169 123.961 20.7959C123.961 16.4228 126.987 13.6289 130.917 13.6289C132.623 13.6289 134.07 14.1729 135.079 15.3084V13.8349H139.114L139.119 13.8402ZM135.163 20.7959C135.163 18.3928 133.61 16.9404 131.619 16.9404C129.628 16.9404 128.049 18.3876 128.049 20.7959C128.049 23.2043 129.602 24.6514 131.619 24.6514C133.637 24.6514 135.163 23.2043 135.163 20.7959Z" fill="#40A944"/><path d="M146.402 8.5625H142.367V27.7555H146.402V8.5625Z" fill="#40A944"/><path d="M149.141 26.4622L150.487 23.5679C151.729 24.3707 153.619 24.9147 155.325 24.9147C157.19 24.9147 157.887 24.4235 157.887 23.6471C157.887 21.3708 149.479 23.7 149.479 18.1385C149.479 15.4978 151.861 13.6387 155.917 13.6387C157.829 13.6387 159.952 14.077 161.272 14.8534L159.925 17.7266C158.552 16.9502 157.184 16.6914 155.917 16.6914C154.105 16.6914 153.329 17.2618 153.329 17.9854C153.329 20.3673 161.737 18.0646 161.737 23.5468C161.737 26.1347 159.334 27.9674 155.167 27.9674C152.811 27.9674 150.435 27.3231 149.141 26.4675V26.4622Z" fill="#40A944"/><path d="M178.226 20.9541C178.226 25.0948 175.332 27.8835 171.45 27.8835C169.279 27.8835 167.415 26.9539 166.279 25.1952V32.7742H164.441V14.1515H166.2V16.8398C167.315 15.0283 169.2 14.0459 171.45 14.0459C175.332 14.0459 178.226 16.8398 178.226 20.9541ZM176.388 20.9541C176.388 17.8011 174.191 15.6515 171.318 15.6515C168.445 15.6515 166.248 17.7958 166.248 20.9541C166.248 24.1125 168.418 26.2568 171.318 26.2568C174.218 26.2568 176.388 24.1336 176.388 20.9541Z" fill="#000"/><path d="M180.129 20.9541C180.129 16.919 183.076 14.0459 187.058 14.0459C191.041 14.0459 193.966 16.919 193.966 20.9541C193.966 24.9892 191.046 27.8835 187.058 27.8835C183.071 27.8835 180.129 24.9892 180.129 20.9541ZM192.102 20.9541C192.102 17.7747 189.953 15.6515 187.058 15.6515C184.164 15.6515 181.988 17.7747 181.988 20.9541C181.988 24.1336 184.159 26.2568 187.058 26.2568C189.958 26.2568 192.102 24.1336 192.102 20.9541Z" fill="#000"/><path d="M196.754 14.1523H198.592V27.7575H196.754V14.1523Z" fill="#000"/><path d="M215.288 19.8661V27.7567H213.45V20.051C213.45 17.1778 211.95 15.7043 209.362 15.7043C206.442 15.7043 204.604 17.5159 204.604 20.6161V27.7567H202.766V14.1515H204.524V16.6602C205.507 15.0071 207.345 14.0459 209.695 14.0459C213.006 14.0459 215.283 15.9578 215.283 19.8661H215.288Z" fill="#000"/><path d="M59.3346 24.2389C58.8699 24.5769 58.2731 24.7565 57.6815 24.7565C56.5935 24.7565 55.9756 24.1122 55.9756 22.9185V17.2568H59.4139V14.1512H55.9756V10.2852L51.9405 11.2411V14.1512H50.2188V17.2568H51.9405V22.9714C51.9405 26.2829 53.8313 27.9624 57.1375 27.9624C58.3523 27.9624 59.567 27.6772 60.3962 27.0804L59.3346 24.2336V24.2389Z" fill="#40A944"/><path d="M87.2878 24.2389C86.823 24.5769 86.2262 24.7565 85.6347 24.7565C84.5467 24.7565 83.9287 24.1122 83.9287 22.9185V17.2568H87.367V14.1512H83.9287V10.2852L79.8936 11.2411V14.1512H78.1719V17.2568H79.8936V22.9714C79.8936 26.2829 81.7844 27.9624 85.0907 27.9624C86.3054 27.9624 87.5202 27.6772 88.3494 27.0804L87.2878 24.2336V24.2389Z" fill="#40A944"/><path d="M119.713 11.8222C120.827 11.8222 121.73 10.9189 121.73 9.80465C121.73 8.69039 120.827 7.78711 119.713 7.78711C118.599 7.78711 117.695 8.69039 117.695 9.80465C117.695 10.9189 118.599 11.8222 119.713 11.8222Z" fill="#40A944"/><path d="M197.674 11.8222C198.788 11.8222 199.691 10.9189 199.691 9.80465C199.691 8.69039 198.788 7.78711 197.674 7.78711C196.56 7.78711 195.656 8.69039 195.656 9.80465C195.656 10.9189 196.56 11.8222 197.674 11.8222Z" fill="#40A944"/><path d="M225.15 25.6071C224.633 26.0719 223.909 26.3043 223.133 26.3043C221.606 26.3043 220.803 25.4223 220.803 23.822V15.699H224.918V14.1462H220.803V10.2168L218.965 11.1728V14.1462H217.043V15.699H218.965V23.9223C218.965 26.4311 220.386 27.8782 222.948 27.8782C224.009 27.8782 225.097 27.5666 225.794 26.9222L225.15 25.6019V25.6071Z" fill="#000"/><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                    <svg class="tp-logo-mobile" xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none"><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                </a>
+                <button class="al-panel-toggle" onclick="document.getElementById('alPanel').classList.toggle('open');document.getElementById('alPanelOverlay').classList.toggle('open')" title="Categories">
+                    <i class="fa-sharp fa-light fa-bars"></i>
+                </button>
+                <div class="tp-categories-wrapper">
+                    <button class="tp-categories-btn" onclick="toggleCategoriesDropdown()"><i class="fa-sharp fa-light fa-grid-2"></i><span>Categories</span><i class="fa-sharp fa-light fa-chevron-down"></i></button>
+                    <div class="tp-categories-dropdown category-menu-adjustment" id="categoriesDropdown">
+                        <button class="tp-categories-close" onclick="closeCategoriesDropdown()"><i class="fa-sharp fa-light fa-xmark"></i></button>
+                        <div class="tp-categories-header-title"><h2>Explore <span>Categories</span></h2><p>Find the perfect tutorial for your learning journey</p></div>
+                        <div class="tp-categories-grid">
+                            <a href="https://www.tutorialspoint.com/python_technologies_tutorials.htm" class="tp-cat-link">Python Technologies</a><a href="https://www.tutorialspoint.com/database_tutorials.htm" class="tp-cat-link">Databases</a><a href="https://www.tutorialspoint.com/computer_programming_tutorials.htm" class="tp-cat-link">Computer Programming</a><a href="https://www.tutorialspoint.com/web_development_tutorials.htm" class="tp-cat-link">Web Development</a><a href="https://www.tutorialspoint.com/java_technology_tutorials.htm" class="tp-cat-link">Java Technologies</a><a href="https://www.tutorialspoint.com/computer_science_tutorials.htm" class="tp-cat-link">Computer Science</a><a href="https://www.tutorialspoint.com/mobile_development_tutorials.htm" class="tp-cat-link">Mobile Development</a><a href="https://www.tutorialspoint.com/big_data_tutorials.htm" class="tp-cat-link">Big Data &amp; Analytics</a><a href="https://www.tutorialspoint.com/microsoft_technologies_tutorials.htm" class="tp-cat-link">Microsoft Technologies</a><a href="https://www.tutorialspoint.com/devops_tutorials.htm" class="tp-cat-link">DevOps</a><a href="https://www.tutorialspoint.com/latest_technologies.htm" class="tp-cat-link">Latest Technologies</a><a href="https://www.tutorialspoint.com/machine_learning_tutorials.htm" class="tp-cat-link">Machine Learning</a><a href="https://www.tutorialspoint.com/digital_marketing_tutorials.htm" class="tp-cat-link">Digital Marketing</a><a href="https://www.tutorialspoint.com/software_quality_tutorials.htm" class="tp-cat-link">Software Quality</a><a href="https://www.tutorialspoint.com/management_tutorials.htm" class="tp-cat-link">Management Tutorials</a><a href="https://www.tutorialspoint.com/top-categories.htm" class="tp-cat-link-all"><i class="fa-sharp fa-light fa-grid-2"></i> View All Categories</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-header-right">
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/tutorialslibrary.htm"><i class="fa-sharp fa-light fa-books" style="margin-right:6px;"></i> Tutorials</a>
+                <a class="tp-nav-link" href="https://market.tutorialspoint.com/index.asp"><i class="fa-sharp fa-light fa-circle-play" style="margin-right:6px;color:#ff0000;"></i> Courses</a>
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/jobs/index.htm" style="display:flex!important"><i class="fa-sharp fa-light fa-briefcase" style="margin-right:6px;"></i> Jobs</a>
+                <a class="tp-login-btn" href="https://market.tutorialspoint.com/login.jsp">Login</a>
+            </div>
+        </div>
+    </header>
+    <script>
+    function toggleCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.toggle('active');}
+    function closeCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.remove('active');}
+    document.addEventListener('click',function(e){var dd=document.getElementById('categoriesDropdown');var btn=document.querySelector('.tp-categories-btn');if(dd&&dd.classList.contains('active')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('active');}});
+    </script>
+
+<main class="al-main">
+<div class="tp-header-inner-page al-main-inner">
+<div class="articles-layout-row">
+
+<!-- LEFT PANEL: Tutorial TOC -->
+<div class="al-panel-overlay" id="alPanelOverlay" onclick="document.getElementById('alPanel').classList.remove('open');this.classList.remove('open')"></div>
+<div class="al-panel" id="alPanel">
+    <div class="al-panel-header">
+        <button class="al-panel-close" onclick="document.getElementById('alPanel').classList.remove('open');document.getElementById('alPanelOverlay').classList.remove('open')"><i class="fa-sharp fa-light fa-xmark"></i></button>
+    </div>
+    <script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+tex2jax: { inlineMath: [["$","$"],["\\(","\\)"]] },
+"HTML-CSS": {
+linebreaks: { automatic: true, width: "container" }          
+}
+});
+</script>
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<div class="mini-logo">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/data-structure-mini-logo.jpg" alt="Data Structures &amp; Algorithms Tutorial" />
+</div>
+<ul class="toc chapters">
+<li><a href="index.htm">DSA - Home</a></li>
+<li><a href="data_structure_overview.htm">DSA - Overview</a></li>
+<li><a href="data_structure_environment.htm">DSA - Environment Setup</a></li>
+<li><a href="algorithms_basics.htm">DSA - Algorithms Basics</a></li>
+<li><a href="asymptotic_analysis.htm">DSA - Asymptotic Analysis</a></li>
+<li class="heading">Data Structures</li>
+<li><a href="data_structures_basics.htm">DSA - Data Structure Basics</a></li>
+<li><a href="data_structures_and_types.htm">DSA - Data Structures and Types</a></li>
+<li><a href="array_data_structure.htm">DSA - Array Data Structure</a></li>
+<li><a href="skip_list_data_structure.htm">DSA - Skip List Data Structure</a></li>
+<li class="heading">Linked Lists</a></li>
+<li><a href="linked_list_algorithms.htm">DSA - Linked List Data Structure</a></li>
+<li><a href="doubly_linked_list_algorithm.htm">DSA - Doubly Linked List Data Structure</a></li>
+<li><a href="circular_linked_list_algorithm.htm">DSA - Circular Linked List Data Structure</a></li>
+<li class="heading">Stack &amp; Queue</li>
+<li><a href="stack_algorithm.htm">DSA - Stack Data Structure</a></li>
+<li><a href="expression_parsing.htm">DSA - Expression Parsing</a></li>
+<li><a href="dsa_queue.htm">DSA - Queue Data Structure</a></li>
+<li><a href="circular_queue_data_structure.htm">DSA - Circular Queue Data Structure</a></li>
+<li><a href="priority_queue.htm">DSA - Priority Queue Data Structure</a></li>
+<li><a href="deque_data_structure.htm">DSA - Deque Data Structure</a></li>
+<li class="heading">Searching Algorithms</li>
+<li><a href="searching_algorithms.htm">DSA - Searching Algorithms</a></li>
+<li><a href="linear_search_algorithm.htm">DSA - Linear Search Algorithm</a></li>
+<li><a href="binary_search_algorithm.htm">DSA - Binary Search Algorithm</a></li>
+<li><a href="interpolation_search_algorithm.htm">DSA - Interpolation Search</a></li>
+<li><a href="jump_search_algorithm.htm">DSA - Jump Search Algorithm</a></li>
+<li><a href="exponential_search.htm">DSA - Exponential Search</a></li>
+<li><a href="fibonacci_search.htm">DSA - Fibonacci Search</a></li>
+<li><a href="sublist_search.htm">DSA - Sublist Search</a></li>
+<li><a href="hash_data_structure.htm">DSA - Hash Table</a></li>
+<li class="heading">Sorting Algorithms</li>
+<li><a href="sorting_algorithms.htm">DSA - Sorting Algorithms</a></li>
+<li><a href="bubble_sort_algorithm.htm">DSA - Bubble Sort Algorithm</a></li>
+<li><a href="insertion_sort_algorithm.htm">DSA - Insertion Sort Algorithm</a></li>
+<li><a href="selection_sort_algorithm.htm">DSA - Selection Sort Algorithm</a></li>
+<li><a href="merge_sort_algorithm.htm">DSA - Merge Sort Algorithm</a></li>
+<li><a href="shell_sort_algorithm.htm">DSA - Shell Sort Algorithm</a></li>
+<li><a href="heap_sort_algorithm.htm">DSA - Heap Sort Algorithm</a></li>
+<li><a href="bucket_sort_algorithm.htm">DSA - Bucket Sort Algorithm</a></li>
+<li><a href="counting_sort_algorithm.htm">DSA - Counting Sort Algorithm</a></li>
+<li><a href="radix_sort_algorithm.htm">DSA - Radix Sort Algorithm</a></li>
+<li><a href="quick_sort_algorithm.htm">DSA - Quick Sort Algorithm</a></li>
+<li class="heading">Matrices Data Structure</li>
+<li><a href="matrices_in_data_structures.htm">DSA - Matrices Data Structure</a></li>
+<li><a href="lup_decomposition_in_matrices.htm">DSA - Lup Decomposition In Matrices</a></li>
+<li><a href="lu_decomposition_in_matrices.htm">DSA - Lu Decomposition In Matrices</a></li>
+<li class="heading">Graph Data Structure</li>
+<li><a href="graph_data_structure.htm">DSA - Graph Data Structure</a></li>
+<li><a href="depth_first_traversal.htm">DSA - Depth First Traversal</a></li>
+<li><a href="breadth_first_traversal.htm">DSA - Breadth First Traversal</a></li>
+<li><a href="spanning_tree.htm">DSA - Spanning Tree</a></li>
+<li><a href="topological_sorting.htm">DSA - Topological Sorting</a></li>
+<li><a href="strongly_connected_components.htm">DSA - Strongly Connected Components</a></li>
+<li><a href="biconnected_components.htm">DSA - Biconnected Components</a></li>
+<li><a href="augmenting_path_algorithm.htm">DSA - Augmenting Path</a></li>
+<li><a href="network_flow_problems.htm">DSA - Network Flow Problems</a></li>
+<li><a href="flow_networks.htm">DSA - Flow Networks In Data Structures</a></li>
+<li><a href="edmonds_blossom_algorithm.htm">DSA - Edmonds Blossom Algorithm</a></li>
+<li><a href="maxflow_mincut_theorem.htm">DSA - Maxflow Mincut Theorem</a></li>
+<li class="heading">Tree Data Structure</li>
+<li><a href="tree_data_structure.htm">DSA - Tree Data Structure</a></li>
+<li><a href="tree_traversal.htm">DSA - Tree Traversal</a></li>
+<li><a href="binary_search_tree.htm">DSA - Binary Search Tree</a></li>
+<li><a href="avl_tree_algorithm.htm">DSA - AVL Tree</a></li>
+<li><a href="red_black_trees.htm">DSA - Red Black Trees</a></li>
+<li><a href="b_trees.htm">DSA - B Trees</a></li>
+<li><a href="b_plus_trees.htm">DSA - B+ Trees</a></li>
+<li><a href="splay_trees.htm">DSA - Splay Trees</a></li>
+<li><a href="range_queries.htm">DSA - Range Queries</a></li>
+<li><a href="segment_trees.htm">DSA - Segment Trees</a></li>
+<li><a href="fenwick_tree.htm">DSA - Fenwick Tree</a></li>
+<li><a href="fusion_tree.htm">DSA - Fusion Tree</a></li>
+<li><a href="hashed_array_tree.htm">DSA - Hashed Array Tree</a></li>
+<li><a href="k_ary_tree.htm">DSA - K-Ary Tree</a></li>
+<li><a href="k_d_trees.htm">DSA - Kd Trees</a></li>
+<li><a href="priority_search_tree.htm">DSA - Priority Search Tree Data Structure</a></li> 
+<li class="heading">Recursion</li>
+<li><a href="recursion_basics.htm">DSA - Recursion Algorithms</a></li>
+<li><a href="tower_of_hanoi.htm">DSA - Tower of Hanoi Using Recursion</a></li>
+<li><a href="fibonacci_series.htm">DSA - Fibonacci Series Using Recursion</a></li>
+<li class="heading">Divide and Conquer</li>
+<li><a href="divide_and_conquer.htm">DSA - Divide and Conquer</a></li>
+<li><a href="max_min_problem.htm">DSA - Max-Min Problem</a></li>
+<li><a href="strassens_matrix_multiplication_algorithm.htm">DSA - Strassen's Matrix Multiplication</a></li>
+<li><a href="karatsuba_algorithm.htm">DSA - Karatsuba Algorithm</a></li>
+<li class="heading">Greedy Algorithms</li>
+<li><a href="greedy_algorithms.htm">DSA - Greedy Algorithms</a></li>
+<li><a href="travelling_salesman_problem.htm">DSA - Travelling Salesman Problem (Greedy Approach)</a></li>
+<li><a href="prims_spanning_tree_algorithm.htm">DSA - Prim's Minimal Spanning Tree</a></li>
+<li><a href="kruskals_spanning_tree_algorithm.htm">DSA - Kruskal's Minimal Spanning Tree</a></li>
+<li><a href="dijkstras_shortest_path_algorithm.htm">DSA - Dijkstra's Shortest Path Algorithm</a></li>
+<li><a href="map_colouring_algorithm.htm">DSA - Map Colouring Algorithm</a></li>
+<li><a href="fractional_knapsack_problem.htm">DSA - Fractional Knapsack Problem</a></li>
+<li><a href="job_sequencing_with_deadline.htm">DSA - Job Sequencing with Deadline</a></li>
+<li><a href="optimal_merge_pattern_algorithm.htm">DSA - Optimal Merge Pattern Algorithm</a></li>
+<li class="heading">Dynamic Programming</li>
+<li><a href="dynamic_programming.htm">DSA - Dynamic Programming</a></li>
+<li><a href="matrix_chain_multiplication.htm">DSA - Matrix Chain Multiplication</a></li>
+<li><a href="floyd_warshall_algorithm.htm">DSA - Floyd Warshall Algorithm</a></li>
+<li><a href="01_knapsack_problem.htm">DSA - 0-1 Knapsack Problem</a></li>
+<li><a href="longest_common_subsequence.htm">DSA - Longest Common Sub-sequence Algorithm</a></li>
+<li><a href="travelling_salesman_problem_dynamic_programming.htm">DSA - Travelling Salesman Problem (Dynamic Approach)</a></li>
+<li class="heading">Hashing</li>
+<li><a href="hashing_data_structure.htm">DSA - Hashing Data Structure</a></li>
+<li><a href="collision_in_hashing.htm">DSA - Collision In Hashing</a></li>
+<li class="heading">Disjoint Set</li>
+<li><a href="disjoint_set.htm">DSA - Disjoint Set</a></li>
+<li><a href="path_compression_union_by_rank.htm">DSA - Path Compression And Union By Rank</a></li>
+<li class="heading">Heap</li>
+<li><a href="heap_data_structure.htm">DSA - Heap Data Structure</a></li>
+<li><a href="binary_heaps.htm">DSA - Binary Heap</a></li>
+<li><a href="binomial_heap.htm">DSA - Binomial Heap</a></li>
+<li><a href="fibonacci_heap.htm">DSA - Fibonacci Heap</a></li>
+<li class="heading">Tries Data Structure</li>
+<li><a href="tries.htm">DSA - Tries</a></li>
+<li><a href="standard_tries.htm">DSA - Standard Tries</a></li>
+<li><a href="compressed_tries.htm">DSA - Compressed Tries</a></li>
+<li><a href="suffix_tries.htm">DSA - Suffix Tries</a></li>
+<li class="heading">Treaps</li>
+<li><a href="treaps.htm">DSA - Treaps Data Structure</a></li>
+<li class="heading">Bit Mask</li>
+<li><a href="bit_mask_in_data_structures.htm">DSA - Bit Mask In Data Structures </a></li>
+<li class="heading">Bloom Filter</li>
+<li><a href="bloom_filter_data_structure.htm">DSA - Bloom Filter Data Structure</a></li>
+<li class="heading">Approximation Algorithms</li>
+<li><a href="dsa_approximation_algorithms.htm">DSA - Approximation Algorithms</a></li>
+<li><a href="vertex_cover_algorithm.htm">DSA - Vertex Cover Algorithm</a></li>
+<li><a href="dsa_set_cover_problem.htm">DSA - Set Cover Problem</a></li>
+<li><a href="dsa_travelling_salesman_approximation_algorithm.htm">DSA - Travelling Salesman Problem (Approximation Approach)</a></li>
+<li class="heading">Randomized Algorithms</li>
+<li><a href="dsa_randomized_algorithms.htm">DSA - Randomized Algorithms</a></li>
+<li><a href="dsa_randomized_quick_sort_algorithm.htm">DSA - Randomized Quick Sort Algorithm</a></li>
+<li><a href="dsa_kargers_minimum_cut_algorithm.htm">DSA - Karger’s Minimum Cut Algorithm</a></li>
+<li><a href="dsa_fisher_yates_shuffle_algorithm.htm">DSA - Fisher-Yates Shuffle Algorithm</a></li>
+<li class="heading">Miscellaneous</li>
+<li><a href="infix_to_postfix.htm">DSA - Infix to Postfix</a></li>
+<li><a href="bellmon_ford_shortest_path.htm">DSA - Bellmon Ford Shortest Path</a></li>
+<li><a href="maximum_bipartite_matching.htm">DSA - Maximum Bipartite Matching</a></li>
+<li class="heading">DSA Useful Resources</li>
+<li><a href="data_structures_algorithms_questions_answers.htm">DSA - Questions and Answers</a></li>
+<li><a href="selection_sort_interview_questions.htm">DSA - Selection Sort Interview Questions</a></li>
+<li><a href="merge_sort_interview_questions.htm">DSA - Merge Sort Interview Questions</a></li>
+<li><a href="insertion_sort_interview_questions.htm">DSA - Insertion Sort Interview Questions</a></li>
+<li><a href="heap_sort_interview_questions.htm">DSA - Heap Sort Interview Questions</a></li>
+<li><a href="bubble_sort_interview_questions.htm">DSA - Bubble Sort Interview Questions</a></li>
+<li><a href="bucket_sort_interview_questions_and_answers.htm">DSA - Bucket Sort Interview Questions</a></li>
+<li><a href="radix_sort_interview_questions_and_answers.htm">DSA - Radix Sort Interview Questions</a></li>
+<li><a href="cycle_sort_interview_questions_and_answers.htm">DSA - Cycle Sort Interview Questions</a></li>
+<li><a href="dsa_quick_guide.htm">DSA - Quick Guide</a></li>
+<li><a href="dsa_useful_resources.htm">DSA - Useful Resources</a></li>
+<li><a href="dsa_discussion.htm">DSA - Discussion</a></li>
+</ul>
+    <div class="al-reading-header"><svg class="svg-inline--fa fa-book-open-reader" style="color: #6366f1;" aria-hidden="true" focusable="false" data-prefix="fasdl" data-icon="book-open-reader" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><g class="fa-duotone-group"><path class="fa-secondary" fill="currentColor" d="M32 224.5l0 208.1c68.5 2.7 124.2 13.5 164.4 24.5c17.5 4.8 32.1 9.6 43.6 13.7L240 268l-2.9-2.2c-.2-.1-.5-.3-1.1-.7c-1.3-.8-3.7-2.2-7.4-4c-7.3-3.6-19.6-9-37.9-14.5C158.6 237 107.5 226.8 32 224.5zM192 96a64 64 0 1 0 128 0A64 64 0 1 0 192 96zm80 172l0 202.9c11.5-4.2 26.1-9 43.6-13.7c40.3-11 96-21.8 164.4-24.5l0-208.1c-75.5 2.3-126.6 12.5-158.8 22.2c-18.3 5.5-30.6 10.8-37.9 14.5c-3.7 1.8-6.1 3.2-7.4 4c-.6 .3-.9 .6-1.1 .7L272 268z"></path><path class="fa-primary" fill="currentColor" d="M256 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm0 160A96 96 0 1 0 256 0a96 96 0 1 0 0 192zm0 48s-56.8-42.6-224-47.5c-10.2-.3-20.9-.5-32-.5l0 32L0 432l0 32c160 0 256 48 256 48s96-48 256-48l0-32 0-208 0-32c-11.1 0-21.8 .2-32 .5C312.8 197.4 256 240 256 240zm224-15.5l0 208.1c-68.5 2.7-124.2 13.5-164.4 24.5c-17.5 4.8-32.1 9.6-43.6 13.7L272 268l2.9-2.2c.2-.1 .5-.3 1.1-.7c1.3-.8 3.7-2.2 7.4-4c7.3-3.6 19.6-9 37.9-14.5c32.2-9.7 83.3-19.9 158.8-22.2zM240 470.9c-11.5-4.2-26.1-9-43.6-13.7c-40.3-11-96-21.8-164.4-24.5l0-208.1c75.5 2.3 126.6 12.5 158.8 22.2c18.3 5.5 30.6 10.8 37.9 14.5c3.7 1.8 6.1 3.2 7.4 4c.6 .3 .9 .6 1.1 .7L240 268l0 202.9z"></path></g></svg> Selected Reading</div>
+    <ul class="al-reading-list">
+        <li><a href="https://www.tutorialspoint.com/upsc_ias_exams.htm">UPSC IAS Exams Notes</a></li>
+        <li><a href="https://www.tutorialspoint.com/developers_best_practices/index.htm">Developer's Best Practices</a></li>
+        <li><a href="https://www.tutorialspoint.com/questions_and_answers.htm">Questions and Answers</a></li>
+        <li><a href="https://www.tutorialspoint.com/online-resume-builder.htm">Online Resume Builder</a></li>
+        <li><a href="https://www.tutorialspoint.com/hr_interview_questions/index.htm">HR Interview Questions</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_glossary.htm">Computer Glossary</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_whoiswho.htm">Who is Who</a></li>
+    </ul>
+</div>
+
+<!-- MIDDLE PANEL: Tutorial Content -->
+<div class="al-content">
+    <div class="al-detail-card">
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;">
+            <a href="https://www.tutorialspoint.com/" style="color:#6366f1;text-decoration:none;">Home</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+                        <a href="index.htm" style="color:#6366f1;text-decoration:none;">Data_structures_algorithms</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+            <span>B Trees</span>
+                    </nav>
+
+        <div class="al-detail-answer tutorial-content" id="mainContent">
+            <h1>B Trees</h1>
+<div id="page-menu" aria-expanded="false" style="margin-left: auto;"><img src="https://www.tutorialspoint.com/static/images/tableOfContents.svg" alt="toggle"></div>
+<div class="table-of-content-wrapper">
+<div class="table-of-content">
+<header class="table-of-content__header">
+Table of content
+</header>
+<ul class="table-of-content__content">
+<li><a href="b_trees.htm#basic_operations">Basic Operations of B Trees</a></li>
+<li><a href="b_trees.htm#insertion">Insertion operation</a></li>
+<li><a href="b_trees.htm#deletion">Deletion operation</a></li>
+</ul>
+</div>
+</div>
+<hr>
+   <div class="adp_top_ads" style="height:90px; overflow: hidden; display: block;width: 728px;">
+      <!-- TAGNAME: 728x90_Top -->
+      <div id='tutorialspointcom47470'></div>
+    </div>
+<hr>
+<div class="library-page-top-nav">
+   <div class="button button--neutral" id="btn_top_previous">
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M1.03117 8.48836C0.64065 8.09783 0.64065 7.46467 1.03117 7.07414L7.39514 0.710183C7.78566 0.319658 8.41883 0.319658 8.80935 0.710183C9.19987 1.10071 9.19987 1.73387 8.80935 2.1244L3.15249 7.78125L8.80935 13.4381C9.19987 13.8286 9.19987 14.4618 8.80935 14.8523C8.41882 15.2428 7.78566 15.2428 7.39513 14.8523L1.03117 8.48836ZM3.12109 8.78125L1.73828 8.78125L1.73828 6.78125L3.12109 6.78125L3.12109 8.78125Z" fill="black" /></svg>
+   <a href="red_black_trees.htm">
+      Previous
+   </a>
+   </div>
+   <div class="flex-group">
+      <a href="quiz_on_b_trees.htm" target="_blank" title="Practice Quiz on B Trees"><span class="button button--neutral">Quiz</span></a>
+      <div class="button " id="btn_top_next">
+   <a href="b_plus_trees.htm">
+    Next
+   </a>
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path
+   d="M8.87117 8.48836C9.26169 8.09783 9.26169 7.46467 8.87117 7.07414L2.50721 0.710183C2.11668 0.319658 1.48352 0.319658 1.09299 0.710183C0.70247 1.10071 0.70247 1.73387 1.09299 2.1244L6.74985 7.78125L1.093 13.4381C0.702471 13.8286 0.702471 14.4618 1.093 14.8523C1.48352 15.2428 2.11668 15.2428 2.50721 14.8523L8.87117 8.48836ZM6.78125 8.78125L8.16406 8.78125L8.16406 6.78125L6.78125 6.78125L6.78125 8.78125Z" fill="white" /></svg>
+   </div>
+   </div>
+</div>
+
+<p>B trees are extended binary search trees that are specialized in m-way searching, since the order of B trees is 'm'. Order of a tree is defined as the maximum number of children a node can accommodate. Therefore, the height of a b tree is relatively smaller than the height of AVL tree and RB tree.</p>
+<p>They are general form of a Binary Search Tree as it holds more than one key and two children.</p>
+<p>The various properties of B trees include −</p>
+<ul class="list">
+<li><p>Every node in a B Tree will hold a maximum of m children and (m-1) keys, since the order of the tree is m.</p></li>
+<li><p>Every node in a B tree, except root and leaf, can hold at least m/2 children</p></li>
+<li><p>The root node must have no less than two children.</p></li>
+<li><p>All the paths in a B tree must end at the same level, i.e. the leaf nodes must be at the same level.</p></li>
+<li><p>A B tree always maintains sorted data.</p></li>
+</ul>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/b_trees.jpg" alt="b trees">
+<p>B trees are also widely used in disk access, minimizing the disk access time since the height of a b tree is low.</p>
+<p><b>Note</b> − A disk access is the memory access to the computer disk where the information is stored and disk access time is the time taken by the system to access the disk memory.</p>
+<h2 id="basic_operations">Basic Operations of B Trees</h2>
+<p>The operations supported in B trees are Insertion, deletion and searching with the time complexity of <b>O(log n)</b> for every operation.</p>
+<div class="inserted-div"><script async="true" id="PS_67ebd889ca6f1325b65a5242" type="text/javascript" src="https://player.play-stream.tech/scripts/67ebd889ca6f1325b65a5242.min.js"></script></div><h2 id="insertion">Insertion operation</h2>
+<p>The insertion operation for a B Tree is done similar to the Binary Search Tree but the elements are inserted into the same node until the maximum keys are reached. The insertion is done using the following procedure −</p>
+<p><b>Step 1</b> − Calculate the maximum $\mathrm{\left ( m-1 \right )}$ and, minimum $\mathrm{\left ( \left \lceil \frac{m}{2}\right \rceil-1 \right )}$ number of keys a node can hold, where m is denoted by the order of the B Tree.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/Calculate_min_max.jpg" alt="Calculate min max">
+<p><b>Step 2</b> − The data is inserted into the tree using the binary search insertion and once the keys reach the maximum number, the node is split into half and the median key becomes the internal node while the left and right keys become its children.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/data_inserted.jpg" alt="data_inserted">
+<p><b>Step 3</b> − All the leaf nodes must be on the same level.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/leaf_nodes_same_level.jpg" alt="leaf nodes same level">
+<p>The keys, 5, 3, 21, 9, 13 are all added into the node according to the binary search property but if we add the key 22, it will violate the maximum key property. Hence, the node is split in half, the median key is shifted to the parent node and the insertion is then continued.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/adding_11.jpg" alt="adding 11">
+<p>Another hiccup occurs during the insertion of 11, so the node is split and median is shifted to the parent.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/adding_16.jpg" alt="adding 16">
+<p>While inserting 16, even if the node is split in two parts, the parent node also overflows as it reached the maximum keys. Hence, the parent node is split first and the median key becomes the root. Then, the leaf node is split in half the median of leaf node is shifted to its parent.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/final_B_tree.jpg" alt="final B tree">
+<p>The final B tree after inserting all the elements is achieved.</p>
+<h3>Example</h3>
+<p>Following are the implementations of this operation in various programming languages −</p>
+<div id="tabs1">
+  <div class="tab-header">
+    <a href="javascript:void(0);" class="tab-title active" data-title="tabs1-c">C</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs1-cpp">C++</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs1-java">Java</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs1-python">Python</a>
+  </div>
+  <div class="tab-container">
+    <div class="tab-content active" data-content="tabs1-c">
+    <pre class="demo-code notranslate language-c" data-lang="c">
+// C Program for B trees 
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+struct BTree {
+    //node declaration
+   int *d;
+   struct BTree **child_ptr;
+   int l;
+   int n;
+};
+struct BTree *r = NULL;
+struct BTree *np = NULL;
+struct BTree *x = NULL;
+//creation of node
+struct BTree* init() {
+   int i;
+   np = (struct BTree*)malloc(sizeof(struct BTree));
+   //order 6
+   np-&gt;d = (int*)malloc(6 * sizeof(int));
+   np-&gt;child_ptr = (struct BTree**)malloc(7 * sizeof(struct BTree*));
+   np-&gt;l = 1;
+   np-&gt;n = 0;
+   for (i = 0; i &lt; 7; i++) {
+      np-&gt;child_ptr[i] = NULL;
+   }
+   return np;
+}
+//traverse the tree
+void traverse(struct BTree *p) {
+   printf("\n");
+   int i;
+   for (i = 0; i &lt; p-&gt;n; i++) {
+      if (p-&gt;l == 0) {
+         traverse(p-&gt;child_ptr[i]);
+      }
+      printf(" %d", p-&gt;d[i]);
+   }
+   if (p-&gt;l == 0) {
+      traverse(p-&gt;child_ptr[i]);
+   }
+   printf("\n");
+}
+//sort the tree
+void sort(int *p, int n) {
+   int i, j, t;
+   for (i = 0; i &lt; n; i++) {
+      for (j = i; j &lt;= n; j++) {
+         if (p[i] &gt; p[j]) {
+            t = p[i];
+            p[i] = p[j];
+            p[j] = t;
+         }
+      }
+   }
+}
+int split_child(struct BTree *x, int i) {
+   int j, mid;
+   struct BTree *np1, *np3, *y;
+   np3 = init();
+   //create new node
+   np3-&gt;l = 1;
+   if (i == -1) {
+      mid = x-&gt;d[2];
+      //find mid
+      x-&gt;d[2] = 0;
+      x-&gt;n--;
+      np1 = init();
+      np1-&gt;l = 0;
+      x-&gt;l = 1;
+      for (j = 3; j &lt; 6; j++) {
+         np3-&gt;d[j - 3] = x-&gt;d[j];
+         np3-&gt;child_ptr[j - 3] = x-&gt;child_ptr[j];
+         np3-&gt;n++;
+         x-&gt;d[j] = 0;
+         x-&gt;n--;
+      }
+      for (j = 0; j &lt; 6; j++) {
+         x-&gt;child_ptr[j] = NULL;
+      }
+      np1-&gt;d[0] = mid;
+      np1-&gt;child_ptr[np1-&gt;n] = x;
+      np1-&gt;child_ptr[np1-&gt;n + 1] = np3;
+      np1-&gt;n++;
+      r = np1;
+   } else {
+      y = x-&gt;child_ptr[i];
+      mid = y-&gt;d[2];
+      y-&gt;d[2] = 0;
+      y-&gt;n--;
+      for (j = 3; j &lt; 6; j++) {
+         np3-&gt;d[j - 3] = y-&gt;d[j];
+         np3-&gt;n++;
+         y-&gt;d[j] = 0;
+         y-&gt;n--;
+      }
+      x-&gt;child_ptr[i + 1] = y;
+      x-&gt;child_ptr[i + 1] = np3;
+   }
+   return mid;
+}
+void insert(int a) {
+   int i, t;
+   x = r;
+   if (x == NULL) {
+      r = init();
+      x = r;
+   } else {
+      if (x-&gt;l == 1 &amp;&amp; x-&gt;n == 6) {
+         t = split_child(x, -1);
+         x = r;
+         for (i = 0; i &lt; x-&gt;n; i++) {
+            if (a &gt; x-&gt;d[i] &amp;&amp; a &lt; x-&gt;d[i + 1]) {
+               i++;
+               break;
+            } else if (a &lt; x-&gt;d[0]) {
+               break;
+            } else {
+               continue;
+            }
+         }
+         x = x-&gt;child_ptr[i];
+      } else {
+         while (x-&gt;l == 0) {
+            for (i = 0; i &lt; x-&gt;n; i++) {
+               if (a &gt; x-&gt;d[i] &amp;&amp; a &lt; x-&gt;d[i + 1]) {
+                  i++;
+                  break;
+               } else if (a &lt; x-&gt;d[0]) {
+                  break;
+               } else {
+                  continue;
+               }
+            }
+            if (x-&gt;child_ptr[i]-&gt;n == 6) {
+               t = split_child(x, i);
+               x-&gt;d[x-&gt;n] = t;
+               x-&gt;n++;
+               continue;
+            } else {
+               x = x-&gt;child_ptr[i];
+            }
+         }
+      }
+   }
+   x-&gt;d[x-&gt;n] = a;
+   sort(x-&gt;d, x-&gt;n);
+   x-&gt;n++;
+}
+
+int main() {
+   int i, n, t;
+   insert(10);
+   insert(20);
+   insert(30);
+   insert(40);
+   insert(50);
+   printf("Insertion Done");
+   printf("\nB tree:");
+   traverse(r);
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+B tree:
+ 10 20 30 40 50
+</pre>
+</div>
+    <div class="tab-content" data-content="tabs1-cpp">
+      <pre class="demo-code notranslate language-cpp" data-lang="cpp">
+#include&lt;iostream&gt;
+using namespace std;
+struct BTree {//node declaration
+   int *d;
+   BTree **child_ptr;
+   bool l;
+   int n;
+}*r = NULL, *np = NULL, *x = NULL;
+
+BTree* init() {//creation of node
+   int i;
+   np = new BTree;
+   np-&gt;d = new int[6];//order 6
+   np-&gt;child_ptr = new BTree *[7];
+   np-&gt;l = true;
+   np-&gt;n = 0;
+   for (i = 0; i &lt; 7; i++) {
+      np-&gt;child_ptr[i] = NULL;
+   }
+   return np;
+}
+
+void traverse(BTree *p) { //traverse the tree
+   cout&lt;&lt;endl;
+   int i;
+   for (i = 0; i &lt; p-&gt;n; i++) {
+      if (p-&gt;l == false) {
+         traverse(p-&gt;child_ptr[i]);
+      }
+      cout &lt;&lt; " " &lt;&lt; p-&gt;d[i];
+   }
+   if (p-&gt;l == false) {
+      traverse(p-&gt;child_ptr[i]);
+   }
+   cout&lt;&lt;endl;
+}
+
+void sort(int *p, int n){ //sort the tree
+   int i, j, t;
+   for (i = 0; i &lt; n; i++) {
+      for (j = i; j &lt;= n; j++) {
+         if (p[i] &gt;p[j]) {
+            t = p[i];
+            p[i] = p[j];
+            p[j] = t;
+         }
+      }
+   }
+}
+
+int split_child(BTree *x, int i) {
+   int j, mid;
+   BTree *np1, *np3, *y;
+   np3 = init();//create new node
+   np3-&gt;l = true;
+   if (i == -1) {
+      mid = x-&gt;d[2];//find mid
+      x-&gt;d[2] = 0;
+      x-&gt;n--;
+      np1 = init();
+      np1-&gt;l= false;
+      x-&gt;l= true;
+      for (j = 3; j &lt; 6; j++) {
+         np3-&gt;d[j - 3] = x-&gt;d[j];
+         np3-&gt;child_ptr[j - 3] = x-&gt;child_ptr[j];
+         np3-&gt;n++;
+         x-&gt;d[j] = 0;
+         x-&gt;n--;
+      }
+      for (j = 0; j &lt; 6; j++) {
+         x-&gt;child_ptr[j] = NULL;
+      }
+      np1-&gt;d[0] = mid;
+      np1-&gt;child_ptr[np1-&gt;n] = x;
+      np1-&gt;child_ptr[np1-&gt;n + 1] = np3;
+      np1-&gt;n++;
+      r = np1;
+   } else {
+      y = x-&gt;child_ptr[i];
+      mid = y-&gt;d[2];
+      y-&gt;d[2] = 0;
+      y-&gt;n--;
+      for (j = 3; j &lt;6 ; j++) {
+         np3-&gt;d[j - 3] = y-&gt;d[j];
+         np3-&gt;n++;
+         y-&gt;d[j] = 0;
+         y-&gt;n--;
+      }
+      x-&gt;child_ptr[i + 1] = y;
+      x-&gt;child_ptr[i + 1] = np3;
+   }
+   return mid;
+}
+
+void insert(int a) {
+   int i, t;
+   x = r;
+   if (x == NULL) {
+      r = init();
+      x = r;
+   } else {
+      if (x-&gt;l== true &amp;&amp; x-&gt;n == 6) {
+         t = split_child(x, -1);
+         x = r;
+         for (i = 0; i &lt; (x-&gt;n); i++) {
+            if ((a &gt;x-&gt;d[i]) &amp;&amp; (a &lt; x-&gt;d[i + 1])) {
+               i++;
+               break;
+            } else if (a &lt; x-&gt;d[0]) {
+               break;
+            } else {
+               continue;
+            }
+         }
+         x = x-&gt;child_ptr[i];
+      } else {
+         while (x-&gt;l == false) {
+            for (i = 0; i &lt; (x-&gt;n); i++) {
+               if ((a &gt;x-&gt;d[i]) &amp;&amp; (a &lt; x-&gt;d[i + 1])) {
+                  i++;
+                  break;
+               } else if (a &lt; x-&gt;d[0]) {
+                  break;
+               } else {
+                  continue;
+               }
+            }
+            if ((x-&gt;child_ptr[i])-&gt;n == 6) {
+               t = split_child(x, i);
+               x-&gt;d[x-&gt;n] = t;
+               x-&gt;n++;
+               continue;
+            } else {
+               x = x-&gt;child_ptr[i];
+            }
+         }
+      }
+   }
+   x-&gt;d[x-&gt;n] = a;
+   sort(x-&gt;d, x-&gt;n);
+   x-&gt;n++;
+}
+
+int main() {
+   int i, n, t;
+   insert(10);
+   insert(20);
+   insert(30);
+   insert(40);
+   insert(50);
+   cout&lt;&lt;"Insertion Done";
+   cout&lt;&lt;"\nB tree:";
+   traverse(r);
+}
+</pre>
+<h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+B tree:
+ 10 20 30 40 50
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs1-java">
+    <pre class="demo-code notranslate language-java" data-lang="java">
+//Java code for B trees 
+import java.util.Arrays;
+class BTree {
+    private int[] d;
+    private BTree[] child_ptr;
+    private boolean l;
+    private int n;
+    public BTree() {
+        d = new int[6]; // order 6
+        child_ptr = new BTree[7];
+        l = true;
+        n = 0;
+        Arrays.fill(child_ptr, null);
+    }
+    public void traverse() {
+        System.out.println("B tree: ");
+        for (int i = 0; i &lt; n; i++) {
+            if (!l) {
+                child_ptr[i].traverse();
+            }
+            System.out.print(d[i] + " ");
+        }
+        if (!l) {
+            child_ptr[n].traverse();
+        }
+        System.out.println();
+    }
+   public void sort() {
+        Arrays.sort(d, 0, n);
+    }
+    public int splitChild(int i) {
+        int j, mid;
+        BTree np1, np3, y;
+        np3 = new BTree();
+        np3.l = true;
+        if (i == -1) {
+            mid = d[2];
+            d[2] = 0;
+            n--;
+            np1 = new BTree();
+            np1.l = false;
+            l = true;
+            for (j = 3; j &lt; 6; j++) {
+                np3.d[j - 3] = d[j];
+                np3.n++;
+                d[j] = 0;
+                n--;
+            }
+            for (j = 0; j &lt; 6; j++) {
+                np3.child_ptr[j] = child_ptr[j + 3];
+                child_ptr[j + 3] = null;
+            }
+            np1.d[0] = mid;
+            np1.child_ptr[0] = this;
+            np1.child_ptr[1] = np3;
+            np1.n++;
+            return mid;
+        } else {
+            y = child_ptr[i];
+            mid = y.d[2];
+            y.d[2] = 0;
+            y.n--;
+            for (j = 3; j &lt; 6; j++) {
+                np3.d[j - 3] = y.d[j];
+                np3.n++;
+                y.d[j] = 0;
+                y.n--;
+            }
+            child_ptr[i + 1] = y;
+            child_ptr[i + 2] = np3;
+            return mid;
+        }
+    }
+    public void insert(int a) {
+        int i, t;
+        BTree x = this;
+        if (x.l &amp;&amp; x.n == 6) {
+            t = x.splitChild(-1);
+            x = this;
+            for (i = 0; i &gt; x.n; i++) {
+                if (a &gt; x.d[i] &amp;&amp; a &lt; x.d[i + 1]) {
+                    i++;
+                    break;
+                } else if (a &lt; x.d[0]) {
+                    break;
+                }
+            }
+            x = x.child_ptr[i];
+        } else {
+            while (!x.l) {
+                for (i = 0; i &lt; x.n; i++) {
+                    if (a &gt; x.d[i] &amp;&amp; a &lt; x.d[i + 1]) {
+                        i++;
+                        break;
+                    } else if (a &lt; x.d[0]) {
+                        break;
+                    }
+                }
+                if (x.child_ptr[i].n == 6) {
+                    t = x.splitChild(i);
+                    x.d[x.n] = t;
+                    x.n++;
+                    continue;
+                }
+                x = x.child_ptr[i];
+            }
+        }
+        x.d[x.n] = a;
+        x.sort();
+        x.n++;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        BTree bTree = new BTree();
+        bTree.insert(20);
+        bTree.insert(10);
+        bTree.insert(40);
+        bTree.insert(30);
+        bTree.insert(50); 
+		System.out.print("Insertion Done\n");
+		// Duplicate value, ignored
+        //call the traverse method
+        bTree.traverse();
+    }
+}
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+B tree: 
+10 20 30 40 50 
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs1-python">
+      <pre class="demo-code notranslate language-python" data-lang="python3">
+#python program for B treesa
+class BTree:
+    def __init__(self):
+        #node declartion
+        self.d = [0] * 6
+        self.child_ptr = [None] * 7
+        self.l = True
+        self.n = 0
+
+#creation of node
+def init():
+    np = BTree()
+    np.l = True
+    np.n = 0
+    return np
+
+#traverse the tree 
+def traverse(p):
+    if p is not None:
+        for i in range(p.n):
+            if not p.l:
+                traverse(p.child_ptr[i])
+            print(p.d[i], end=" ")
+        if not p.l:
+            traverse(p.child_ptr[p.n])
+ #sort the tree   
+def sort(p, n):
+    for i in range(n):
+        for j in range(i, n+1):
+            if p[i] &gt; p[j]:
+                p[i], p[j] = p[j], p[i]
+
+def split_child(x, i):
+    np3 = init()
+    #create new node
+    np3.l = True
+    if i == -1:
+        mid = x.d[2]
+        #find mid
+        x.d[2] = 0
+        x.n -= 1
+        np1 = init()
+        np1.l = False
+        x.l = True
+        for j in range(3, 6):
+            np3.d[j-3] = x.d[j]
+            np3.child_ptr[j-3] = x.child_ptr[j]
+            np3.n += 1
+            x.d[j] = 0
+            x.n -= 1
+        for j in range(6):
+            x.child_ptr[j] = None
+        np1.d[0] = mid
+        np1.child_ptr[np1.n] = x
+        np1.child_ptr[np1.n + 1] = np3
+        np1.n += 1
+        return np1
+    else:
+        y = x.child_ptr[i]
+        mid = y.d[2]
+        y.d[2] = 0
+        y.n -= 1
+        for j in range(3, 6):
+            np3.d[j-3] = y.d[j]
+            np3.n += 1
+            y.d[j] = 0
+            y.n -= 1
+        x.child_ptr[i + 1] = y
+        x.child_ptr[i + 1] = np3
+    return mid
+
+def insert(a):
+    global r, x
+    if r is None:
+        r = init()
+        x = r
+    else:
+        if x.l and x.n == 6:
+            t = split_child(x, -1)
+            x = r
+            for i in range(x.n):
+                if a &gt; x.d[i] and a &lt; x.d[i + 1]:
+                    i += 1
+                    break
+                elif a &lt; x.d[0]:
+                    break
+                else:
+                    continue
+            x = x.child_ptr[i]
+        else:
+            while not x.l:
+                for i in range(x.n):
+                    if a &gt; x.d[i] and a &lt; x.d[i + 1]:
+                        i += 1
+                        break
+                    elif a &lt; x.d[0]:
+                        break
+                    else:
+                        continue
+                if x.child_ptr[i].n == 6:
+                    t = split_child(x, i)
+                    x.d[x.n] = t
+                    x.n += 1
+                    continue
+                else:
+                    x = x.child_ptr[i]
+    x.d[x.n] = a
+    sort(x.d, x.n)
+    x.n += 1
+if __name__ == '__main__':
+    r = None
+    x = None
+    insert(10)
+    insert(20)
+    insert(30)
+    insert(40)
+    insert(50)
+    print("Insertion Done")
+    print("B tree:")
+    traverse(r)
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+B tree:
+10 20 30 40 50 
+</pre>
+    </div>
+  </div>
+</div>
+<h2 id="deletion">Deletion operation</h2>
+<p>The deletion operation in a B tree is slightly different from the deletion operation of a Binary Search Tree. The procedure to delete a node from a B tree is as follows −</p>
+<p><b>Case 1</b> − If the key to be deleted is in a leaf node and the deletion does not violate the minimum key property, just delete the node.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_key_14.jpg" alt="delete key 14">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/deleted_key_14.jpg" alt="deleted key 14">
+<p><b>Case 2</b> − If the key to be deleted is in a leaf node but the deletion violates the minimum key property, borrow a key from either its left sibling or right sibling. In case if both siblings have exact minimum number of keys, merge the node in either of them.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_key_3.jpg" alt="delete key 13">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/deleted_key_3.jpg" alt="deleted key 3">
+<p><b>Case 3</b> − If the key to be deleted is in an internal node, it is replaced by a key in either left child or right child based on which child has more keys. But if both child nodes have minimum number of keys, theyre merged together.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_key_13.jpg" alt="delete key 13">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/deleted_key_13.jpg" alt="deleted key 13">
+<p><b>Case 4</b> − If the key to be deleted is in an internal node violating the minimum keys property, and both its children and sibling have minimum number of keys, merge the children. Then merge its sibling with its parent.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_key_5.jpg" alt="delete key 5">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/deleted_key_5.jpg" alt="deleted key 5">
+<h3>Example</h3>
+<p>Following are the implementations of this operation in various programming languages −</p>
+<div id="tabs2">
+  <div class="tab-header">
+    <a href="javascript:void(0);" class="tab-title active" data-title="tabs2-c">C</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs2-cpp">C++</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs2-java">Java</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs2-python">Python</a>
+  </div>
+  <div class="tab-container">
+    <div class="tab-content active" data-content="tabs2-c">
+    <pre class="demo-code notranslate language-c" data-lang="c">
+//deletion operation in BTree
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#define MAX 3
+#define MIN 2
+struct BTreeNode {
+   int item[MAX + 1], count;
+   struct BTreeNode *linker[MAX + 1];
+};
+struct BTreeNode *root;
+// creating node
+struct BTreeNode *createNode(int item, struct BTreeNode *child) {
+   struct BTreeNode *newNode;
+   newNode = (struct BTreeNode *)malloc(sizeof(struct BTreeNode));
+   newNode-&gt;item[1] = item;
+   newNode-&gt;count = 1;
+   newNode-&gt;linker[0] = root;
+   newNode-&gt;linker[1] = child;
+   return newNode;
+}
+
+// adding value to the node
+void addValToNode(int item, int pos, struct BTreeNode *node,
+          struct BTreeNode *child) {
+   int j = node-&gt;count;
+   while (j &gt; pos) {
+   node-&gt;item[j + 1] = node-&gt;item[j];
+   node-&gt;linker[j + 1] = node-&gt;linker[j];
+   j--;
+}
+   node-&gt;item[j + 1] = item;
+   node-&gt;linker[j + 1] = child;
+   node-&gt;count++;
+}
+
+// Spliting the node
+void splitNode(int item, int *pval, int pos, struct BTreeNode *node,
+         struct BTreeNode *child, struct BTreeNode **newNode) {
+  int median, j;
+  if (pos &gt; MIN)
+    median = MIN + 1;
+  else
+    median = MIN;
+  *newNode = (struct BTreeNode *)malloc(sizeof(struct BTreeNode));
+  j = median + 1;
+  while (j &lt;= MAX) {
+    (*newNode)-&gt;item[j - median] = node-&gt;item[j];
+    (*newNode)-&gt;linker[j - median] = node-&gt;linker[j];
+    j++;
+  }
+  node-&gt;count = median;
+  (*newNode)-&gt;count = MAX - median;
+
+  if (pos &lt;= MIN) {
+    addValToNode(item, pos, node, child);
+  } else {
+    addValToNode(item, pos - median, *newNode, child);
+  }
+  *pval = node-&gt;item[node-&gt;count];
+  (*newNode)-&gt;linker[0] = node-&gt;linker[node-&gt;count];
+  node-&gt;count--;
+}
+
+// Set the value in the node
+int setValueInNode(int item, int *pval,
+           struct BTreeNode *node, struct BTreeNode **child) {
+int pos;
+if (!node) {
+   *pval = item;
+   *child = NULL;
+   return 1;
+}
+if (item &lt; node-&gt;item[1]) {
+   pos = 0;
+} else {
+   for (pos = node-&gt;count;
+      (item &lt; node-&gt;item[pos] &amp;&amp; pos &gt; 1); pos--);
+      if (item == node-&gt;item[pos]) {
+         printf("Duplicates not allowed\n");
+      return 0;
+   }
+}
+if (setValueInNode(item, pval, node-&gt;linker[pos], child)) {
+   if (node-&gt;count &lt; MAX) {
+      addValToNode(*pval, pos, node, *child);
+   } else {
+      splitNode(*pval, pval, pos, node, *child, child);
+      return 1;
+   }
+ }
+   return 0;
+}
+
+// inserting elements in BTree
+void insert(int item) {
+   int flag, i;
+   struct BTreeNode *child;   
+   flag = setValueInNode(item, &amp;i, root, &amp;child);
+   if (flag)
+      root = createNode(i, child);
+}
+
+// Copy the successor
+void copySuccessor(struct BTreeNode *myNode, int pos) {
+   struct BTreeNode *dummy;
+   dummy = myNode-&gt;linker[pos];   
+   for (; dummy-&gt;linker[0] != NULL;)
+      dummy = dummy-&gt;linker[0];
+   myNode-&gt;item[pos] = dummy-&gt;item[1];
+}
+
+// Remove the value in BTree
+void removeVal(struct BTreeNode *myNode, int pos) {
+   int i = pos + 1;
+   while (i &lt;= myNode-&gt;count) {
+      myNode-&gt;item[i - 1] = myNode-&gt;item[i];
+      myNode-&gt;linker[i - 1] = myNode-&gt;linker[i];
+      i++;
+   }
+   myNode-&gt;count--;
+}
+
+// right shift
+void rightShift(struct BTreeNode *myNode, int pos) {
+   struct BTreeNode *x = myNode-&gt;linker[pos];
+   int j = x-&gt;count;   
+   while (j &gt; 0) {
+      x-&gt;item[j + 1] = x-&gt;item[j];
+      x-&gt;linker[j + 1] = x-&gt;linker[j];
+   }
+   x-&gt;item[1] = myNode-&gt;item[pos];
+   x-&gt;linker[1] = x-&gt;linker[0];
+   x-&gt;count++;   
+   x = myNode-&gt;linker[pos - 1];
+   myNode-&gt;item[pos] = x-&gt;item[x-&gt;count];
+   myNode-&gt;linker[pos] = x-&gt;linker[x-&gt;count];
+   x-&gt;count--;
+   return;
+}
+
+// left shift
+void leftShift(struct BTreeNode *myNode, int pos) {
+   int j = 1;
+   struct BTreeNode *x = myNode-&gt;linker[pos - 1];  
+   x-&gt;count++;
+   x-&gt;item[x-&gt;count] = myNode-&gt;item[pos];
+   x-&gt;linker[x-&gt;count] = myNode-&gt;linker[pos]-&gt;linker[0];   
+   x = myNode-&gt;linker[pos];
+   myNode-&gt;item[pos] = x-&gt;item[1];
+   x-&gt;linker[0] = x-&gt;linker[1];
+   x-&gt;count--;  
+   while (j &lt;= x-&gt;count) {
+      x-&gt;item[j] = x-&gt;item[j + 1];
+      x-&gt;linker[j] = x-&gt;linker[j + 1];
+      j++;
+   }
+   return;
+}
+
+// Merge the nodes
+void mergeNodes(struct BTreeNode *myNode, int pos) {
+   int j = 1;
+   struct BTreeNode *x1 = myNode-&gt;linker[pos], *x2 = myNode-&gt;linker[pos   - 1];   
+   x2-&gt;count++;
+   x2-&gt;item[x2-&gt;count] = myNode-&gt;item[pos];
+   x2-&gt;linker[x2-&gt;count] = myNode-&gt;linker[0];   
+   while (j &lt;= x1-&gt;count) {
+      x2-&gt;count++;
+      x2-&gt;item[x2-&gt;count] = x1-&gt;item[j];
+      x2-&gt;linker[x2-&gt;count] = x1-&gt;linker[j];
+      j++;
+   j = pos;
+   while (j &lt; myNode-&gt;count) {
+       myNode-&gt;item[j] = myNode-&gt;item[j + 1];
+       myNode-&gt;linker[j] = myNode-&gt;linker[j + 1];
+       j++;
+   }
+   myNode-&gt;count--;
+   free(x1);
+   }
+}
+
+// Adjust the node in BTree
+void adjustNode(struct BTreeNode *myNode, int pos) {
+  if (!pos) {
+    if (myNode-&gt;linker[1]-&gt;count &gt; MIN) {
+      leftShift(myNode, 1);
+    } else {
+      mergeNodes(myNode, 1);
+    }
+  } else {
+    if (myNode-&gt;count != pos) {
+      if (myNode-&gt;linker[pos - 1]-&gt;count &gt; MIN) {
+        rightShift(myNode, pos);
+      } else {
+        if (myNode-&gt;linker[pos + 1]-&gt;count &gt; MIN) {
+          leftShift(myNode, pos + 1);
+        } else {
+          mergeNodes(myNode, pos);
+        }
+      }
+   } else {
+      if (myNode-&gt;linker[pos - 1]-&gt;count &gt; MIN)
+         rightShift(myNode, pos);
+      else
+         mergeNodes(myNode, pos);
+    }
+  }
+}
+
+// Delete a value from the node
+int delValFromNode(int item, struct BTreeNode *myNode) {
+   int pos, flag = 0;
+   if (myNode) {
+      if (item &lt; myNode-&gt;item[1]) {
+      pos = 0;
+      flag = 0;
+   }else {
+      for (pos = myNode-&gt;count; (item &lt; myNode-&gt;item[pos] &amp;&amp; pos &gt; 1); pos--);
+         if (item == myNode-&gt;item[pos]) {
+            flag = 1;
+         } else {
+            flag = 0;
+         }
+    }
+    if (flag) {
+       if (myNode-&gt;linker[pos - 1]) {
+          copySuccessor(myNode, pos);
+          flag = delValFromNode(myNode-&gt;item[pos], myNode-&gt;linker[pos]);
+          if (flag == 0) {
+             printf("Given data is not present in B-Tree\n");
+           }
+          } else {
+             removeVal(myNode, pos);
+        }
+    } else {
+      flag = delValFromNode(item, myNode-&gt;linker[pos]);
+    }
+    if (myNode-&gt;linker[pos]) {
+      if (myNode-&gt;linker[pos]-&gt;count &lt; MIN)
+        adjustNode(myNode, pos);
+    }
+  }
+  return flag;
+}
+
+// Delete operaiton in BTree
+void delete (int item, struct BTreeNode *myNode) {
+   struct BTreeNode *tmp;
+      if (!delValFromNode(item, myNode)) {
+         printf("Not present\n");
+         return;
+      } else {
+      if (myNode-&gt;count == 0) {
+         tmp = myNode;
+         myNode = myNode-&gt;linker[0];
+         free(tmp);
+      }
+   }
+   root = myNode;
+   return;
+}
+
+void display(struct BTreeNode *myNode) {
+   int i;
+   if (myNode) {
+      for (i = 0; i &lt; myNode-&gt;count; i++) {
+         display(myNode-&gt;linker[i]);
+         printf("%d ", myNode-&gt;item[i + 1]);
+      }
+      display(myNode-&gt;linker[i]);
+   }
+}
+int main() {
+   int item, ch;
+   insert(8);
+   insert(9);
+   insert(10);
+   insert(11);
+   insert(15);
+   insert(16);
+   insert(17);
+   insert(18);
+   insert(20);
+   insert(23);
+   printf("Insertion Done");
+   printf("\nBTree elements before deletion: \n");
+   display(root);
+   int ele = 20;
+   printf("\nThe element to be deleted: %d", ele);
+   delete (ele, root);
+   printf("\nBTree elements before deletion: \n");
+   display(root);
+}
+</pre>
+<h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+BTree elements before deletion: 
+8 9 10 11 15 16 17 18 20 23 
+The element to be deleted: 20
+BTree elements before deletion: 
+8 9 10 11 15 16 17 18 23 8 9 23 
+</pre>
+</div>
+    <div class="tab-content" data-content="tabs2-cpp">
+      <pre class="demo-code notranslate language-cpp" data-lang="cpp">
+#include &lt;iostream&gt;
+using namespace std;
+class BTreeNode {
+   int *keys;
+   int t;
+   BTreeNode **C;
+   int n;
+   bool leaf;
+   public:
+   BTreeNode(int _t, bool _leaf);
+   void display();
+   int findKey(int k);
+   void insertNonFull(int k);
+   void splitChild(int i, BTreeNode *y);
+   void deletion(int k);
+   void removeFromLeaf(int idx);
+   void removeFromNonLeaf(int idx);
+   int getPredecessor(int idx);
+   int getSuccessor(int idx);
+   void fill(int idx);
+   void borrowFromPrev(int idx);
+   void borrowFromNext(int idx);
+   void merge(int idx);
+   friend class BTree;
+};
+class BTree {
+   BTreeNode *root;
+   int t;
+   public:
+   BTree(int _t) {
+      root = NULL;
+      t = _t;
+}
+void display() {
+   if (root != NULL)
+      root-&gt;display();
+}
+void insert(int k);
+void deletion(int k);
+};
+// B tree node
+BTreeNode::BTreeNode(int t1, bool leaf1) {
+   t = t1;
+   leaf = leaf1;
+   keys = new int[2 * t - 1];
+   C = new BTreeNode *[2 * t];
+   n = 0;
+}
+// Find the key
+int BTreeNode::findKey(int k) {
+   int idx = 0;
+   while (idx &lt; n &amp;&amp; keys[idx] &lt; k)
+      ++idx;
+   return idx;
+}
+
+// Deletion operation
+void BTreeNode::deletion(int k) {
+   int idx = findKey(k);
+   if (idx &lt; n &amp;&amp; keys[idx] == k) {
+      if (leaf)
+         removeFromLeaf(idx);
+      else
+         removeFromNonLeaf(idx);
+   }else {
+      if (leaf) {
+         cout &lt;&lt; "The key " &lt;&lt; k &lt;&lt; " is does not exist in the tree\n";
+         return;
+       }
+      bool flag = ((idx == n) ? true : false);
+      if (C[idx]-&gt;n &lt; t)
+         fill(idx);
+      if (flag &amp;&amp; idx &gt; n)
+         C[idx - 1]-&gt;deletion(k);
+      else
+         C[idx]-&gt;deletion(k);
+  }
+  return;
+}
+// Remove from the leaf
+void BTreeNode::removeFromLeaf(int idx) {
+   for (int i = idx + 1; i &lt; n; ++i)
+      keys[i - 1] = keys[i];
+      n--;
+   return;
+}
+// Delete from non leaf node
+void BTreeNode::removeFromNonLeaf(int idx) {
+   int k = keys[idx];
+   if (C[idx]-&gt;n &gt;= t) {
+      int pred = getPredecessor(idx);
+      keys[idx] = pred;
+      C[idx]-&gt;deletion(pred);
+   }
+   else if (C[idx + 1]-&gt;n &gt;= t) {
+      int succ = getSuccessor(idx);
+      keys[idx] = succ;
+      C[idx + 1]-&gt;deletion(succ);
+   }
+   else {
+      merge(idx);
+      C[idx]-&gt;deletion(k);
+   }
+   return;
+}
+
+int BTreeNode::getPredecessor(int idx) {
+   BTreeNode *cur = C[idx];
+   while (!cur-&gt;leaf)
+      cur = cur-&gt;C[cur-&gt;n];
+   return cur-&gt;keys[cur-&gt;n - 1];
+}
+
+int BTreeNode::getSuccessor(int idx) {
+   BTreeNode *cur = C[idx + 1];
+   while (!cur-&gt;leaf)
+      cur = cur-&gt;C[0];
+   return cur-&gt;keys[0];
+}
+void BTreeNode::fill(int idx) {
+   if (idx != 0 &amp;&amp; C[idx - 1]-&gt;n &gt;= t)
+      borrowFromPrev(idx);
+   else if (idx != n &amp;&amp; C[idx + 1]-&gt;n &gt;= t)
+      borrowFromNext(idx);
+   else {
+      if (idx != n)
+         merge(idx);
+      else
+         merge(idx - 1);
+   }
+   return;
+}
+
+// Borrow from previous
+void BTreeNode::borrowFromPrev(int idx) {
+   BTreeNode *child = C[idx];
+   BTreeNode *sibling = C[idx - 1];
+   for (int i = child-&gt;n - 1; i &gt;= 0; --i)
+      child-&gt;keys[i + 1] = child-&gt;keys[i];
+   if (!child-&gt;leaf) {
+      for (int i = child-&gt;n; i &gt;= 0; --i)
+      child-&gt;C[i + 1] = child-&gt;C[i];
+}
+child-&gt;keys[0] = keys[idx - 1];
+if (!child-&gt;leaf)
+   child-&gt;C[0] = sibling-&gt;C[sibling-&gt;n];
+   keys[idx - 1] = sibling-&gt;keys[sibling-&gt;n - 1];
+   child-&gt;n += 1;
+   sibling-&gt;n -= 1;
+   return;
+}
+
+// Borrow from the next
+void BTreeNode::borrowFromNext(int idx) {
+   BTreeNode *child = C[idx];
+   BTreeNode *sibling = C[idx + 1];
+   child-&gt;keys[(child-&gt;n)] = keys[idx];
+   if (!(child-&gt;leaf))
+      child-&gt;C[(child-&gt;n) + 1] = sibling-&gt;C[0];
+      keys[idx] = sibling-&gt;keys[0];
+      for (int i = 1; i &lt; sibling-&gt;n; ++i)
+      sibling-&gt;keys[i - 1] = sibling-&gt;keys[i];
+
+   if (!sibling-&gt;leaf) {
+      for (int i = 1; i &lt;= sibling-&gt;n; ++i)
+      sibling-&gt;C[i - 1] = sibling-&gt;C[i];
+}
+   child-&gt;n += 1;
+   sibling-&gt;n -= 1;
+   return;
+}
+
+// Merge
+void BTreeNode::merge(int idx) {
+   BTreeNode *child = C[idx];
+   BTreeNode *sibling = C[idx + 1];
+   child-&gt;keys[t - 1] = keys[idx];
+   for (int i = 0; i &lt; sibling-&gt;n; ++i)
+      child-&gt;keys[i + t] = sibling-&gt;keys[i];
+   if (!child-&gt;leaf) {
+      for (int i = 0; i &lt;= sibling-&gt;n; ++i)
+      child-&gt;C[i + t] = sibling-&gt;C[i];
+   }
+   for (int i = idx + 1; i &lt; n; ++i)keys[i - 1] = keys[i];
+   for (int i = idx + 2; i &lt;= n; ++i)
+      C[i - 1] = C[i];
+   child-&gt;n += sibling-&gt;n + 1;
+   n--;
+   delete (sibling);
+  return;
+}
+
+// Insertion operation
+void BTree::insert(int k) {
+  if (root == NULL) {
+    root = new BTreeNode(t, true);
+    root-&gt;keys[0] = k;
+    root-&gt;n = 1;
+  } else {
+    if (root-&gt;n == 2 * t - 1) {
+      BTreeNode *s = new BTreeNode(t, false);
+
+      s-&gt;C[0] = root;
+
+      s-&gt;splitChild(0, root);
+
+      int i = 0;
+      if (s-&gt;keys[0] &lt; k)
+        i++;
+      s-&gt;C[i]-&gt;insertNonFull(k);
+
+      root = s;
+    } else
+      root-&gt;insertNonFull(k);
+  }
+}
+
+// Insertion non full
+void BTreeNode::insertNonFull(int k) {
+   int i = n - 1;
+   if (leaf == true) {
+      while (i &gt;= 0 &amp;&amp; keys[i] &gt; k) {
+      keys[i + 1] = keys[i];
+      i--;
+   }
+   keys[i + 1] = k;
+   n = n + 1;
+} else {
+   while (i &gt;= 0 &amp;&amp; keys[i] &gt; k)
+      i--;
+      if (C[i + 1]-&gt;n == 2 * t - 1) {
+         splitChild(i + 1, C[i + 1]);
+      if (keys[i + 1] &lt; k)
+         i++;
+    }
+    C[i + 1]-&gt;insertNonFull(k);
+  }
+}
+
+// Split child
+void BTreeNode::splitChild(int i, BTreeNode *y) {
+   BTreeNode *z = new BTreeNode(y-&gt;t, y-&gt;leaf);
+   z-&gt;n = t - 1;
+   for (int j = 0; j &lt; t - 1; j++)
+      z-&gt;keys[j] = y-&gt;keys[j + t];
+   if (y-&gt;leaf == false) {
+      for (int j = 0; j &lt; t; j++)
+      z-&gt;C[j] = y-&gt;C[j + t];
+  }
+  y-&gt;n = t - 1;
+   for (int j = n; j &gt;= i + 1; j--)
+      C[j + 1] = C[j];
+      C[i + 1] = z;
+   for (int j = n - 1; j &gt;= i; j--)
+      keys[j + 1] = keys[j];
+      keys[i] = y-&gt;keys[t - 1];
+   n = n + 1;
+}
+
+// Display the BTree
+void BTreeNode::display() {
+   int i;
+   for (i = 0; i &lt; n; i++) {
+      if (leaf == false)
+      C[i]-&gt;display();
+   cout &lt;&lt;keys[i]&lt;&lt;" ";
+  }
+  if (leaf == false)
+    C[i]-&gt;display();
+}
+
+// Delete Operation
+void BTree::deletion(int k) {
+   if (!root) {
+      cout &lt;&lt; "The tree is empty\n";
+      return;
+   }
+   root-&gt;deletion(k);
+   if (root-&gt;n == 0) {
+      BTreeNode *tmp = root;
+      if (root-&gt;leaf)
+         root = NULL;
+       else
+         root = root-&gt;C[0];
+   delete tmp;
+  }
+return;
+}
+
+int main() {
+   BTree t(3);
+   t.insert(8);
+   t.insert(9);
+   t.insert(10);
+   t.insert(11);
+   t.insert(15);
+   t.insert(16);
+   t.insert(17);
+   t.insert(18);
+   t.insert(20);
+   t.insert(23);
+   cout &lt;&lt; "Insertion Done";
+   cout &lt;&lt; "\nBTree elements before deletion: "&lt;&lt;endl;
+   t.display();
+   int ele = 20;
+   cout &lt;&lt; "\nThe element to be deleted: "&lt;&lt;ele;
+   t.deletion(20);   
+   cout &lt;&lt; "\nBTree elements before deletion: "&lt;&lt;endl;
+   t.display();
+}
+</pre>
+<h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+BTree elements before deletion: 
+8 9 10 11 15 16 17 18 20 23 
+The element to be deleted: 20
+BTree elements before deletion: 
+8 9 10 11 15 16 17 18 23 
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs2-java">
+    <pre class="demo-code notranslate language-java" data-lang="java">
+import java.util.*;
+public class BTree {
+   private int T;
+   public class Node {
+      int n;
+      int key[] = new int[2 * T - 1];
+      Node child[] = new Node[2 * T];
+      boolean leaf = true;
+      public int Find(int k) {
+         for (int i = 0; i &lt; this.n; i++) {
+            if (this.key[i] == k) {
+               return i;
+            }
+         }
+      return -1;
+   };
+}
+public BTree(int t) {
+   T = t;
+   root = new Node();
+   root.n = 0;
+   root.leaf = true;
+}
+private Node root;
+//searcing key in the BTree
+private Node search_key(Node x, int key) {
+   int i = 0;
+   if (x == null)
+      return x;
+   for (i = 0; i &lt; x.n; i++) {
+      if (key &lt; x.key[i]) {
+         break;
+      }
+      if (key == x.key[i]) {
+         return x;
+      }
+   }
+   if (x.leaf) {
+      return null;
+   } else {
+      return search_key(x.child[i], key);
+   }
+}
+//spliting child
+private void Split_child(Node x, int pos, Node y) {
+   Node z = new Node();
+   z.leaf = y.leaf;
+   z.n = T - 1;
+   for (int j = 0; j &lt; T - 1; j++) {
+      z.key[j] = y.key[j + T];
+   }
+   if (!y.leaf) {
+      for (int j = 0; j &lt; T; j++) {
+         z.child[j] = y.child[j + T];
+      }
+   }
+   y.n = T - 1;
+   for (int j = x.n; j &gt;= pos + 1; j--) {
+      x.child[j + 1] = x.child[j];
+   }
+   x.child[pos + 1] = z;
+   
+   for (int j = x.n - 1; j &gt;= pos; j--) {
+      x.key[j + 1] = x.key[j];
+   }
+   x.key[pos] = y.key[T - 1];
+   x.n = x.n + 1;
+}
+//inserting elements in BTree
+public void insert(final int key) {
+   Node r = root;
+   if (r.n == 2 * T - 1) {
+      Node s = new Node();
+      root = s;
+      s.leaf = false;
+      s.n = 0;
+      s.child[0] = r;
+      Split_child(s, 0, r);
+      insert_node(s, key);
+   } else {
+      insert_node(r, key);
+   }
+}
+//inserting nodes in BTree
+final private void insert_node(Node x, int k) {
+   if (x.leaf) {
+      int i = 0;
+      for (i = x.n - 1; i &gt;= 0 &amp;&amp; k &lt; x.key[i]; i--) {
+         x.key[i + 1] = x.key[i];
+      }
+      x.key[i + 1] = k;
+      x.n = x.n + 1;
+   } else {
+      int i = 0;
+      for (i = x.n - 1; i &gt;= 0 &amp;&amp; k &lt; x.key[i]; i--) {
+      }
+      ;
+      i++;
+      Node tmp = x.child[i];
+      if (tmp.n == 2 * T - 1) {
+         Split_child(x, i, tmp);
+         if (k &gt; x.key[i]) {
+            i++;
+         }
+      }
+      insert_node(x.child[i], k);
+   }
+}
+//display the BTree
+public void display() {
+   display(root);
+}
+private void delete(Node x, int key) {
+   int pos = x.Find(key);
+   if (pos != -1) {
+      if (x.leaf) {
+         int i = 0;
+         for (i = 0; i &lt; x.n &amp;&amp; x.key[i] != key; i++) {
+         }
+         ;
+         for (; i &lt; x.n; i++) {
+            if (i != 2 * T - 2) {
+            x.key[i] = x.key[i + 1];
+         }
+      }
+      x.n--;
+      return;
+      }
+      if (!x.leaf) {
+         Node pred = x.child[pos];
+         int predKey = 0;
+         if (pred.n &gt;= T) {
+         for (;;) {
+            if (pred.leaf) {
+               System.out.println(pred.n);
+               predKey = pred.key[pred.n - 1];
+               break;
+            } else {
+               pred = pred.child[pred.n];
+           }
+         }
+         delete(pred, predKey);
+         x.key[pos] = predKey;
+         return;
+       }
+       Node nextNode = x.child[pos + 1];
+       if (nextNode.n &gt;= T) {
+          int nextKey = nextNode.key[0];
+             if (!nextNode.leaf) {
+                nextNode = nextNode.child[0];
+                for (;;) {
+                if (nextNode.leaf) {
+                   nextKey = nextNode.key[nextNode.n - 1];
+                   break;
+                }else {
+                   nextNode = nextNode.child[nextNode.n];
+                }
+              }
+         }
+         delete(nextNode, nextKey);
+         x.key[pos] = nextKey;
+         return;
+       }
+       int temp = pred.n + 1;
+       pred.key[pred.n++] = x.key[pos];
+       for (int i = 0, j = pred.n; i &lt; nextNode.n; i++) {
+          pred.key[j++] = nextNode.key[i];
+          pred.n++;
+       }
+       for (int i = 0; i &lt; nextNode.n + 1; i++) {
+          pred.child[temp++] = nextNode.child[i];
+       }
+       x.child[pos] = pred;
+       for (int i = pos; i &lt; x.n; i++) {
+          if (i != 2 * T - 2) {
+             x.key[i] = x.key[i + 1];
+          }
+       }
+       for (int i = pos + 1; i &lt; x.n + 1; i++) {
+          if (i != 2 * T - 1) {
+          x.child[i] = x.child[i + 1];
+       }
+       }
+       x.n--;
+       if (x.n == 0) {
+          if (x == root) {
+          root = x.child[0];
+        }
+        x = x.child[0];
+       }
+       delete(pred, key);
+       return;
+     }
+    }else {
+        for (pos = 0; pos &lt; x.n; pos++) {
+           if (x.key[pos] &gt; key) {
+           break;
+       }
+     }
+     Node tmp = x.child[pos];
+     if (tmp.n &gt;= T) {
+        delete(tmp, key);
+        return;
+     }
+      if (true) {
+         Node nb = null;
+         int devider = -1;
+         
+         if (pos != x.n &amp;&amp; x.child[pos + 1].n &gt;= T) {
+            devider = x.key[pos];
+            nb = x.child[pos + 1];
+            x.key[pos] = nb.key[0];
+            tmp.key[tmp.n++] = devider;
+            tmp.child[tmp.n] = nb.child[0];
+            for (int i = 1; i &lt; nb.n; i++) {
+               nb.key[i - 1] = nb.key[i];
+            }
+            for (int i = 1; i &lt;= nb.n; i++) {
+               nb.child[i - 1] = nb.child[i];
+            }
+         nb.n--;
+         delete(tmp, key);
+         return;
+         }else if (pos != 0 &amp;&amp; x.child[pos - 1].n &gt;= T) {
+            devider = x.key[pos - 1];
+            nb = x.child[pos - 1];
+            x.key[pos - 1] = nb.key[nb.n - 1];
+            Node child = nb.child[nb.n];
+            nb.n--;
+            for (int i = tmp.n; i &gt; 0; i--) {
+               tmp.key[i] = tmp.key[i - 1];
+            }
+            tmp.key[0] = devider;
+            for (int i = tmp.n + 1; i &gt; 0; i--) {
+               tmp.child[i] = tmp.child[i - 1];
+            }
+            tmp.child[0] = child;
+            tmp.n++;
+            delete(tmp, key);
+            return;
+         }else {
+            Node lt = null;
+            Node rt = null;
+            boolean last = false;
+            if (pos != x.n) {
+               devider = x.key[pos];
+               lt = x.child[pos];
+               rt = x.child[pos + 1];
+         }else {
+            devider = x.key[pos - 1];
+            rt = x.child[pos];
+            lt = x.child[pos - 1];
+            last = true;
+            pos--;
+         }
+         for (int i = pos; i &lt; x.n - 1; i++) {
+            x.key[i] = x.key[i + 1];
+         }
+         for (int i = pos + 1; i &lt; x.n; i++) {
+            x.child[i] = x.child[i + 1];
+         }
+         x.n--;
+         lt.key[lt.n++] = devider;
+         
+         for (int i = 0, j = lt.n; i &lt; rt.n + 1; i++, j++) {
+            if (i &lt; rt.n) {
+              lt.key[j] = rt.key[i];
+            }
+            lt.child[j] = rt.child[i];
+         }
+         lt.n += rt.n;
+         if (x.n == 0) {
+            if (x == root) {
+              root = x.child[0];
+            }
+            x = x.child[0];
+         }
+         delete(lt, key);
+         return;
+         }
+      }
+   }
+}
+//deleting element/key in BTree
+public void delete(int key) {
+   Node x = search_key(root, key);
+   if (x == null) {
+      return;
+   }
+   delete(root, key);
+}
+//searching keys
+private void FindKeys(int a, int b, Node x, Stack&lt;Integer&gt; st) {
+   int i = 0;
+   for (i = 0; i &lt; x.n &amp;&amp; x.key[i] &lt; b; i++) {
+      if (x.key[i] &gt; a) {
+         st.push(x.key[i]);
+      }
+   }
+   if (!x.leaf) {
+      for (int j = 0; j &lt; i + 1; j++) {
+         FindKeys(a, b, x.child[j], st);
+      }
+   }
+}
+private void display(Node x) {
+   assert (x == null);
+   for (int i = 0; i &lt; x.n; i++) {
+      System.out.print(x.key[i] + " ");
+   }
+   if (!x.leaf) {
+      for (int i = 0; i &lt; x.n + 1; i++) {
+         display(x.child[i]);
+      }
+   }
+}
+public static void main(String[] args) {
+   BTree b = new BTree(3);
+   //inserting elements in BTree
+   b.insert(8);
+   b.insert(9);
+   b.insert(10);
+   b.insert(11);
+   b.insert(15);
+   b.insert(20);
+   b.insert(17);
+   System.out.println("Insertion done");
+   System.out.println("B Tree elements before deletion: ");
+   b.display();
+   int ele = 10;
+   System.out.print("\nThe element to be deleted: " + ele);
+   //deleting element 10 in BTree
+   b.delete(10);
+   System.out.println("\nB Tree elements after deletion: ");
+   b.display();
+   }
+}
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+Insertion done
+B Tree elements before deletion: 
+10 8 9 11 15 17 20 
+The element to be deleted: 10
+B Tree elements after deletion: 
+11 8 9 15 17 20
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs2-python">
+      <pre class="demo-code notranslate language-python" data-lang="python3">
+#Deletion operation in BTree
+class BTreeNode:
+    def __init__(self, leaf=False):
+        self.leaf = leaf
+        self.keys = []
+        self.child = []
+class BTree:
+    def __init__(self, t):
+        self.root = BTreeNode(True)
+        self.t = t
+    # Insert a key in BTree
+    def insert(self, k):
+        root = self.root
+        if len(root.keys) == (2 * self.t) - 1:
+            temp = BTreeNode()
+            self.root = temp
+            temp.child.insert(0, root)
+            self.split_child(temp, 0)
+            self.insert_non_full(temp, k)
+        else:
+            self.insert_non_full(root, k)
+
+    # Insert if BTree is non full
+    def insert_non_full(self, x, k):
+        i = len(x.keys) - 1
+        if x.leaf:
+            x.keys.append((None, None))
+            while i &gt;= 0 and k[0] &lt; x.keys[i][0]:
+                x.keys[i + 1] = x.keys[i]
+                i -= 1
+            x.keys[i + 1] = k
+        else:
+            while i &gt;= 0 and k[0] &lt; x.keys[i][0]:
+                i -= 1
+            i += 1
+            if len(x.child[i].keys) == (2 * self.t) - 1:
+                self.split_child(x, i)
+                if k[0] &gt; x.keys[i][0]:
+                    i += 1
+            self.insert_non_full(x.child[i], k)
+
+    # Split the child of BTree
+    def split_child(self, x, i):
+        t = self.t
+        y = x.child[i]
+        z = BTreeNode(y.leaf)
+        x.child.insert(i + 1, z)
+        x.keys.insert(i, y.keys[t - 1])
+        z.keys = y.keys[t: (2 * t) - 1]
+        y.keys = y.keys[0: t - 1]
+        if not y.leaf:
+            z.child = y.child[t: 2 * t]
+            y.child = y.child[0: t - 1]
+
+    # Delete a node in BTree
+    def delete(self, x, k):
+        t = self.t
+        i = 0
+        while i &lt; len(x.keys) and k[0] &gt; x.keys[i][0]:
+            i += 1
+        if x.leaf:
+            if i &lt; len(x.keys) and x.keys[i][0] == k[0]:
+                x.keys.pop(i)
+                return
+            return
+
+        if i &lt; len(x.keys) and x.keys[i][0] == k[0]:
+            return self.delete_internal_node(x, k, i)
+        elif len(x.child[i].keys) &gt;= t:
+            self.delete(x.child[i], k)
+        else:
+            if i != 0 and i + 2 &lt; len(x.child):
+                if len(x.child[i - 1].keys) &gt;= t:
+                    self.delete_sibling(x, i, i - 1)
+                elif len(x.child[i + 1].keys) &gt;= t:
+                    self.delete_sibling(x, i, i + 1)
+                else:
+                    self.delete_merge(x, i, i + 1)
+            elif i == 0:
+                if len(x.child[i + 1].keys) &gt;= t:
+                    self.delete_sibling(x, i, i + 1)
+                else:
+                    self.delete_merge(x, i, i + 1)
+            elif i + 1 == len(x.child):
+                if len(x.child[i - 1].keys) &gt;= t:
+                    self.delete_sibling(x, i, i - 1)
+                else:
+                    self.delete_merge(x, i, i - 1)
+            self.delete(x.child[i], k)
+    # display the BTree
+    def display(self, x, l=0):
+        for i in x.keys:
+            print(i, end=" ")
+        print()
+        l += 1
+        if len(x.child) &gt; 0:
+            for i in x.child:
+                self.display(i, l)
+B = BTree(3)
+for i in range(10):
+    B.insert((i, 2 * i))
+print("Insertion Done")
+print("BTree elements before deletion: ")
+B.display(B.root)
+B.delete(B.root, (8,))
+print("BTree elements after deletion: ")
+B.display(B.root)
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+Insertion Done
+BTree elements before deletion: 
+(2, 4) (5, 10) 
+(0, 0) (1, 2) 
+(3, 6) (4, 8) 
+(6, 12) (7, 14) (8, 16) (9, 18) 
+BTree elements after deletion: 
+(2, 4) (5, 10) 
+(0, 0) (1, 2) 
+(3, 6) (4, 8) 
+(6, 12) (7, 14) (9, 18) 
+</pre>
+    </div>
+  </div>
+</div>
+
+
+        </div>
+        <div class="clear"></div>
+	<div style="max-width: 920px; margin: 0 auto;">
+           <a href="https://ai.tutorix.com" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none;">
+             <img src="https://www.tutorialspoint.com/images/tutorix_banner_920x250_v3.png" alt="Tutorix - AI Tutor" style="width: 100%; height: auto; display: block; border-radius: 8px;" />
+           </a>
+        </div>
+
+        <!-- Bottom Navigation -->
+    <div class="al-bottom-nav">
+        <button class="al-btn al-btn-print" id="print-page">
+            <i class="fa-sharp fa-light fa-print"></i> Print Page
+        </button>
+        <div style="display:flex;gap:8px;">
+            <a href="red_black_trees.htm" class="al-btn al-btn-prev"><i class="fa-sharp fa-light fa-chevron-left"></i> Previous</a>
+                        <a href="quiz_on_b_trees.htm" target="_blank" title="Practice Quiz on B Trees" class="al-btn al-btn-prev">Quiz</a>
+                        <a href="b_plus_trees.htm" class="al-btn al-btn-next">Next <i class="fa-sharp fa-light fa-chevron-right"></i></a>
+        </div>
+    </div>
+    
+    <!-- Bottom Ads -->
+    <div class="bottom-library-ads" style="margin:16px auto 5px;text-align:center;">
+        <div class="google-bottom-ads" id="google-bottom-ads">
+            <div>Advertisements</div>
+	    	     <!-- TAGNAME: 750x300_Bottom_Ad -->
+             <div style="width:750px;height:400px;margin:0 auto;max-width:100%;"><div id='tutorialspointcom47468'></div></div>
+                     </div>
+    </div>
+
+    </div><!-- /.al-detail-card -->
+</div>
+
+<!-- RIGHT PANEL: ADS -->
+<div class="al-right-panel">
+    <div class="data-sticky" id="google-right-ads">
+         <!-- TAGNAME: 336x280_Right_Sidebar_1 -->
+        <div class="google-right-ad" style="margin-top:5px;min-height:280px!important"><div id='tutorialspointcom47465'></div></div>
+	<!-- TAGNAME: 336x280_Right_Sidebar_2 -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47466'></div></div>
+	<!-- TAGNAME: 300x600_Right_Sidebar -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47467'></div></div>
+    </div>
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <ul class="footer__list container">
+        <li><a href="https://www.tutorialspoint.com/about/index.htm">ABOUT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_team.htm">OUR TEAM</a></li><li><a href="https://www.tutorialspoint.com/about/about_careers.htm">CAREERS</a></li><li><a href="https://www.tutorialspoint.com/jobs/index.htm">JOBS</a></li><li><a href="https://www.tutorialspoint.com/about/contact_us.htm">CONTACT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_terms_of_use.htm">TERMS OF USE</a></li><li><a href="https://www.tutorialspoint.com/about/about_privacy.htm">PRIVACY POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/return_refund_policy.htm">REFUND POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/about_cookies.htm">COOKIES POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/faq.htm">FAQ'S</a></li>
+    </ul>
+    <div class="footer__socials container">
+        <img class="footer__logo" src="https://www.tutorialspoint.com/static/images/logo-footer.svg" alt="tutorials point logo">
+        <div class="footer__social-icons">
+            <a rel="nofollow" target="_blank" href="https://www.facebook.com/tutorialspointindia"><i class="fa-brands fa-facebook-f"></i></a>
+            <a target="_blank" href="https://x.com/tutorialspoint" rel="nofollow"><i class="fa-brands fa-x-twitter"></i></a>
+            <a target="_blank" href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" rel="nofollow"><i class="fa-brands fa-youtube"></i></a>
+            <a target="_blank" href="https://www.linkedin.com/company/tutorialspoint/" rel="nofollow"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a target="_blank" href="https://www.instagram.com/tutorialspoint_/" rel="nofollow"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div class="footer__apps">
+            <a href="https://play.google.com/store/apps/details?id=com.tutorialspoint.onlineviewer" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/googleplay.svg" alt="Download Android App"></a>
+            <a href="https://itunes.apple.com/us/app/tutorials-point/id914891263?ls=1&mt=8" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/appstore.svg" alt="Download IOS App"></a>
+        </div>
+    </div>
+    <div class="footer__legal-wrapper">
+        <div class="footer__legal container">
+            <p>Tutorials Point is a leading Ed Tech company striving to provide the best learning material on technical and non-technical subjects.</p>
+            <p class="footer__copyright">Copyright 2026. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Print page */
+var printBtn = document.getElementById('print-page');
+if (printBtn) { printBtn.addEventListener('click', function() { window.print(); }); }
+
+/* Toggle FAQ chevron rotation */
+document.querySelectorAll('.toggle label, .toggle button, .toggle__toggle').forEach(function(el) {
+    el.addEventListener('click', function() {
+        this.classList.toggle('open');
+    });
+});
+</script>
+<!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
+<!-- Change Consent Option FundingChoices -->
+<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'"
+  onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<script>
+   const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
+window.googlefc = window.googlefc || { callbackQueue: [] };
+window.googlefc.ccpa = window.googlefc.ccpa || {};
+window.googlefc.ccpa.overrideDnsLink = true;
+window.googlefc.callbackQueue.push(
+  {
+    "CONSENT_API_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+      !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+        if (success && tcData.gdprApplies) {
+          privacyOptOutLink.innerText = "Change GDPR Consent";
+          privacyOptOutLink.addEventListener("click", () => googlefc.showRevocationMessage());
+          return;
+        }
+      });
+    }
+  });
+window.googlefc.callbackQueue.push(
+  {
+    "INITIAL_CCPA_DATA_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+
+      if (googlefc.ccpa.getInitialCcpaStatus() && googlefc.ccpa.getInitialCcpaStatus() === googlefc.ccpa.InitialCcpaStatusEnum.NOT_OPTED_OUT) {
+        privacyOptOutLink.innerText = "Don't sell or share my personal info";
+        privacyOptOutLink.addEventListener("click", () => googlefc.ccpa.openConfirmationDialog((optedOut) => {
+          if (optedOut) {
+            privacyOptOutLink.style.display = "none";
+          }
+        }));
+        return
+      }
+    }
+  });
+
+</script>
+<script src="https://www.tutorialspoint.com/static/js/new-lib-script.js?v-11"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9ZP4VY84"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EX9ZP4VY84');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','854536859149047');fbq('track','PageView');</script>
+</body>
+</html>

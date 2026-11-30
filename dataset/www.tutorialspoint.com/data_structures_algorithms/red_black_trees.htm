@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>Red Black Trees</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="description" content="Red-Black Trees are another type of the Balanced Binary Search Trees with two coloured nodes: Red and Black. It is a self-balancing binary search tree that makes use of these colours to maintain the balance factor during the insertion and deletion">
+<link rel="icon" href="https://www.tutorialspoint.com/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.tutorialspoint.com/images/apple-touch-icon.png">
+<link rel="canonical" href="red_black_trees.htm">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Red Black Trees">
+<meta property="og:description" content="Red-Black Trees are another type of the Balanced Binary Search Trees with two coloured nodes: Red and Black. It is a self-balancing binary search tree that makes use of these colours to maintain the balance factor during the insertion and deletion">
+<meta property="og:url" content="https://www.tutorialspoint.com/data_structures_algorithms/red_black_trees.htm">
+<meta property="og:image" content="https://www.tutorialspoint.com/images/tp_logo_436.png">
+
+<link rel="stylesheet" href="https://www.tutorialspoint.com/jobs/styles.css?v=73.M" media="screen, print">
+
+
+
+<script>
+  window.googletag = window.googletag || {};
+  window.googletag.cmd = window.googletag.cmd || [];
+  window.googletag.cmd.push(() => {
+    window.googletag.pubads().enableAsyncRendering();
+    window.googletag.pubads().disableInitialLoad();
+  }
+  );
+  const injectPgScript = (src, isAsync, onLoadCallback) => {
+    if (!src)
+      return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (isAsync)
+      script.async = isAsync;
+    if (onLoadCallback)
+      script.onload = onLoadCallback;
+    document.head.appendChild(script);
+  }
+    ;
+  const initiatePgAds = () => {
+    !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+      if (success && (tcData.eventStatus === "useractioncomplete" || tcData.eventStatus === "tcloaded" || tcData.gdprApplies === false)) {
+        if (!window._initAds) {
+          window._initAds = true;
+          injectPgScript("https://fms.360yield.com/ow/bundles/live/pubgalaxy/publishers/tutorialspointcom.min.js", true);
+          injectPgScript("//btloader.com/tag?o=5184339635601408&upapi=true", true);
+        }
+      }
+    }
+    );
+  }
+    ;
+  injectPgScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js?network-code=8095840", true, () => {
+    window.googlefc = window.googlefc || {
+      callbackQueue: []
+    };
+    window.googlefc.callbackQueue.push({
+      "CONSENT_API_READY": () => initiatePgAds()
+    });
+  }
+  );
+</script>
+
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="tp-topbar">
+        <div class="tp-topbar-inner-page">
+            <div class="tp-topbar-left">
+                <a href="https://www.tutorialspoint.com/" class="tp-topbar-link"><i class="fa-sharp fa-light fa-house"></i><span>Home</span></a>
+                <a href="https://www.tutorialspoint.com/whiteboard.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-chalkboard"></i><span>Whiteboard</span></a>
+                <a href="https://www.tutorialspoint.com/practice/index.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-rectangle-terminal"></i> <span>Practice Code</span></a>
+                <a href="https://www.tutorialspoint.com/online_graphing_calculator.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-calculator"></i><span>Graphing Calculator</span></a>
+                <a href="https://www.tutorialspoint.com/codingground.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-code"></i><span>Online Compilers</span></a>
+                <a href="https://www.tutorialspoint.com/articles/index.php" class="tp-topbar-link"><i class="fa-sharp fa-light fa-pen-to-square"></i><span>Articles</span></a>
+                <a href="https://www.tutorialspoint.com/online_dev_tools.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-gear"></i><span>Tools</span></a>
+            </div>
+            <div class="tp-topbar-right">
+                <a href="https://www.facebook.com/tutorialspointindia" class="tp-social-link tp-social-fb" title="Facebook" rel="nofollow" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/tutorialspoint" class="tp-social-link tp-social-x" title="X" rel="nofollow" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" class="tp-social-link tp-social-yt" title="YouTube" rel="nofollow" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/company/tutorialspoint/" class="tp-social-link tp-social-li" title="LinkedIn" rel="nofollow" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/tutorialspoint_/" class="tp-social-link tp-social-ig" title="Instagram" rel="nofollow" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="tp-header">
+        <div class="tp-header-inner-page">
+            <div class="tp-header-left">
+                <a href="https://www.tutorialspoint.com" title="Tutorials point">
+                    <svg class="tp-logo-desktop" xmlns="http://www.w3.org/2000/svg" width="226" height="42" viewBox="0 0 226 42" fill="none"><path d="M76.2136 13.8408V27.7576H72.3845V26.1045C71.3229 27.3193 69.7701 27.9689 68.0642 27.9689C64.5731 27.9689 62.1172 26.0042 62.1172 21.7103V13.8461H66.1523V21.1135C66.1523 23.4426 67.1874 24.4778 68.9726 24.4778C70.7577 24.4778 72.1785 23.2895 72.1785 20.7279V13.8461H76.2136V13.8408Z" fill="#40A944"/><path d="M89.1484 20.7959C89.1484 16.6077 92.3807 13.6289 96.8066 13.6289C101.233 13.6289 104.438 16.6024 104.438 20.7959C104.438 24.9894 101.233 27.9629 96.8066 27.9629C92.3807 27.9629 89.1484 24.9894 89.1484 20.7959ZM100.351 20.7959C100.351 18.3928 98.8242 16.9404 96.8066 16.9404C94.7891 16.9404 93.2363 18.3876 93.2363 20.7959C93.2363 23.2043 94.7891 24.6514 96.8066 24.6514C98.8242 24.6514 100.351 23.2043 100.351 20.7959Z" fill="#40A944"/><path d="M115.28 13.6348V17.3582C114.942 17.3318 114.683 17.3054 114.377 17.3054C112.153 17.3054 110.68 18.5202 110.68 21.1873V27.7575H106.645V13.8407H110.5V15.6787C111.482 14.3319 113.141 13.6348 115.285 13.6348H115.28Z" fill="#40A944"/><path d="M117.695 13.8408H121.73V27.7576H117.695V13.8408Z" fill="#40A944"/><path d="M139.119 13.8402V27.757H135.263V26.1514C134.255 27.3661 132.781 27.9629 130.917 27.9629C126.987 27.9629 123.961 25.169 123.961 20.7959C123.961 16.4228 126.987 13.6289 130.917 13.6289C132.623 13.6289 134.07 14.1729 135.079 15.3084V13.8349H139.114L139.119 13.8402ZM135.163 20.7959C135.163 18.3928 133.61 16.9404 131.619 16.9404C129.628 16.9404 128.049 18.3876 128.049 20.7959C128.049 23.2043 129.602 24.6514 131.619 24.6514C133.637 24.6514 135.163 23.2043 135.163 20.7959Z" fill="#40A944"/><path d="M146.402 8.5625H142.367V27.7555H146.402V8.5625Z" fill="#40A944"/><path d="M149.141 26.4622L150.487 23.5679C151.729 24.3707 153.619 24.9147 155.325 24.9147C157.19 24.9147 157.887 24.4235 157.887 23.6471C157.887 21.3708 149.479 23.7 149.479 18.1385C149.479 15.4978 151.861 13.6387 155.917 13.6387C157.829 13.6387 159.952 14.077 161.272 14.8534L159.925 17.7266C158.552 16.9502 157.184 16.6914 155.917 16.6914C154.105 16.6914 153.329 17.2618 153.329 17.9854C153.329 20.3673 161.737 18.0646 161.737 23.5468C161.737 26.1347 159.334 27.9674 155.167 27.9674C152.811 27.9674 150.435 27.3231 149.141 26.4675V26.4622Z" fill="#40A944"/><path d="M178.226 20.9541C178.226 25.0948 175.332 27.8835 171.45 27.8835C169.279 27.8835 167.415 26.9539 166.279 25.1952V32.7742H164.441V14.1515H166.2V16.8398C167.315 15.0283 169.2 14.0459 171.45 14.0459C175.332 14.0459 178.226 16.8398 178.226 20.9541ZM176.388 20.9541C176.388 17.8011 174.191 15.6515 171.318 15.6515C168.445 15.6515 166.248 17.7958 166.248 20.9541C166.248 24.1125 168.418 26.2568 171.318 26.2568C174.218 26.2568 176.388 24.1336 176.388 20.9541Z" fill="#000"/><path d="M180.129 20.9541C180.129 16.919 183.076 14.0459 187.058 14.0459C191.041 14.0459 193.966 16.919 193.966 20.9541C193.966 24.9892 191.046 27.8835 187.058 27.8835C183.071 27.8835 180.129 24.9892 180.129 20.9541ZM192.102 20.9541C192.102 17.7747 189.953 15.6515 187.058 15.6515C184.164 15.6515 181.988 17.7747 181.988 20.9541C181.988 24.1336 184.159 26.2568 187.058 26.2568C189.958 26.2568 192.102 24.1336 192.102 20.9541Z" fill="#000"/><path d="M196.754 14.1523H198.592V27.7575H196.754V14.1523Z" fill="#000"/><path d="M215.288 19.8661V27.7567H213.45V20.051C213.45 17.1778 211.95 15.7043 209.362 15.7043C206.442 15.7043 204.604 17.5159 204.604 20.6161V27.7567H202.766V14.1515H204.524V16.6602C205.507 15.0071 207.345 14.0459 209.695 14.0459C213.006 14.0459 215.283 15.9578 215.283 19.8661H215.288Z" fill="#000"/><path d="M59.3346 24.2389C58.8699 24.5769 58.2731 24.7565 57.6815 24.7565C56.5935 24.7565 55.9756 24.1122 55.9756 22.9185V17.2568H59.4139V14.1512H55.9756V10.2852L51.9405 11.2411V14.1512H50.2188V17.2568H51.9405V22.9714C51.9405 26.2829 53.8313 27.9624 57.1375 27.9624C58.3523 27.9624 59.567 27.6772 60.3962 27.0804L59.3346 24.2336V24.2389Z" fill="#40A944"/><path d="M87.2878 24.2389C86.823 24.5769 86.2262 24.7565 85.6347 24.7565C84.5467 24.7565 83.9287 24.1122 83.9287 22.9185V17.2568H87.367V14.1512H83.9287V10.2852L79.8936 11.2411V14.1512H78.1719V17.2568H79.8936V22.9714C79.8936 26.2829 81.7844 27.9624 85.0907 27.9624C86.3054 27.9624 87.5202 27.6772 88.3494 27.0804L87.2878 24.2336V24.2389Z" fill="#40A944"/><path d="M119.713 11.8222C120.827 11.8222 121.73 10.9189 121.73 9.80465C121.73 8.69039 120.827 7.78711 119.713 7.78711C118.599 7.78711 117.695 8.69039 117.695 9.80465C117.695 10.9189 118.599 11.8222 119.713 11.8222Z" fill="#40A944"/><path d="M197.674 11.8222C198.788 11.8222 199.691 10.9189 199.691 9.80465C199.691 8.69039 198.788 7.78711 197.674 7.78711C196.56 7.78711 195.656 8.69039 195.656 9.80465C195.656 10.9189 196.56 11.8222 197.674 11.8222Z" fill="#40A944"/><path d="M225.15 25.6071C224.633 26.0719 223.909 26.3043 223.133 26.3043C221.606 26.3043 220.803 25.4223 220.803 23.822V15.699H224.918V14.1462H220.803V10.2168L218.965 11.1728V14.1462H217.043V15.699H218.965V23.9223C218.965 26.4311 220.386 27.8782 222.948 27.8782C224.009 27.8782 225.097 27.5666 225.794 26.9222L225.15 25.6019V25.6071Z" fill="#000"/><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                    <svg class="tp-logo-mobile" xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none"><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                </a>
+                <button class="al-panel-toggle" onclick="document.getElementById('alPanel').classList.toggle('open');document.getElementById('alPanelOverlay').classList.toggle('open')" title="Categories">
+                    <i class="fa-sharp fa-light fa-bars"></i>
+                </button>
+                <div class="tp-categories-wrapper">
+                    <button class="tp-categories-btn" onclick="toggleCategoriesDropdown()"><i class="fa-sharp fa-light fa-grid-2"></i><span>Categories</span><i class="fa-sharp fa-light fa-chevron-down"></i></button>
+                    <div class="tp-categories-dropdown category-menu-adjustment" id="categoriesDropdown">
+                        <button class="tp-categories-close" onclick="closeCategoriesDropdown()"><i class="fa-sharp fa-light fa-xmark"></i></button>
+                        <div class="tp-categories-header-title"><h2>Explore <span>Categories</span></h2><p>Find the perfect tutorial for your learning journey</p></div>
+                        <div class="tp-categories-grid">
+                            <a href="https://www.tutorialspoint.com/python_technologies_tutorials.htm" class="tp-cat-link">Python Technologies</a><a href="https://www.tutorialspoint.com/database_tutorials.htm" class="tp-cat-link">Databases</a><a href="https://www.tutorialspoint.com/computer_programming_tutorials.htm" class="tp-cat-link">Computer Programming</a><a href="https://www.tutorialspoint.com/web_development_tutorials.htm" class="tp-cat-link">Web Development</a><a href="https://www.tutorialspoint.com/java_technology_tutorials.htm" class="tp-cat-link">Java Technologies</a><a href="https://www.tutorialspoint.com/computer_science_tutorials.htm" class="tp-cat-link">Computer Science</a><a href="https://www.tutorialspoint.com/mobile_development_tutorials.htm" class="tp-cat-link">Mobile Development</a><a href="https://www.tutorialspoint.com/big_data_tutorials.htm" class="tp-cat-link">Big Data &amp; Analytics</a><a href="https://www.tutorialspoint.com/microsoft_technologies_tutorials.htm" class="tp-cat-link">Microsoft Technologies</a><a href="https://www.tutorialspoint.com/devops_tutorials.htm" class="tp-cat-link">DevOps</a><a href="https://www.tutorialspoint.com/latest_technologies.htm" class="tp-cat-link">Latest Technologies</a><a href="https://www.tutorialspoint.com/machine_learning_tutorials.htm" class="tp-cat-link">Machine Learning</a><a href="https://www.tutorialspoint.com/digital_marketing_tutorials.htm" class="tp-cat-link">Digital Marketing</a><a href="https://www.tutorialspoint.com/software_quality_tutorials.htm" class="tp-cat-link">Software Quality</a><a href="https://www.tutorialspoint.com/management_tutorials.htm" class="tp-cat-link">Management Tutorials</a><a href="https://www.tutorialspoint.com/top-categories.htm" class="tp-cat-link-all"><i class="fa-sharp fa-light fa-grid-2"></i> View All Categories</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-header-right">
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/tutorialslibrary.htm"><i class="fa-sharp fa-light fa-books" style="margin-right:6px;"></i> Tutorials</a>
+                <a class="tp-nav-link" href="https://market.tutorialspoint.com/index.asp"><i class="fa-sharp fa-light fa-circle-play" style="margin-right:6px;color:#ff0000;"></i> Courses</a>
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/jobs/index.htm" style="display:flex!important"><i class="fa-sharp fa-light fa-briefcase" style="margin-right:6px;"></i> Jobs</a>
+                <a class="tp-login-btn" href="https://market.tutorialspoint.com/login.jsp">Login</a>
+            </div>
+        </div>
+    </header>
+    <script>
+    function toggleCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.toggle('active');}
+    function closeCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.remove('active');}
+    document.addEventListener('click',function(e){var dd=document.getElementById('categoriesDropdown');var btn=document.querySelector('.tp-categories-btn');if(dd&&dd.classList.contains('active')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('active');}});
+    </script>
+
+<main class="al-main">
+<div class="tp-header-inner-page al-main-inner">
+<div class="articles-layout-row">
+
+<!-- LEFT PANEL: Tutorial TOC -->
+<div class="al-panel-overlay" id="alPanelOverlay" onclick="document.getElementById('alPanel').classList.remove('open');this.classList.remove('open')"></div>
+<div class="al-panel" id="alPanel">
+    <div class="al-panel-header">
+        <button class="al-panel-close" onclick="document.getElementById('alPanel').classList.remove('open');document.getElementById('alPanelOverlay').classList.remove('open')"><i class="fa-sharp fa-light fa-xmark"></i></button>
+    </div>
+    <script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+tex2jax: { inlineMath: [["$","$"],["\\(","\\)"]] },
+"HTML-CSS": {
+linebreaks: { automatic: true, width: "container" }          
+}
+});
+</script>
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<div class="mini-logo">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/data-structure-mini-logo.jpg" alt="Data Structures &amp; Algorithms Tutorial" />
+</div>
+<ul class="toc chapters">
+<li><a href="index.htm">DSA - Home</a></li>
+<li><a href="data_structure_overview.htm">DSA - Overview</a></li>
+<li><a href="data_structure_environment.htm">DSA - Environment Setup</a></li>
+<li><a href="algorithms_basics.htm">DSA - Algorithms Basics</a></li>
+<li><a href="asymptotic_analysis.htm">DSA - Asymptotic Analysis</a></li>
+<li class="heading">Data Structures</li>
+<li><a href="data_structures_basics.htm">DSA - Data Structure Basics</a></li>
+<li><a href="data_structures_and_types.htm">DSA - Data Structures and Types</a></li>
+<li><a href="array_data_structure.htm">DSA - Array Data Structure</a></li>
+<li><a href="skip_list_data_structure.htm">DSA - Skip List Data Structure</a></li>
+<li class="heading">Linked Lists</a></li>
+<li><a href="linked_list_algorithms.htm">DSA - Linked List Data Structure</a></li>
+<li><a href="doubly_linked_list_algorithm.htm">DSA - Doubly Linked List Data Structure</a></li>
+<li><a href="circular_linked_list_algorithm.htm">DSA - Circular Linked List Data Structure</a></li>
+<li class="heading">Stack &amp; Queue</li>
+<li><a href="stack_algorithm.htm">DSA - Stack Data Structure</a></li>
+<li><a href="expression_parsing.htm">DSA - Expression Parsing</a></li>
+<li><a href="dsa_queue.htm">DSA - Queue Data Structure</a></li>
+<li><a href="circular_queue_data_structure.htm">DSA - Circular Queue Data Structure</a></li>
+<li><a href="priority_queue.htm">DSA - Priority Queue Data Structure</a></li>
+<li><a href="deque_data_structure.htm">DSA - Deque Data Structure</a></li>
+<li class="heading">Searching Algorithms</li>
+<li><a href="searching_algorithms.htm">DSA - Searching Algorithms</a></li>
+<li><a href="linear_search_algorithm.htm">DSA - Linear Search Algorithm</a></li>
+<li><a href="binary_search_algorithm.htm">DSA - Binary Search Algorithm</a></li>
+<li><a href="interpolation_search_algorithm.htm">DSA - Interpolation Search</a></li>
+<li><a href="jump_search_algorithm.htm">DSA - Jump Search Algorithm</a></li>
+<li><a href="exponential_search.htm">DSA - Exponential Search</a></li>
+<li><a href="fibonacci_search.htm">DSA - Fibonacci Search</a></li>
+<li><a href="sublist_search.htm">DSA - Sublist Search</a></li>
+<li><a href="hash_data_structure.htm">DSA - Hash Table</a></li>
+<li class="heading">Sorting Algorithms</li>
+<li><a href="sorting_algorithms.htm">DSA - Sorting Algorithms</a></li>
+<li><a href="bubble_sort_algorithm.htm">DSA - Bubble Sort Algorithm</a></li>
+<li><a href="insertion_sort_algorithm.htm">DSA - Insertion Sort Algorithm</a></li>
+<li><a href="selection_sort_algorithm.htm">DSA - Selection Sort Algorithm</a></li>
+<li><a href="merge_sort_algorithm.htm">DSA - Merge Sort Algorithm</a></li>
+<li><a href="shell_sort_algorithm.htm">DSA - Shell Sort Algorithm</a></li>
+<li><a href="heap_sort_algorithm.htm">DSA - Heap Sort Algorithm</a></li>
+<li><a href="bucket_sort_algorithm.htm">DSA - Bucket Sort Algorithm</a></li>
+<li><a href="counting_sort_algorithm.htm">DSA - Counting Sort Algorithm</a></li>
+<li><a href="radix_sort_algorithm.htm">DSA - Radix Sort Algorithm</a></li>
+<li><a href="quick_sort_algorithm.htm">DSA - Quick Sort Algorithm</a></li>
+<li class="heading">Matrices Data Structure</li>
+<li><a href="matrices_in_data_structures.htm">DSA - Matrices Data Structure</a></li>
+<li><a href="lup_decomposition_in_matrices.htm">DSA - Lup Decomposition In Matrices</a></li>
+<li><a href="lu_decomposition_in_matrices.htm">DSA - Lu Decomposition In Matrices</a></li>
+<li class="heading">Graph Data Structure</li>
+<li><a href="graph_data_structure.htm">DSA - Graph Data Structure</a></li>
+<li><a href="depth_first_traversal.htm">DSA - Depth First Traversal</a></li>
+<li><a href="breadth_first_traversal.htm">DSA - Breadth First Traversal</a></li>
+<li><a href="spanning_tree.htm">DSA - Spanning Tree</a></li>
+<li><a href="topological_sorting.htm">DSA - Topological Sorting</a></li>
+<li><a href="strongly_connected_components.htm">DSA - Strongly Connected Components</a></li>
+<li><a href="biconnected_components.htm">DSA - Biconnected Components</a></li>
+<li><a href="augmenting_path_algorithm.htm">DSA - Augmenting Path</a></li>
+<li><a href="network_flow_problems.htm">DSA - Network Flow Problems</a></li>
+<li><a href="flow_networks.htm">DSA - Flow Networks In Data Structures</a></li>
+<li><a href="edmonds_blossom_algorithm.htm">DSA - Edmonds Blossom Algorithm</a></li>
+<li><a href="maxflow_mincut_theorem.htm">DSA - Maxflow Mincut Theorem</a></li>
+<li class="heading">Tree Data Structure</li>
+<li><a href="tree_data_structure.htm">DSA - Tree Data Structure</a></li>
+<li><a href="tree_traversal.htm">DSA - Tree Traversal</a></li>
+<li><a href="binary_search_tree.htm">DSA - Binary Search Tree</a></li>
+<li><a href="avl_tree_algorithm.htm">DSA - AVL Tree</a></li>
+<li><a href="red_black_trees.htm">DSA - Red Black Trees</a></li>
+<li><a href="b_trees.htm">DSA - B Trees</a></li>
+<li><a href="b_plus_trees.htm">DSA - B+ Trees</a></li>
+<li><a href="splay_trees.htm">DSA - Splay Trees</a></li>
+<li><a href="range_queries.htm">DSA - Range Queries</a></li>
+<li><a href="segment_trees.htm">DSA - Segment Trees</a></li>
+<li><a href="fenwick_tree.htm">DSA - Fenwick Tree</a></li>
+<li><a href="fusion_tree.htm">DSA - Fusion Tree</a></li>
+<li><a href="hashed_array_tree.htm">DSA - Hashed Array Tree</a></li>
+<li><a href="k_ary_tree.htm">DSA - K-Ary Tree</a></li>
+<li><a href="k_d_trees.htm">DSA - Kd Trees</a></li>
+<li><a href="priority_search_tree.htm">DSA - Priority Search Tree Data Structure</a></li> 
+<li class="heading">Recursion</li>
+<li><a href="recursion_basics.htm">DSA - Recursion Algorithms</a></li>
+<li><a href="tower_of_hanoi.htm">DSA - Tower of Hanoi Using Recursion</a></li>
+<li><a href="fibonacci_series.htm">DSA - Fibonacci Series Using Recursion</a></li>
+<li class="heading">Divide and Conquer</li>
+<li><a href="divide_and_conquer.htm">DSA - Divide and Conquer</a></li>
+<li><a href="max_min_problem.htm">DSA - Max-Min Problem</a></li>
+<li><a href="strassens_matrix_multiplication_algorithm.htm">DSA - Strassen's Matrix Multiplication</a></li>
+<li><a href="karatsuba_algorithm.htm">DSA - Karatsuba Algorithm</a></li>
+<li class="heading">Greedy Algorithms</li>
+<li><a href="greedy_algorithms.htm">DSA - Greedy Algorithms</a></li>
+<li><a href="travelling_salesman_problem.htm">DSA - Travelling Salesman Problem (Greedy Approach)</a></li>
+<li><a href="prims_spanning_tree_algorithm.htm">DSA - Prim's Minimal Spanning Tree</a></li>
+<li><a href="kruskals_spanning_tree_algorithm.htm">DSA - Kruskal's Minimal Spanning Tree</a></li>
+<li><a href="dijkstras_shortest_path_algorithm.htm">DSA - Dijkstra's Shortest Path Algorithm</a></li>
+<li><a href="map_colouring_algorithm.htm">DSA - Map Colouring Algorithm</a></li>
+<li><a href="fractional_knapsack_problem.htm">DSA - Fractional Knapsack Problem</a></li>
+<li><a href="job_sequencing_with_deadline.htm">DSA - Job Sequencing with Deadline</a></li>
+<li><a href="optimal_merge_pattern_algorithm.htm">DSA - Optimal Merge Pattern Algorithm</a></li>
+<li class="heading">Dynamic Programming</li>
+<li><a href="dynamic_programming.htm">DSA - Dynamic Programming</a></li>
+<li><a href="matrix_chain_multiplication.htm">DSA - Matrix Chain Multiplication</a></li>
+<li><a href="floyd_warshall_algorithm.htm">DSA - Floyd Warshall Algorithm</a></li>
+<li><a href="01_knapsack_problem.htm">DSA - 0-1 Knapsack Problem</a></li>
+<li><a href="longest_common_subsequence.htm">DSA - Longest Common Sub-sequence Algorithm</a></li>
+<li><a href="travelling_salesman_problem_dynamic_programming.htm">DSA - Travelling Salesman Problem (Dynamic Approach)</a></li>
+<li class="heading">Hashing</li>
+<li><a href="hashing_data_structure.htm">DSA - Hashing Data Structure</a></li>
+<li><a href="collision_in_hashing.htm">DSA - Collision In Hashing</a></li>
+<li class="heading">Disjoint Set</li>
+<li><a href="disjoint_set.htm">DSA - Disjoint Set</a></li>
+<li><a href="path_compression_union_by_rank.htm">DSA - Path Compression And Union By Rank</a></li>
+<li class="heading">Heap</li>
+<li><a href="heap_data_structure.htm">DSA - Heap Data Structure</a></li>
+<li><a href="binary_heaps.htm">DSA - Binary Heap</a></li>
+<li><a href="binomial_heap.htm">DSA - Binomial Heap</a></li>
+<li><a href="fibonacci_heap.htm">DSA - Fibonacci Heap</a></li>
+<li class="heading">Tries Data Structure</li>
+<li><a href="tries.htm">DSA - Tries</a></li>
+<li><a href="standard_tries.htm">DSA - Standard Tries</a></li>
+<li><a href="compressed_tries.htm">DSA - Compressed Tries</a></li>
+<li><a href="suffix_tries.htm">DSA - Suffix Tries</a></li>
+<li class="heading">Treaps</li>
+<li><a href="treaps.htm">DSA - Treaps Data Structure</a></li>
+<li class="heading">Bit Mask</li>
+<li><a href="bit_mask_in_data_structures.htm">DSA - Bit Mask In Data Structures </a></li>
+<li class="heading">Bloom Filter</li>
+<li><a href="bloom_filter_data_structure.htm">DSA - Bloom Filter Data Structure</a></li>
+<li class="heading">Approximation Algorithms</li>
+<li><a href="dsa_approximation_algorithms.htm">DSA - Approximation Algorithms</a></li>
+<li><a href="vertex_cover_algorithm.htm">DSA - Vertex Cover Algorithm</a></li>
+<li><a href="dsa_set_cover_problem.htm">DSA - Set Cover Problem</a></li>
+<li><a href="dsa_travelling_salesman_approximation_algorithm.htm">DSA - Travelling Salesman Problem (Approximation Approach)</a></li>
+<li class="heading">Randomized Algorithms</li>
+<li><a href="dsa_randomized_algorithms.htm">DSA - Randomized Algorithms</a></li>
+<li><a href="dsa_randomized_quick_sort_algorithm.htm">DSA - Randomized Quick Sort Algorithm</a></li>
+<li><a href="dsa_kargers_minimum_cut_algorithm.htm">DSA - Karger’s Minimum Cut Algorithm</a></li>
+<li><a href="dsa_fisher_yates_shuffle_algorithm.htm">DSA - Fisher-Yates Shuffle Algorithm</a></li>
+<li class="heading">Miscellaneous</li>
+<li><a href="infix_to_postfix.htm">DSA - Infix to Postfix</a></li>
+<li><a href="bellmon_ford_shortest_path.htm">DSA - Bellmon Ford Shortest Path</a></li>
+<li><a href="maximum_bipartite_matching.htm">DSA - Maximum Bipartite Matching</a></li>
+<li class="heading">DSA Useful Resources</li>
+<li><a href="data_structures_algorithms_questions_answers.htm">DSA - Questions and Answers</a></li>
+<li><a href="selection_sort_interview_questions.htm">DSA - Selection Sort Interview Questions</a></li>
+<li><a href="merge_sort_interview_questions.htm">DSA - Merge Sort Interview Questions</a></li>
+<li><a href="insertion_sort_interview_questions.htm">DSA - Insertion Sort Interview Questions</a></li>
+<li><a href="heap_sort_interview_questions.htm">DSA - Heap Sort Interview Questions</a></li>
+<li><a href="bubble_sort_interview_questions.htm">DSA - Bubble Sort Interview Questions</a></li>
+<li><a href="bucket_sort_interview_questions_and_answers.htm">DSA - Bucket Sort Interview Questions</a></li>
+<li><a href="radix_sort_interview_questions_and_answers.htm">DSA - Radix Sort Interview Questions</a></li>
+<li><a href="cycle_sort_interview_questions_and_answers.htm">DSA - Cycle Sort Interview Questions</a></li>
+<li><a href="dsa_quick_guide.htm">DSA - Quick Guide</a></li>
+<li><a href="dsa_useful_resources.htm">DSA - Useful Resources</a></li>
+<li><a href="dsa_discussion.htm">DSA - Discussion</a></li>
+</ul>
+    <div class="al-reading-header"><svg class="svg-inline--fa fa-book-open-reader" style="color: #6366f1;" aria-hidden="true" focusable="false" data-prefix="fasdl" data-icon="book-open-reader" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><g class="fa-duotone-group"><path class="fa-secondary" fill="currentColor" d="M32 224.5l0 208.1c68.5 2.7 124.2 13.5 164.4 24.5c17.5 4.8 32.1 9.6 43.6 13.7L240 268l-2.9-2.2c-.2-.1-.5-.3-1.1-.7c-1.3-.8-3.7-2.2-7.4-4c-7.3-3.6-19.6-9-37.9-14.5C158.6 237 107.5 226.8 32 224.5zM192 96a64 64 0 1 0 128 0A64 64 0 1 0 192 96zm80 172l0 202.9c11.5-4.2 26.1-9 43.6-13.7c40.3-11 96-21.8 164.4-24.5l0-208.1c-75.5 2.3-126.6 12.5-158.8 22.2c-18.3 5.5-30.6 10.8-37.9 14.5c-3.7 1.8-6.1 3.2-7.4 4c-.6 .3-.9 .6-1.1 .7L272 268z"></path><path class="fa-primary" fill="currentColor" d="M256 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm0 160A96 96 0 1 0 256 0a96 96 0 1 0 0 192zm0 48s-56.8-42.6-224-47.5c-10.2-.3-20.9-.5-32-.5l0 32L0 432l0 32c160 0 256 48 256 48s96-48 256-48l0-32 0-208 0-32c-11.1 0-21.8 .2-32 .5C312.8 197.4 256 240 256 240zm224-15.5l0 208.1c-68.5 2.7-124.2 13.5-164.4 24.5c-17.5 4.8-32.1 9.6-43.6 13.7L272 268l2.9-2.2c.2-.1 .5-.3 1.1-.7c1.3-.8 3.7-2.2 7.4-4c7.3-3.6 19.6-9 37.9-14.5c32.2-9.7 83.3-19.9 158.8-22.2zM240 470.9c-11.5-4.2-26.1-9-43.6-13.7c-40.3-11-96-21.8-164.4-24.5l0-208.1c75.5 2.3 126.6 12.5 158.8 22.2c18.3 5.5 30.6 10.8 37.9 14.5c3.7 1.8 6.1 3.2 7.4 4c.6 .3 .9 .6 1.1 .7L240 268l0 202.9z"></path></g></svg> Selected Reading</div>
+    <ul class="al-reading-list">
+        <li><a href="https://www.tutorialspoint.com/upsc_ias_exams.htm">UPSC IAS Exams Notes</a></li>
+        <li><a href="https://www.tutorialspoint.com/developers_best_practices/index.htm">Developer's Best Practices</a></li>
+        <li><a href="https://www.tutorialspoint.com/questions_and_answers.htm">Questions and Answers</a></li>
+        <li><a href="https://www.tutorialspoint.com/online-resume-builder.htm">Online Resume Builder</a></li>
+        <li><a href="https://www.tutorialspoint.com/hr_interview_questions/index.htm">HR Interview Questions</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_glossary.htm">Computer Glossary</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_whoiswho.htm">Who is Who</a></li>
+    </ul>
+</div>
+
+<!-- MIDDLE PANEL: Tutorial Content -->
+<div class="al-content">
+    <div class="al-detail-card">
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;">
+            <a href="https://www.tutorialspoint.com/" style="color:#6366f1;text-decoration:none;">Home</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+                        <a href="index.htm" style="color:#6366f1;text-decoration:none;">Data_structures_algorithms</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+            <span>Red Black Trees</span>
+                    </nav>
+
+        <div class="al-detail-answer tutorial-content" id="mainContent">
+            <h1>Red Black Trees</h1>
+<div id="page-menu" aria-expanded="false" style="margin-left: auto;"><img src="https://www.tutorialspoint.com/static/images/tableOfContents.svg" alt="toggle"></div>
+<div class="table-of-content-wrapper">
+<div class="table-of-content">
+<header class="table-of-content__header">
+Table of content
+</header>
+<ul class="table-of-content__content">
+<li><a href="red_black_trees.htm#basic_operations">Basic Operations of Red-Black Trees</a></li>
+<li><a href="red_black_trees.htm#insertion">Insertion operation</a></li>
+<li><a href="red_black_trees.htm#deletion">Deletion operation</a></li>
+<li><a href="red_black_trees.htm#search">Search operation</a></li>
+<li><a href="red_black_trees.htm#complete_implementation">Complete implementation</a></li>
+</ul>
+</div>
+</div>
+<hr>
+   <div class="adp_top_ads" style="height:90px; overflow: hidden; display: block;width: 728px;">
+      <!-- TAGNAME: 728x90_Top -->
+      <div id='tutorialspointcom47470'></div>
+    </div>
+<hr>
+<div class="library-page-top-nav">
+   <div class="button button--neutral" id="btn_top_previous">
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M1.03117 8.48836C0.64065 8.09783 0.64065 7.46467 1.03117 7.07414L7.39514 0.710183C7.78566 0.319658 8.41883 0.319658 8.80935 0.710183C9.19987 1.10071 9.19987 1.73387 8.80935 2.1244L3.15249 7.78125L8.80935 13.4381C9.19987 13.8286 9.19987 14.4618 8.80935 14.8523C8.41882 15.2428 7.78566 15.2428 7.39513 14.8523L1.03117 8.48836ZM3.12109 8.78125L1.73828 8.78125L1.73828 6.78125L3.12109 6.78125L3.12109 8.78125Z" fill="black" /></svg>
+   <a href="avl_tree_algorithm.htm">
+      Previous
+   </a>
+   </div>
+   <div class="flex-group">
+      <a href="quiz_on_red_black_trees.htm" target="_blank" title="Practice Quiz on Red Black Trees"><span class="button button--neutral">Quiz</span></a>
+      <div class="button " id="btn_top_next">
+   <a href="b_trees.htm">
+    Next
+   </a>
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path
+   d="M8.87117 8.48836C9.26169 8.09783 9.26169 7.46467 8.87117 7.07414L2.50721 0.710183C2.11668 0.319658 1.48352 0.319658 1.09299 0.710183C0.70247 1.10071 0.70247 1.73387 1.09299 2.1244L6.74985 7.78125L1.093 13.4381C0.702471 13.8286 0.702471 14.4618 1.093 14.8523C1.48352 15.2428 2.11668 15.2428 2.50721 14.8523L8.87117 8.48836ZM6.78125 8.78125L8.16406 8.78125L8.16406 6.78125L6.78125 6.78125L6.78125 8.78125Z" fill="white" /></svg>
+   </div>
+   </div>
+</div>
+
+<p>Red-Black Trees are another type of the Balanced Binary Search Trees with two coloured nodes: Red and Black. It is a self-balancing binary search tree that makes use of these colours to maintain the balance factor during the insertion and deletion operations. Hence, during the Red-Black Tree operations, the memory uses 1 bit of storage to accommodate the colour information of each node</p>
+<p>In Red-Black trees, also known as RB trees, there are different conditions to follow while assigning the colours to the nodes.</p>
+<ul class="list">
+<li><p>The root node is always black in colour.</p></li>
+<li><p>No two adjacent nodes must be red in colour.</p></li>
+<li><p>Every path in the tree (from the root node to the leaf node) must have the same amount of black coloured nodes.</p></li>
+</ul>
+<p>Even though AVL trees are more balanced than RB trees, with the balancing algorithm in AVL trees being stricter than that of RB trees, multiple and faster insertion and deletion operations are made more efficient through RB trees.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_trees.jpg" alt="RB trees">
+<p style="text-align: center;"><b>Fig: RB trees</b></p>
+<h2 id="basic_operations">Basic Operations of Red-Black Trees</h2>
+<p>The operations on Red-Black Trees include all the basic operations usually performed on a Binary Search Tree. Some of the basic operations of an RB Tree include −</p>
+<ul class="list">
+<li><p>Insertion</p></li>
+<li><p>Deletion</p></li>
+<li><p>Search</p></li>
+</ul>
+<div class="inserted-div"><script async="true" id="PS_67ebd889ca6f1325b65a5242" type="text/javascript" src="https://player.play-stream.tech/scripts/67ebd889ca6f1325b65a5242.min.js"></script></div><h2 id="insertion">Insertion operation</h2>
+<p>Insertion operation of a Red-Black tree follows the same insertion algorithm of a binary search tree. The elements are inserted following the binary search property and as an addition, the nodes are color coded as red and black to balance the tree according to the red-black tree properties.</p>
+<p>Follow the procedure given below to insert an element into a red-black tree by maintaining both binary search tree and red black tree properties.</p>
+<p><b>Case 1</b> − Check whether the tree is empty; make the current node as the root and color the node black if it is empty.</p>
+<p><b>Case 2</b> − But if the tree is not empty, we create a new node and color it red. Here we face two different cases −</p>
+<ul class="list">
+<li><p>If the parent of the new node is a black colored node, we exit the operation and tree is left as it is.</p></li>
+<li><p>If the parent of this new node is red and the color of the parent's sibling is either black or if it does not exist, we apply a suitable rotation and recolor accordingly.</p></li>
+<li><p>If the parent of this new node is red and color of the parent's sibling is red, recolor the parent, the sibling and grandparent nodes to black. The grandparent is recolored only if it is <b>not</b> the root node; if it is the root node recolor only the parent and the sibling.</p></li>
+</ul>
+<h3>Example</h3>
+<p>Let us construct an RB Tree for the first 7 integer numbers to understand the insertion operation in detail −</p>
+<p>The tree is checked to be empty so the first node added is a root and is colored black.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/first_node.jpg" alt="first node">
+<p>Now, the tree is not empty so we create a new node and add the next integer with color red,</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/new_node.jpg" alt="new node">
+<p>The nodes do not violate the binary search tree and RB tree properties, hence we move ahead to add another node.</p>
+<p>The tree is not empty; we create a new red node with the next integer to it. But the parent of the new node is not a black colored node,</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/third_node.jpg" alt="third node">
+<p>The tree right now violates both the binary search tree and RB tree properties; since parent's sibling is NULL, we apply a suitable rotation and recolor the nodes.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/suitable_rotation.jpg" alt="suitable rotation">
+<p>Now that the RB Tree property is restored, we add another node to the tree −</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_Tree_property.jpg" alt="RB Tree property">
+<p>The tree once again violates the RB Tree balance property, so we check for the parent's sibling node color, red in this case, so we just recolor the parent and the sibling.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_Tree_balance_property.jpg" alt="RB Tree balance property">
+<p>We next insert the element 5, which makes the tree violate the RB Tree balance property once again.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/insert_element_5.jpg" alt="insert element 5">
+<p>And since the sibling is NULL, we apply suitable rotation and recolor.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/sibling_is_NULL.jpg" alt="sibling is NULL">
+<p>Now, we insert element 6, but the RB Tree property is violated and one of the insertion cases need to be applied −</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/insert_element_6.jpg" alt="insert element 6">
+<p>The parent's sibling is red, so we recolor the parent, parent's sibling and the grandparent nodes since the grandparent is not the root node.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/recolor_parent.jpg" alt="recolor parent">
+<p>Now, we add the last element, 7, but the parent node of this new node is red.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/add_last_element.jpg" alt="add last element">
+<p>Since the parent's sibling is NULL, we apply suitable rotations (RR rotation)</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_Tree_achieved.jpg" alt="RB Tree achieved">
+<p>The final RB Tree is achieved.</p>
+<h2 id="deletion">Deletion operation</h2>
+<p>The deletion operation on red black tree must be performed in such a way that it must restore all the properties of a binary search tree and a red black tree. Follow the steps below to perform the deletion operation on the red black tree −</p>
+<p>Firstly, we perform deletion based on the binary search tree properties.</p>
+<p><b>Case 1</b> − If either the node to be deleted or the node's parent is red, just delete it.</p>
+<p><b>Case 2</b> − If the node is a double black, just remove the double black (double black occurs when the node to be deleted is a black colored leaf node, as it adds up the NULL nodes which are considered black colored nodes too)</p>
+<p><b>Case 3</b> − If the double black's sibling node is also a black node and its child nodes are also black in color, follow the steps below −</p>
+<ul class="list">
+<li><p>Remove double black</p></li>
+<li><p>Recolor its parent to black (if the parent is a red node, it becomes black; if the parent is already a black node, it becomes double black)</p></li>
+<li><p>Recolor the parent's sibling with red</p></li>
+<li><p>If double black node still exists, we apply other cases.</p></li>
+</ul>
+<p><b>Case 4</b> − If the double black node's sibling is red, we perform the following steps −</p>
+<ul class="list">
+<li><p>Swap the colors of the parent node and the parent's sibling node.</p></li>
+<li><p>Rotate parent node in the double black's direction</p></li>
+<li><p>Reapply other cases that are suitable.</p></li>
+</ul>
+<p><b>Case 5</b> − If the double black's sibling is a black node but the sibling's child node that is closest to the double black is red, follows the steps below −</p>
+<ul class="list">
+<li><p>Swap the colors of double black's sibling and the sibling's child in question</p></li>
+<li><p>Rotate the sibling node is the opposite direction of double black (i.e. if the double black is a right child apply left rotations and vice versa)</p></li>
+<li><p>Apply case 6.</p></li>
+</ul>
+<p><b>Case 6</b> − If the double black's sibling is a black node but the sibling's child node that is farther to the double black is red, follows the steps below −</p>
+<ul class="list">
+<li><p>Swap the colors of double black's parent and sibling nodes</p></li>
+<li><p>Rotate the parent in double black's direction (i.e. if the double black is a right child apply right rotations and vice versa)</p></li>
+<li><p>Remove double black</p></li>
+<li><p>Change the color of red child node to black.</p></li>
+</ul>
+<p><b>Example</b></p>
+<p>Considering the same constructed Red-Black Tree above, let us delete few elements from the tree.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_Tree_achieved.jpg" alt="RB Tree achieved">
+<p>Delete elements 4, 5, 3 from the tree.</p>
+<p>To delete the element 4, let us perform the binary search deletion first.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_element_4.jpg" alt="delete element 4">
+<p>After performing the binary search deletion, the RB Tree property is not disturbed, therefore the tree is left as it is.</p>
+<p>Then, we delete the element 5 using the binary search deletion</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_element_5.jpg" alt="delete element 5">
+<p>But the RB property is violated after performing the binary search deletion, i.e., all the paths in the tree do not hold same number of black nodes; so we swap the colors to balance the tree.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_property_violated.jpg" alt="RB property violated">
+<p>Then, we delete the node 3 from the tree obtained −</p>
+<p>Applying binary search deletion, we delete node 3 normally as it is a leaf node. And we get a double node as 3 is a black colored node.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/delete_node_3.jpg" alt="delete node 3">
+<p>We apply case 3 deletion as double black's sibling node is black and its child nodes are also black. Here, we remove the double black, recolor the double black's parent and sibling.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/RB_Tree_property_maintained.jpg" alt="RB Tree property maintained">
+<p>All the desired nodes are deleted and the RB Tree property is maintained.</p>
+<h2 id="search">Search operation</h2>
+<p>The search operation in red-black tree follows the same algorithm as that of a binary search tree. The tree is traversed and each node is compared with the key element to be searched; if found it returns a successful search. Otherwise, it returns an unsuccessful search.</p>
+<h2 id="complete_implementation">Complete implementation</h2>
+<p>Following are the complete implementations of Red Black Tree in various programming languages −</p>
+<div id="tabs1">
+  <div class="tab-header">
+    <a href="javascript:void(0);" class="tab-title active" data-title="tabs1-cpp">C++</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs1-java">Java</a>
+    <a href="javascript:void(0);" class="tab-title" data-title="tabs1-python">Python</a>
+  </div>
+  <div class="tab-container">
+    <div class="tab-content active" data-content="tabs1-cpp">
+      <pre class="demo-code notranslate language-cpp" data-lang="cpp">
+// C++ program for Red black trees algorithmn
+#include &lt;iostream&gt;
+using namespace std;
+struct Node {
+  int data;
+  Node *parent;
+  Node *left;
+  Node *right;
+  int color;
+};
+typedef Node *NodePtr;
+class RedBlackTree {
+   private:
+  NodePtr root;
+  NodePtr TNULL;
+  void initializeNULLNode(NodePtr node, NodePtr parent) {
+    node-&gt;data = 0;
+    node-&gt;parent = parent;
+    node-&gt;left = nullptr;
+    node-&gt;right = nullptr;
+    node-&gt;color = 0;
+  }
+  // Preorder
+  void preOrderHelper(NodePtr node) {
+    if (node != TNULL) {
+      cout &lt;&lt; node-&gt;data &lt;&lt; " ";
+      preOrderHelper(node-&gt;left);
+      preOrderHelper(node-&gt;right);
+    }
+  }
+  // Inorder
+  void inOrderHelper(NodePtr node) {
+    if (node != TNULL) {
+      inOrderHelper(node-&gt;left);
+      cout &lt;&lt; node-&gt;data &lt;&lt; " ";
+      inOrderHelper(node-&gt;right);
+    }
+  }
+  // Post order
+  void postOrderHelper(NodePtr node) {
+    if (node != TNULL) {
+      postOrderHelper(node-&gt;left);
+      postOrderHelper(node-&gt;right);
+      cout &lt;&lt; node-&gt;data &lt;&lt; " ";
+    }
+  }
+  NodePtr searchTreeHelper(NodePtr node, int key) {
+    if (node == TNULL || key == node-&gt;data) {
+      return node;
+    }
+    if (key &lt; node-&gt;data) {
+      return searchTreeHelper(node-&gt;left, key);
+    }
+    return searchTreeHelper(node-&gt;right, key);
+  }
+  // For balancing the tree after deletion
+  void deleteFix(NodePtr x) {
+    NodePtr s;
+    while (x != root &amp;&amp; x-&gt;color == 0) {
+      if (x == x-&gt;parent-&gt;left) {
+        s = x-&gt;parent-&gt;right;
+        if (s-&gt;color == 1) {
+          s-&gt;color = 0;
+          x-&gt;parent-&gt;color = 1;
+          leftRotate(x-&gt;parent);
+          s = x-&gt;parent-&gt;right;
+        }
+        if (s-&gt;left-&gt;color == 0 &amp;&amp; s-&gt;right-&gt;color == 0) {
+          s-&gt;color = 1;
+          x = x-&gt;parent;
+        } else {
+          if (s-&gt;right-&gt;color == 0) {
+            s-&gt;left-&gt;color = 0;
+            s-&gt;color = 1;
+            rightRotate(s);
+            s = x-&gt;parent-&gt;right;
+          }
+          s-&gt;color = x-&gt;parent-&gt;color;
+          x-&gt;parent-&gt;color = 0;
+          s-&gt;right-&gt;color = 0;
+          leftRotate(x-&gt;parent);
+          x = root;
+        }
+      } else {
+        s = x-&gt;parent-&gt;left;
+        if (s-&gt;color == 1) {
+          s-&gt;color = 0;
+          x-&gt;parent-&gt;color = 1;
+          rightRotate(x-&gt;parent);
+          s = x-&gt;parent-&gt;left;
+        }
+        if (s-&gt;right-&gt;color == 0 &amp;&amp; s-&gt;right-&gt;color == 0) {
+          s-&gt;color = 1;
+          x = x-&gt;parent;
+        } else {
+          if (s-&gt;left-&gt;color == 0) {
+            s-&gt;right-&gt;color = 0;
+            s-&gt;color = 1;
+            leftRotate(s);
+            s = x-&gt;parent-&gt;left;
+          }
+          s-&gt;color = x-&gt;parent-&gt;color;
+          x-&gt;parent-&gt;color = 0;
+          s-&gt;left-&gt;color = 0;
+          rightRotate(x-&gt;parent);
+          x = root;
+        }
+      }
+    }
+    x-&gt;color = 0;
+  }
+  void rbTransplant(NodePtr u, NodePtr v) {
+    if (u-&gt;parent == nullptr) {
+      root = v;
+    } else if (u == u-&gt;parent-&gt;left) {
+      u-&gt;parent-&gt;left = v;
+    } else {
+      u-&gt;parent-&gt;right = v;
+    }
+    v-&gt;parent = u-&gt;parent;
+  }
+  void deleteNodeHelper(NodePtr node, int key) {
+    NodePtr z = TNULL;
+    NodePtr x, y;
+    while (node != TNULL) {
+      if (node-&gt;data == key) {
+        z = node;
+      }
+      if (node-&gt;data &lt;= key) {
+        node = node-&gt;right;
+      } else {
+        node = node-&gt;left;
+      }
+    }
+    if (z == TNULL) {
+      cout &lt;&lt; "Key not found in the tree" &lt;&lt; endl;
+      return;
+    }
+    y = z;
+    int y_original_color = y-&gt;color;
+    if (z-&gt;left == TNULL) {
+      x = z-&gt;right;
+      rbTransplant(z, z-&gt;right);
+    } else if (z-&gt;right == TNULL) {
+      x = z-&gt;left;
+      rbTransplant(z, z-&gt;left);
+    } else {
+      y = minimum(z-&gt;right);
+      y_original_color = y-&gt;color;
+      x = y-&gt;right;
+      if (y-&gt;parent == z) {
+        x-&gt;parent = y;
+      } else {
+        rbTransplant(y, y-&gt;right);
+        y-&gt;right = z-&gt;right;
+        y-&gt;right-&gt;parent = y;
+      }
+      rbTransplant(z, y);
+      y-&gt;left = z-&gt;left;
+      y-&gt;left-&gt;parent = y;
+      y-&gt;color = z-&gt;color;
+    }
+    delete z;
+    if (y_original_color == 0) {
+      deleteFix(x);
+    }
+  }
+  // For balancing the tree after insertion
+  void insertFix(NodePtr k) {
+    NodePtr u;
+    while (k-&gt;parent-&gt;color == 1) {
+      if (k-&gt;parent == k-&gt;parent-&gt;parent-&gt;right) {
+        u = k-&gt;parent-&gt;parent-&gt;left;
+        if (u-&gt;color == 1) {
+          u-&gt;color = 0;
+          k-&gt;parent-&gt;color = 0;
+          k-&gt;parent-&gt;parent-&gt;color = 1;
+          k = k-&gt;parent-&gt;parent;
+        } else {
+          if (k == k-&gt;parent-&gt;left) {
+            k = k-&gt;parent;
+            rightRotate(k);
+          }
+          k-&gt;parent-&gt;color = 0;
+          k-&gt;parent-&gt;parent-&gt;color = 1;
+          leftRotate(k-&gt;parent-&gt;parent);
+        }
+      } else {
+        u = k-&gt;parent-&gt;parent-&gt;right;
+        if (u-&gt;color == 1) {
+          u-&gt;color = 0;
+          k-&gt;parent-&gt;color = 0;
+          k-&gt;parent-&gt;parent-&gt;color = 1;
+          k = k-&gt;parent-&gt;parent;
+        } else {
+          if (k == k-&gt;parent-&gt;right) {
+            k = k-&gt;parent;
+            leftRotate(k);
+          }
+          k-&gt;parent-&gt;color = 0;
+          k-&gt;parent-&gt;parent-&gt;color = 1;
+          rightRotate(k-&gt;parent-&gt;parent);
+        }
+      }
+      if (k == root) {
+        break;
+      }
+    }
+    root-&gt;color = 0;
+  }
+  void printHelper(NodePtr root, string indent, bool last) {
+    if (root != TNULL) {
+      cout &lt;&lt; indent;
+      if (last) {
+        cout &lt;&lt; "R----";
+        indent += "   ";
+      } else {
+        cout &lt;&lt; "L----";
+        indent += "|  ";
+      }
+      string sColor = root-&gt;color ? "RED" : "BLACK";
+      cout &lt;&lt; root-&gt;data &lt;&lt; "(" &lt;&lt; sColor &lt;&lt; ")" &lt;&lt; endl;
+      printHelper(root-&gt;left, indent, false);
+      printHelper(root-&gt;right, indent, true);
+    }
+  }
+   public:
+  RedBlackTree() {
+    TNULL = new Node;
+    TNULL-&gt;color = 0;
+    TNULL-&gt;left = nullptr;
+    TNULL-&gt;right = nullptr;
+    root = TNULL;
+  }
+  void preorder() {
+    preOrderHelper(this-&gt;root);
+  }
+  void inorder() {
+    inOrderHelper(this-&gt;root);
+  }
+  void postorder() {
+    postOrderHelper(this-&gt;root);
+  }
+  NodePtr searchTree(int k) {
+    return searchTreeHelper(this-&gt;root, k);
+  }
+  NodePtr minimum(NodePtr node) {
+    while (node-&gt;left != TNULL) {
+      node = node-&gt;left;
+    }
+    return node;
+  }
+  NodePtr maximum(NodePtr node) {
+    while (node-&gt;right != TNULL) {
+      node = node-&gt;right;
+    }
+    return node;
+  }
+  NodePtr successor(NodePtr x) {
+    if (x-&gt;right != TNULL) {
+      return minimum(x-&gt;right);
+    }
+    NodePtr y = x-&gt;parent;
+    while (y != TNULL &amp;&amp; x == y-&gt;right) {
+      x = y;
+      y = y-&gt;parent;
+    }
+    return y;
+  }
+  NodePtr predecessor(NodePtr x) {
+    if (x-&gt;left != TNULL) {
+      return maximum(x-&gt;left);
+    }
+    NodePtr y = x-&gt;parent;
+    while (y != TNULL &amp;&amp; x == y-&gt;left) {
+      x = y;
+      y = y-&gt;parent;
+    }
+    return y;
+  }
+  void leftRotate(NodePtr x) {
+    NodePtr y = x-&gt;right;
+    x-&gt;right = y-&gt;left;
+    if (y-&gt;left != TNULL) {
+      y-&gt;left-&gt;parent = x;
+    }
+    y-&gt;parent = x-&gt;parent;
+    if (x-&gt;parent == nullptr) {
+      this-&gt;root = y;
+    } else if (x == x-&gt;parent-&gt;left) {
+      x-&gt;parent-&gt;left = y;
+    } else {
+      x-&gt;parent-&gt;right = y;
+    }
+    y-&gt;left = x;
+    x-&gt;parent = y;
+  }
+  void rightRotate(NodePtr x) {
+    NodePtr y = x-&gt;left;
+    x-&gt;left = y-&gt;right;
+    if (y-&gt;right != TNULL) {
+      y-&gt;right-&gt;parent = x;
+    }
+    y-&gt;parent = x-&gt;parent;
+    if (x-&gt;parent == nullptr) {
+      this-&gt;root = y;
+    } else if (x == x-&gt;parent-&gt;right) {
+      x-&gt;parent-&gt;right = y;
+    } else {
+      x-&gt;parent-&gt;left = y;
+    }
+    y-&gt;right = x;
+    x-&gt;parent = y;
+  }
+  // Inserting a node
+  void insert(int key) {
+    NodePtr node = new Node;
+    node-&gt;parent = nullptr;
+    node-&gt;data = key;
+    node-&gt;left = TNULL;
+    node-&gt;right = TNULL;
+    node-&gt;color = 1;
+    NodePtr y = nullptr;
+    NodePtr x = this-&gt;root;
+    while (x != TNULL) {
+      y = x;
+      if (node-&gt;data &lt; x-&gt;data) {
+        x = x-&gt;left;
+      } else {
+        x = x-&gt;right;
+      }
+    }
+    node-&gt;parent = y;
+    if (y == nullptr) {
+      root = node;
+    } else if (node-&gt;data &lt; y-&gt;data) {
+      y-&gt;left = node;
+    } else {
+      y-&gt;right = node;
+    }
+    if (node-&gt;parent == nullptr) {
+      node-&gt;color = 0;
+      return;
+    }
+    if (node-&gt;parent-&gt;parent == nullptr) {
+      return;
+    }
+    insertFix(node);
+  }
+  NodePtr getRoot() {
+    return this-&gt;root;
+  }
+  void deleteNode(int data) {
+    deleteNodeHelper(this-&gt;root, data);
+  }
+  void printTree() {
+    if (root) {
+      printHelper(this-&gt;root, "", true);
+    }
+  }
+};
+int main() {
+  RedBlackTree V;
+    V.insert(24);
+    V.insert(33);
+    V.insert(42);
+    V.insert(51);
+    V.insert(60);
+    V.insert(40);
+    V.insert(22);
+  V.printTree();
+  cout &lt;&lt; endl
+     &lt;&lt; "After deleting an element" &lt;&lt; endl;
+  V.deleteNode(40);
+  V.printTree();
+}
+</pre>
+<h3>Output</h3>
+<pre class="result notranslate">
+R----33(BLACK)
+   L----24(BLACK)
+   |  L----22(RED)
+   R----51(RED)
+      L----42(BLACK)
+      |  L----40(RED)
+      R----60(BLACK)
+
+After deleting an element
+R----33(BLACK)
+   L----24(BLACK)
+   |  L----22(RED)
+   R----51(RED)
+      L----42(BLACK)
+      R----60(BLACK)
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs1-java">
+    <pre class="demo-code notranslate language-java" data-lang="java">
+// Implementing Red-Black Tree in Java
+class Node {
+    int data;
+    Node parent;
+    Node left;
+    Node right;
+    int color;
+}
+public class RedBlackTree {
+    private Node root;
+    private Node TNULL;
+
+    // Preorder
+    private void preOrderHelper(Node node) {
+        if (node != TNULL) {
+            System.out.print(node.data + " ");
+            preOrderHelper(node.left);
+            preOrderHelper(node.right);
+        }
+    }
+    // Inorder
+    private void inOrderHelper(Node node) {
+        if (node != TNULL) {
+            inOrderHelper(node.left);
+            System.out.print(node.data + " ");
+            inOrderHelper(node.right);
+        }
+    }
+
+    // Post order
+    private void postOrderHelper(Node node) {
+        if (node != TNULL) {
+            postOrderHelper(node.left);
+            postOrderHelper(node.right);
+            System.out.print(node.data + " ");
+        }
+    }
+
+    // Search the tree
+    private Node searchTreeHelper(Node node, int key) {
+        if (node == TNULL || key == node.data) {
+            return node;
+        }
+
+        if (key &lt; node.data) {
+            return searchTreeHelper(node.left, key);
+        }
+        return searchTreeHelper(node.right, key);
+    }
+
+    // Balance the tree after deletion of a node
+    private void fixDelete(Node x) {
+        Node s;
+        while (x != root &amp;&amp; x.color == 0) {
+            if (x == x.parent.left) {
+                s = x.parent.right;
+                if (s.color == 1) {
+                    s.color = 0;
+                    x.parent.color = 1;
+                    leftRotate(x.parent);
+                    s = x.parent.right;
+                }
+
+                if (s.left.color == 0 &amp;&amp; s.right.color == 0) {
+                    s.color = 1;
+                    x = x.parent;
+                } else {
+                    if (s.right.color == 0) {
+                        s.left.color = 0;
+                        s.color = 1;
+                        rightRotate(s);
+                        s = x.parent.right;
+                    }
+
+                    s.color = x.parent.color;
+                    x.parent.color = 0;
+                    s.right.color = 0;
+                    leftRotate(x.parent);
+                    x = root;
+                }
+            } else {
+                s = x.parent.left;
+                if (s.color == 1) {
+                    s.color = 0;
+                    x.parent.color = 1;
+                    rightRotate(x.parent);
+                    s = x.parent.left;
+                }
+
+                if (s.right.color == 0 &amp;&amp; s.right.color == 0) {
+                    s.color = 1;
+                    x = x.parent;
+                } else {
+                    if (s.left.color == 0) {
+                        s.right.color = 0;
+                        s.color = 1;
+                        leftRotate(s);
+                        s = x.parent.left;
+                    }
+
+                    s.color = x.parent.color;
+                    x.parent.color = 0;
+                    s.left.color = 0;
+                    rightRotate(x.parent);
+                    x = root;
+                }
+            }
+        }
+        x.color = 0;
+    }
+
+    private void rbTransplant(Node u, Node v) {
+        if (u.parent == null) {
+            root = v;
+        } else if (u == u.parent.left) {
+            u.parent.left = v;
+        } else {
+            u.parent.right = v;
+        }
+        v.parent = u.parent;
+    }
+
+    private void deleteNodeHelper(Node node, int key) {
+        Node z = TNULL;
+        Node x, y;
+        while (node != TNULL) {
+            if (node.data == key) {
+                z = node;
+            }
+
+            if (node.data &lt;= key) {
+                node = node.right;
+            } else {
+                node = node.left;
+            }
+        }
+
+        if (z == TNULL) {
+            System.out.println("Couldn't find key in the tree");
+            return;
+        }
+
+        y = z;
+        int yOriginalColor = y.color;
+        if (z.left == TNULL) {
+            x = z.right;
+            rbTransplant(z, z.right);
+        } else if (z.right == TNULL) {
+            x = z.left;
+            rbTransplant(z, z.left);
+        } else {
+            y = minimum(z.right);
+            yOriginalColor = y.color;
+            x = y.right;
+            if (y.parent == z) {
+                x.parent = y;
+            } else {
+                rbTransplant(y, y.right);
+                y.right = z.right;
+                y.right.parent = y;
+            }
+
+            rbTransplant(z, y);
+            y.left = z.left;
+            y.left.parent = y;
+            y.color = z.color;
+        }
+        if (yOriginalColor == 0) {
+            fixDelete(x);
+        }
+    }
+
+    // Balance the node after insertion
+    private void fixInsert(Node k) {
+        Node u;
+        while (k.parent.color == 1) {
+            if (k.parent == k.parent.parent.right) {
+                u = k.parent.parent.left;
+                if (u.color == 1) {
+                    u.color = 0;
+                    k.parent.color = 0;
+                    k.parent.parent.color = 1;
+                    k = k.parent.parent;
+                } else {
+                    if (k == k.parent.left) {
+                        k = k.parent;
+                        rightRotate(k);
+                    }
+                    k.parent.color = 0;
+                    k.parent.parent.color = 1;
+                    leftRotate(k.parent.parent);
+                }
+            } else {
+                u = k.parent.parent.right;
+
+                if (u.color == 1) {
+                    u.color = 0;
+                    k.parent.color = 0;
+                    k.parent.parent.color = 1;
+                    k = k.parent.parent;
+                } else {
+                    if (k == k.parent.right) {
+                        k = k.parent;
+                        leftRotate(k);
+                    }
+                    k.parent.color = 0;
+                    k.parent.parent.color = 1;
+                    rightRotate(k.parent.parent);
+                }
+            }
+            if (k == root) {
+                break;
+            }
+        }
+        root.color = 0;
+    }
+
+    private void printHelper(Node root, String indent, boolean last) {
+        if (root != TNULL) {
+            System.out.print(indent);
+            if (last) {
+                System.out.print("R----");
+                indent += "   ";
+            } else {
+                System.out.print("L----");
+                indent += "|  ";
+            }
+
+            String sColor = root.color == 1 ? "RED" : "BLACK";
+            System.out.println(root.data + "(" + sColor + ")");
+            printHelper(root.left, indent, false);
+            printHelper(root.right, indent, true);
+        }
+    }
+
+    public RedBlackTree() {
+        TNULL = new Node();
+        TNULL.color = 0;
+        TNULL.left = null;
+        TNULL.right = null;
+        root = TNULL;
+    }
+
+    public void preorder() {
+        preOrderHelper(this.root);
+    }
+
+    public void inorder() {
+        inOrderHelper(this.root);
+    }
+
+    public void postorder() {
+        postOrderHelper(this.root);
+    }
+
+    public Node searchTree(int k) {
+        return searchTreeHelper(this.root, k);
+    }
+
+    public Node minimum(Node node) {
+        while (node.left != TNULL) {
+            node = node.left;
+        }
+        return node;
+    }
+
+    public Node maximum(Node node) {
+        while (node.right != TNULL) {
+            node = node.right;
+        }
+        return node;
+    }
+
+    public Node successor(Node x) {
+        if (x.right != TNULL) {
+            return minimum(x.right);
+        }
+
+        Node y = x.parent;
+        while (y != TNULL &amp;&amp; x == y.right) {
+            x = y;
+            y = y.parent;
+        }
+        return y;
+    }
+
+    public Node predecessor(Node x) {
+        if (x.left != TNULL) {
+            return maximum(x.left);
+        }
+
+        Node y = x.parent;
+        while (y != TNULL &amp;&amp; x == y.left) {
+            x = y;
+            y = y.parent;
+        }
+
+        return y;
+    }
+
+    public void leftRotate(Node x) {
+        Node y = x.right;
+        x.right = y.left;
+        if (y.left != TNULL) {
+            y.left.parent = x;
+        }
+        y.parent = x.parent;
+        if (x.parent == null) {
+            this.root = y;
+        } else if (x == x.parent.left) {
+            x.parent.left = y;
+        } else {
+            x.parent.right = y;
+        }
+        y.left = x;
+        x.parent = y;
+    }
+
+    public void rightRotate(Node x) {
+        Node y = x.left;
+        x.left = y.right;
+        if (y.right != TNULL) {
+            y.right.parent = x;
+        }
+        y.parent = x.parent;
+        if (x.parent == null) {
+            this.root = y;
+        } else if (x == x.parent.right) {
+            x.parent.right = y;
+        } else {
+            x.parent.left = y;
+        }
+        y.right = x;
+        x.parent = y;
+    }
+
+    public void insert(int key) {
+        Node node = new Node();
+        node.parent = null;
+        node.data = key;
+        node.left = TNULL;
+        node.right = TNULL;
+        node.color = 1;
+
+        Node y = null;
+        Node x = this.root;
+
+        while (x != TNULL) {
+            y = x;
+            if (node.data &lt; x.data) {
+                x = x.left;
+            } else {
+                x = x.right;
+            }
+        }
+
+        node.parent = y;
+        if (y == null) {
+            root = node;
+        } else if (node.data &lt; y.data) {
+            y.left = node;
+        } else {
+            y.right = node;
+        }
+
+        if (node.parent == null) {
+            node.color = 0;
+            return;
+        }
+
+        if (node.parent.parent == null) {
+            return;
+        }
+
+        fixInsert(node);
+    }
+
+    public Node getRoot() {
+        return this.root;
+    }
+
+    public void deleteNode(int data) {
+        deleteNodeHelper(this.root, data);
+    }
+
+    public void printTree() {
+        printHelper(this.root, "", true);
+    }
+
+    public static void main(String[] args) {
+        RedBlackTree V = new RedBlackTree();
+        V.insert(24);
+        V.insert(33);
+        V.insert(42);
+        V.insert(51);
+        V.insert(60);
+        V.insert(40);
+        V.insert(22);
+        V.printTree();
+
+        System.out.println("\nAfter deleting an element:");
+        V.deleteNode(40);
+        V.printTree();
+    }
+}
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+R----33(BLACK)
+   L----24(BLACK)
+   |  L----22(RED)
+R----51(RED)
+L----42(BLACK)
+|  L----40(RED)
+      R----60(BLACK)
+After deleting an element:
+R----33(BLACK)
+L----24(BLACK)
+   |  L----22(RED)
+R----51(RED)
+L----42(BLACK)
+R----60(BLACK)
+</pre>
+    </div>
+    <div class="tab-content" data-content="tabs1-python">
+      <pre class="demo-code notranslate language-python" data-lang="python3">
+#python program for Red black trees
+import sys
+# Node creation
+class Node():
+    def __init__(self, item):
+        self.item = item
+        self.parent = None
+        self.left = None
+        self.right = None
+        self.color = 1
+class RedBlackTree():
+    def __init__(self):
+        self.TNULL = Node(0)
+        self.TNULL.color = 0
+        self.TNULL.left = None
+        self.TNULL.right = None
+        self.root = self.TNULL
+    # Preorder
+    def pre_order_helper(self, node):
+        if node != TNULL:
+            sys.stdout.write(node.item + " ")
+            self.pre_order_helper(node.left)
+            self.pre_order_helper(node.right)
+    # Inorder
+    def in_order_helper(self, node):
+        if node != TNULL:
+            self.in_order_helper(node.left)
+            sys.stdout.write(node.item + " ")
+            self.in_order_helper(node.right)
+    # Postorder
+    def post_order_helper(self, node):
+        if node != TNULL:
+            self.post_order_helper(node.left)
+            self.post_order_helper(node.right)
+            sys.stdout.write(node.item + " ")
+    # Search the tree
+    def search_tree_helper(self, node, key):
+        if node == TNULL or key == node.item:
+            return node
+        if key &lt; node.item:
+            return self.search_tree_helper(node.left, key)
+        return self.search_tree_helper(node.right, key)
+    # Balancing the tree after deletion
+    def delete_fix(self, x):
+        while x != self.root and x.color == 0:
+            if x == x.parent.left:
+                s = x.parent.right
+                if s.color == 1:
+                    s.color = 0
+                    x.parent.color = 1
+                    self.left_rotate(x.parent)
+                    s = x.parent.right
+                if s.left.color == 0 and s.right.color == 0:
+                    s.color = 1
+                    x = x.parent
+                else:
+                    if s.right.color == 0:
+                        s.left.color = 0
+                        s.color = 1
+                        self.right_rotate(s)
+                        s = x.parent.right
+                    s.color = x.parent.color
+                    x.parent.color = 0
+                    s.right.color = 0
+                    self.left_rotate(x.parent)
+                    x = self.root
+            else:
+                s = x.parent.left
+                if s.color == 1:
+                    s.color = 0
+                    x.parent.color = 1
+                    self.right_rotate(x.parent)
+                    s = x.parent.left
+
+                if s.right.color == 0 and s.right.color == 0:
+                    s.color = 1
+                    x = x.parent
+                else:
+                    if s.left.color == 0:
+                        s.right.color = 0
+                        s.color = 1
+                        self.left_rotate(s)
+                        s = x.parent.left
+                    s.color = x.parent.color
+                    x.parent.color = 0
+                    s.left.color = 0
+                    self.right_rotate(x.parent)
+                    x = self.root
+        x.color = 0
+    def __rb_transplant(self, u, v):
+        if u.parent == None:
+            self.root = v
+        elif u == u.parent.left:
+            u.parent.left = v
+        else:
+            u.parent.right = v
+        v.parent = u.parent
+    # Node deletion
+    def delete_node_helper(self, node, key):
+        z = self.TNULL
+        while node != self.TNULL:
+            if node.item == key:
+                z = node
+            if node.item &lt;= key:
+                node = node.right
+            else:
+                node = node.left
+        if z == self.TNULL:
+            print("Cannot find key in the tree")
+            return
+        y = z
+        y_original_color = y.color
+        if z.left == self.TNULL:
+            x = z.right
+            self.__rb_transplant(z, z.right)
+        elif (z.right == self.TNULL):
+            x = z.left
+            self.__rb_transplant(z, z.left)
+        else:
+            y = self.minimum(z.right)
+            y_original_color = y.color
+            x = y.right
+            if y.parent == z:
+                x.parent = y
+            else:
+                self.__rb_transplant(y, y.right)
+                y.right = z.right
+                y.right.parent = y
+            self.__rb_transplant(z, y)
+            y.left = z.left
+            y.left.parent = y
+            y.color = z.color
+        if y_original_color == 0:
+            self.delete_fix(x)
+    # Balance the tree after insertion
+    def fix_insert(self, k):
+        while k.parent.color == 1:
+            if k.parent == k.parent.parent.right:
+                u = k.parent.parent.left
+                if u.color == 1:
+                    u.color = 0
+                    k.parent.color = 0
+                    k.parent.parent.color = 1
+                    k = k.parent.parent
+                else:
+                    if k == k.parent.left:
+                        k = k.parent
+                        self.right_rotate(k)
+                    k.parent.color = 0
+                    k.parent.parent.color = 1
+                    self.left_rotate(k.parent.parent)
+            else:
+                u = k.parent.parent.right
+                if u.color == 1:
+                    u.color = 0
+                    k.parent.color = 0
+                    k.parent.parent.color = 1
+                    k = k.parent.parent
+                else:
+                    if k == k.parent.right:
+                        k = k.parent
+                        self.left_rotate(k)
+                    k.parent.color = 0
+                    k.parent.parent.color = 1
+                    self.right_rotate(k.parent.parent)
+            if k == self.root:
+                break
+        self.root.color = 0
+    # Printing the tree
+    def __print_helper(self, node, indent, last):
+        if node != self.TNULL:
+            sys.stdout.write(indent)
+            if last:
+                sys.stdout.write("R----")
+                indent += "     "
+            else:
+                sys.stdout.write("L----")
+                indent += "|    "
+            s_color = "RED" if node.color == 1 else "BLACK"
+            print(str(node.item) + "(" + s_color + ")")
+            self.__print_helper(node.left, indent, False)
+            self.__print_helper(node.right, indent, True)
+    def preorder(self):
+        self.pre_order_helper(self.root)
+    def inorder(self):
+        self.in_order_helper(self.root)
+    def postorder(self):
+        self.post_order_helper(self.root)
+    def searchTree(self, k):
+        return self.search_tree_helper(self.root, k)
+    def minimum(self, node):
+        while node.left != self.TNULL:
+            node = node.left
+        return node
+    def maximum(self, node):
+        while node.right != self.TNULL:
+            node = node.right
+        return node
+    def successor(self, x):
+        if x.right != self.TNULL:
+            return self.minimum(x.right)
+        y = x.parent
+        while y != self.TNULL and x == y.right:
+            x = y
+            y = y.parent
+        return y
+    def predecessor(self,  x):
+        if (x.left != self.TNULL):
+            return self.maximum(x.left)
+        y = x.parent
+        while y != self.TNULL and x == y.left:
+            x = y
+            y = y.parent
+        return y
+    def left_rotate(self, x):
+        y = x.right
+        x.right = y.left
+        if y.left != self.TNULL:
+            y.left.parent = x
+        y.parent = x.parent
+        if x.parent == None:
+            self.root = y
+        elif x == x.parent.left:
+            x.parent.left = y
+        else:
+            x.parent.right = y
+        y.left = x
+        x.parent = y
+    def right_rotate(self, x):
+        y = x.left
+        x.left = y.right
+        if y.right != self.TNULL:
+            y.right.parent = x
+        y.parent = x.parent
+        if x.parent == None:
+            self.root = y
+        elif x == x.parent.right:
+            x.parent.right = y
+        else:
+            x.parent.left = y
+        y.right = x
+        x.parent = y
+    def insert(self, key):
+        node = Node(key)
+        node.parent = None
+        node.item = key
+        node.left = self.TNULL
+        node.right = self.TNULL
+        node.color = 1
+        y = None
+        x = self.root
+        while x != self.TNULL:
+            y = x
+            if node.item &lt; x.item:
+                x = x.left
+            else:
+                x = x.right
+        node.parent = y
+        if y == None:
+            self.root = node
+        elif node.item &lt; y.item:
+            y.left = node
+        else:
+            y.right = node
+        if node.parent == None:
+            node.color = 0
+            return
+        if node.parent.parent == None:
+            return
+        self.fix_insert(node)
+    def get_root(self):
+        return self.root
+    def delete_node(self, item):
+        self.delete_node_helper(self.root, item)
+    def print_tree(self):
+        self.__print_helper(self.root, "", True)
+if __name__ == "__main__":
+    V = RedBlackTree()
+    V.insert(24)
+    V.insert(33)
+    V.insert(42)
+    V.insert(51)
+    V.insert(60)
+    V.insert(40)
+    V.insert(22)
+    V.print_tree()
+    print("\nAfter deleting an element")
+    V.delete_node(40)
+    V.print_tree()
+</pre><h3>Output</h3>
+<pre class="result notranslate">
+R----33(BLACK)
+     L----24(BLACK)
+     |    L----22(RED)
+R----51(RED)
+          L----42(BLACK)
+          |    L----40(RED)
+          R----60(BLACK)
+
+After deleting an element
+R----33(BLACK)
+     L----24(BLACK)
+     |    L----22(RED)
+     R----51(RED)
+          L----42(BLACK)
+          R----60(BLACK)
+</pre>
+    </div>
+  </div>
+</div>        </div>
+        <div class="clear"></div>
+	<div style="max-width: 920px; margin: 0 auto;">
+           <a href="https://ai.tutorix.com" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none;">
+             <img src="https://www.tutorialspoint.com/images/tutorix_banner_920x250_v3.png" alt="Tutorix - AI Tutor" style="width: 100%; height: auto; display: block; border-radius: 8px;" />
+           </a>
+        </div>
+
+        <!-- Bottom Navigation -->
+    <div class="al-bottom-nav">
+        <button class="al-btn al-btn-print" id="print-page">
+            <i class="fa-sharp fa-light fa-print"></i> Print Page
+        </button>
+        <div style="display:flex;gap:8px;">
+            <a href="avl_tree_algorithm.htm" class="al-btn al-btn-prev"><i class="fa-sharp fa-light fa-chevron-left"></i> Previous</a>
+                        <a href="quiz_on_red_black_trees.htm" target="_blank" title="Practice Quiz on Red Black Trees" class="al-btn al-btn-prev">Quiz</a>
+                        <a href="b_trees.htm" class="al-btn al-btn-next">Next <i class="fa-sharp fa-light fa-chevron-right"></i></a>
+        </div>
+    </div>
+    
+    <!-- Bottom Ads -->
+    <div class="bottom-library-ads" style="margin:16px auto 5px;text-align:center;">
+        <div class="google-bottom-ads" id="google-bottom-ads">
+            <div>Advertisements</div>
+	    	     <!-- TAGNAME: 750x300_Bottom_Ad -->
+             <div style="width:750px;height:400px;margin:0 auto;max-width:100%;"><div id='tutorialspointcom47468'></div></div>
+                     </div>
+    </div>
+
+    </div><!-- /.al-detail-card -->
+</div>
+
+<!-- RIGHT PANEL: ADS -->
+<div class="al-right-panel">
+    <div class="data-sticky" id="google-right-ads">
+         <!-- TAGNAME: 336x280_Right_Sidebar_1 -->
+        <div class="google-right-ad" style="margin-top:5px;min-height:280px!important"><div id='tutorialspointcom47465'></div></div>
+	<!-- TAGNAME: 336x280_Right_Sidebar_2 -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47466'></div></div>
+	<!-- TAGNAME: 300x600_Right_Sidebar -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47467'></div></div>
+    </div>
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <ul class="footer__list container">
+        <li><a href="https://www.tutorialspoint.com/about/index.htm">ABOUT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_team.htm">OUR TEAM</a></li><li><a href="https://www.tutorialspoint.com/about/about_careers.htm">CAREERS</a></li><li><a href="https://www.tutorialspoint.com/jobs/index.htm">JOBS</a></li><li><a href="https://www.tutorialspoint.com/about/contact_us.htm">CONTACT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_terms_of_use.htm">TERMS OF USE</a></li><li><a href="https://www.tutorialspoint.com/about/about_privacy.htm">PRIVACY POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/return_refund_policy.htm">REFUND POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/about_cookies.htm">COOKIES POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/faq.htm">FAQ'S</a></li>
+    </ul>
+    <div class="footer__socials container">
+        <img class="footer__logo" src="https://www.tutorialspoint.com/static/images/logo-footer.svg" alt="tutorials point logo">
+        <div class="footer__social-icons">
+            <a rel="nofollow" target="_blank" href="https://www.facebook.com/tutorialspointindia"><i class="fa-brands fa-facebook-f"></i></a>
+            <a target="_blank" href="https://x.com/tutorialspoint" rel="nofollow"><i class="fa-brands fa-x-twitter"></i></a>
+            <a target="_blank" href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" rel="nofollow"><i class="fa-brands fa-youtube"></i></a>
+            <a target="_blank" href="https://www.linkedin.com/company/tutorialspoint/" rel="nofollow"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a target="_blank" href="https://www.instagram.com/tutorialspoint_/" rel="nofollow"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div class="footer__apps">
+            <a href="https://play.google.com/store/apps/details?id=com.tutorialspoint.onlineviewer" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/googleplay.svg" alt="Download Android App"></a>
+            <a href="https://itunes.apple.com/us/app/tutorials-point/id914891263?ls=1&mt=8" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/appstore.svg" alt="Download IOS App"></a>
+        </div>
+    </div>
+    <div class="footer__legal-wrapper">
+        <div class="footer__legal container">
+            <p>Tutorials Point is a leading Ed Tech company striving to provide the best learning material on technical and non-technical subjects.</p>
+            <p class="footer__copyright">Copyright 2026. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Print page */
+var printBtn = document.getElementById('print-page');
+if (printBtn) { printBtn.addEventListener('click', function() { window.print(); }); }
+
+/* Toggle FAQ chevron rotation */
+document.querySelectorAll('.toggle label, .toggle button, .toggle__toggle').forEach(function(el) {
+    el.addEventListener('click', function() {
+        this.classList.toggle('open');
+    });
+});
+</script>
+<!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
+<!-- Change Consent Option FundingChoices -->
+<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'"
+  onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<script>
+   const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
+window.googlefc = window.googlefc || { callbackQueue: [] };
+window.googlefc.ccpa = window.googlefc.ccpa || {};
+window.googlefc.ccpa.overrideDnsLink = true;
+window.googlefc.callbackQueue.push(
+  {
+    "CONSENT_API_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+      !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+        if (success && tcData.gdprApplies) {
+          privacyOptOutLink.innerText = "Change GDPR Consent";
+          privacyOptOutLink.addEventListener("click", () => googlefc.showRevocationMessage());
+          return;
+        }
+      });
+    }
+  });
+window.googlefc.callbackQueue.push(
+  {
+    "INITIAL_CCPA_DATA_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+
+      if (googlefc.ccpa.getInitialCcpaStatus() && googlefc.ccpa.getInitialCcpaStatus() === googlefc.ccpa.InitialCcpaStatusEnum.NOT_OPTED_OUT) {
+        privacyOptOutLink.innerText = "Don't sell or share my personal info";
+        privacyOptOutLink.addEventListener("click", () => googlefc.ccpa.openConfirmationDialog((optedOut) => {
+          if (optedOut) {
+            privacyOptOutLink.style.display = "none";
+          }
+        }));
+        return
+      }
+    }
+  });
+
+</script>
+<script src="https://www.tutorialspoint.com/static/js/new-lib-script.js?v-11"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9ZP4VY84"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EX9ZP4VY84');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','854536859149047');fbq('track','PageView');</script>
+</body>
+</html>

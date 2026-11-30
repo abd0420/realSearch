@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>Skip List: Alternative to Balanced Trees</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="description" content="Skip List is an advanced data structure that is used for storing a sorted list of elements. Let's suppose, you are working on a project called &quot;Music Player&quot;. You have a list of songs that you want to play in a specific order.">
+<link rel="icon" href="https://www.tutorialspoint.com/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://www.tutorialspoint.com/images/apple-touch-icon.png">
+<link rel="canonical" href="skip_list_data_structure.htm">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skip List: Alternative to Balanced Trees">
+<meta property="og:description" content="Skip List is an advanced data structure that is used for storing a sorted list of elements. Let's suppose, you are working on a project called &quot;Music Player&quot;. You have a list of songs that you want to play in a specific order.">
+<meta property="og:url" content="https://www.tutorialspoint.com/data_structures_algorithms/skip_list_data_structure.htm">
+<meta property="og:image" content="https://www.tutorialspoint.com/images/tp_logo_436.png">
+
+<link rel="stylesheet" href="https://www.tutorialspoint.com/jobs/styles.css?v=73.M" media="screen, print">
+
+
+
+<script>
+  window.googletag = window.googletag || {};
+  window.googletag.cmd = window.googletag.cmd || [];
+  window.googletag.cmd.push(() => {
+    window.googletag.pubads().enableAsyncRendering();
+    window.googletag.pubads().disableInitialLoad();
+  }
+  );
+  const injectPgScript = (src, isAsync, onLoadCallback) => {
+    if (!src)
+      return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (isAsync)
+      script.async = isAsync;
+    if (onLoadCallback)
+      script.onload = onLoadCallback;
+    document.head.appendChild(script);
+  }
+    ;
+  const initiatePgAds = () => {
+    !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+      if (success && (tcData.eventStatus === "useractioncomplete" || tcData.eventStatus === "tcloaded" || tcData.gdprApplies === false)) {
+        if (!window._initAds) {
+          window._initAds = true;
+          injectPgScript("https://fms.360yield.com/ow/bundles/live/pubgalaxy/publishers/tutorialspointcom.min.js", true);
+          injectPgScript("//btloader.com/tag?o=5184339635601408&upapi=true", true);
+        }
+      }
+    }
+    );
+  }
+    ;
+  injectPgScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js?network-code=8095840", true, () => {
+    window.googlefc = window.googlefc || {
+      callbackQueue: []
+    };
+    window.googlefc.callbackQueue.push({
+      "CONSENT_API_READY": () => initiatePgAds()
+    });
+  }
+  );
+</script>
+
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="tp-topbar">
+        <div class="tp-topbar-inner-page">
+            <div class="tp-topbar-left">
+                <a href="https://www.tutorialspoint.com/" class="tp-topbar-link"><i class="fa-sharp fa-light fa-house"></i><span>Home</span></a>
+                <a href="https://www.tutorialspoint.com/whiteboard.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-chalkboard"></i><span>Whiteboard</span></a>
+                <a href="https://www.tutorialspoint.com/practice/index.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-rectangle-terminal"></i> <span>Practice Code</span></a>
+                <a href="https://www.tutorialspoint.com/online_graphing_calculator.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-calculator"></i><span>Graphing Calculator</span></a>
+                <a href="https://www.tutorialspoint.com/codingground.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-code"></i><span>Online Compilers</span></a>
+                <a href="https://www.tutorialspoint.com/articles/index.php" class="tp-topbar-link"><i class="fa-sharp fa-light fa-pen-to-square"></i><span>Articles</span></a>
+                <a href="https://www.tutorialspoint.com/online_dev_tools.htm" class="tp-topbar-link"><i class="fa-sharp fa-light fa-gear"></i><span>Tools</span></a>
+            </div>
+            <div class="tp-topbar-right">
+                <a href="https://www.facebook.com/tutorialspointindia" class="tp-social-link tp-social-fb" title="Facebook" rel="nofollow" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/tutorialspoint" class="tp-social-link tp-social-x" title="X" rel="nofollow" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" class="tp-social-link tp-social-yt" title="YouTube" rel="nofollow" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/company/tutorialspoint/" class="tp-social-link tp-social-li" title="LinkedIn" rel="nofollow" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/tutorialspoint_/" class="tp-social-link tp-social-ig" title="Instagram" rel="nofollow" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="tp-header">
+        <div class="tp-header-inner-page">
+            <div class="tp-header-left">
+                <a href="https://www.tutorialspoint.com" title="Tutorials point">
+                    <svg class="tp-logo-desktop" xmlns="http://www.w3.org/2000/svg" width="226" height="42" viewBox="0 0 226 42" fill="none"><path d="M76.2136 13.8408V27.7576H72.3845V26.1045C71.3229 27.3193 69.7701 27.9689 68.0642 27.9689C64.5731 27.9689 62.1172 26.0042 62.1172 21.7103V13.8461H66.1523V21.1135C66.1523 23.4426 67.1874 24.4778 68.9726 24.4778C70.7577 24.4778 72.1785 23.2895 72.1785 20.7279V13.8461H76.2136V13.8408Z" fill="#40A944"/><path d="M89.1484 20.7959C89.1484 16.6077 92.3807 13.6289 96.8066 13.6289C101.233 13.6289 104.438 16.6024 104.438 20.7959C104.438 24.9894 101.233 27.9629 96.8066 27.9629C92.3807 27.9629 89.1484 24.9894 89.1484 20.7959ZM100.351 20.7959C100.351 18.3928 98.8242 16.9404 96.8066 16.9404C94.7891 16.9404 93.2363 18.3876 93.2363 20.7959C93.2363 23.2043 94.7891 24.6514 96.8066 24.6514C98.8242 24.6514 100.351 23.2043 100.351 20.7959Z" fill="#40A944"/><path d="M115.28 13.6348V17.3582C114.942 17.3318 114.683 17.3054 114.377 17.3054C112.153 17.3054 110.68 18.5202 110.68 21.1873V27.7575H106.645V13.8407H110.5V15.6787C111.482 14.3319 113.141 13.6348 115.285 13.6348H115.28Z" fill="#40A944"/><path d="M117.695 13.8408H121.73V27.7576H117.695V13.8408Z" fill="#40A944"/><path d="M139.119 13.8402V27.757H135.263V26.1514C134.255 27.3661 132.781 27.9629 130.917 27.9629C126.987 27.9629 123.961 25.169 123.961 20.7959C123.961 16.4228 126.987 13.6289 130.917 13.6289C132.623 13.6289 134.07 14.1729 135.079 15.3084V13.8349H139.114L139.119 13.8402ZM135.163 20.7959C135.163 18.3928 133.61 16.9404 131.619 16.9404C129.628 16.9404 128.049 18.3876 128.049 20.7959C128.049 23.2043 129.602 24.6514 131.619 24.6514C133.637 24.6514 135.163 23.2043 135.163 20.7959Z" fill="#40A944"/><path d="M146.402 8.5625H142.367V27.7555H146.402V8.5625Z" fill="#40A944"/><path d="M149.141 26.4622L150.487 23.5679C151.729 24.3707 153.619 24.9147 155.325 24.9147C157.19 24.9147 157.887 24.4235 157.887 23.6471C157.887 21.3708 149.479 23.7 149.479 18.1385C149.479 15.4978 151.861 13.6387 155.917 13.6387C157.829 13.6387 159.952 14.077 161.272 14.8534L159.925 17.7266C158.552 16.9502 157.184 16.6914 155.917 16.6914C154.105 16.6914 153.329 17.2618 153.329 17.9854C153.329 20.3673 161.737 18.0646 161.737 23.5468C161.737 26.1347 159.334 27.9674 155.167 27.9674C152.811 27.9674 150.435 27.3231 149.141 26.4675V26.4622Z" fill="#40A944"/><path d="M178.226 20.9541C178.226 25.0948 175.332 27.8835 171.45 27.8835C169.279 27.8835 167.415 26.9539 166.279 25.1952V32.7742H164.441V14.1515H166.2V16.8398C167.315 15.0283 169.2 14.0459 171.45 14.0459C175.332 14.0459 178.226 16.8398 178.226 20.9541ZM176.388 20.9541C176.388 17.8011 174.191 15.6515 171.318 15.6515C168.445 15.6515 166.248 17.7958 166.248 20.9541C166.248 24.1125 168.418 26.2568 171.318 26.2568C174.218 26.2568 176.388 24.1336 176.388 20.9541Z" fill="#000"/><path d="M180.129 20.9541C180.129 16.919 183.076 14.0459 187.058 14.0459C191.041 14.0459 193.966 16.919 193.966 20.9541C193.966 24.9892 191.046 27.8835 187.058 27.8835C183.071 27.8835 180.129 24.9892 180.129 20.9541ZM192.102 20.9541C192.102 17.7747 189.953 15.6515 187.058 15.6515C184.164 15.6515 181.988 17.7747 181.988 20.9541C181.988 24.1336 184.159 26.2568 187.058 26.2568C189.958 26.2568 192.102 24.1336 192.102 20.9541Z" fill="#000"/><path d="M196.754 14.1523H198.592V27.7575H196.754V14.1523Z" fill="#000"/><path d="M215.288 19.8661V27.7567H213.45V20.051C213.45 17.1778 211.95 15.7043 209.362 15.7043C206.442 15.7043 204.604 17.5159 204.604 20.6161V27.7567H202.766V14.1515H204.524V16.6602C205.507 15.0071 207.345 14.0459 209.695 14.0459C213.006 14.0459 215.283 15.9578 215.283 19.8661H215.288Z" fill="#000"/><path d="M59.3346 24.2389C58.8699 24.5769 58.2731 24.7565 57.6815 24.7565C56.5935 24.7565 55.9756 24.1122 55.9756 22.9185V17.2568H59.4139V14.1512H55.9756V10.2852L51.9405 11.2411V14.1512H50.2188V17.2568H51.9405V22.9714C51.9405 26.2829 53.8313 27.9624 57.1375 27.9624C58.3523 27.9624 59.567 27.6772 60.3962 27.0804L59.3346 24.2336V24.2389Z" fill="#40A944"/><path d="M87.2878 24.2389C86.823 24.5769 86.2262 24.7565 85.6347 24.7565C84.5467 24.7565 83.9287 24.1122 83.9287 22.9185V17.2568H87.367V14.1512H83.9287V10.2852L79.8936 11.2411V14.1512H78.1719V17.2568H79.8936V22.9714C79.8936 26.2829 81.7844 27.9624 85.0907 27.9624C86.3054 27.9624 87.5202 27.6772 88.3494 27.0804L87.2878 24.2336V24.2389Z" fill="#40A944"/><path d="M119.713 11.8222C120.827 11.8222 121.73 10.9189 121.73 9.80465C121.73 8.69039 120.827 7.78711 119.713 7.78711C118.599 7.78711 117.695 8.69039 117.695 9.80465C117.695 10.9189 118.599 11.8222 119.713 11.8222Z" fill="#40A944"/><path d="M197.674 11.8222C198.788 11.8222 199.691 10.9189 199.691 9.80465C199.691 8.69039 198.788 7.78711 197.674 7.78711C196.56 7.78711 195.656 8.69039 195.656 9.80465C195.656 10.9189 196.56 11.8222 197.674 11.8222Z" fill="#40A944"/><path d="M225.15 25.6071C224.633 26.0719 223.909 26.3043 223.133 26.3043C221.606 26.3043 220.803 25.4223 220.803 23.822V15.699H224.918V14.1462H220.803V10.2168L218.965 11.1728V14.1462H217.043V15.699H218.965V23.9223C218.965 26.4311 220.386 27.8782 222.948 27.8782C224.009 27.8782 225.097 27.5666 225.794 26.9222L225.15 25.6019V25.6071Z" fill="#000"/><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                    <svg class="tp-logo-mobile" xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none"><path d="M27.3002 39.5829C33.1626 39.4561 38.4072 35.87 40.8842 30.5568C42.3208 27.4829 43.0444 24.013 42.8542 20.3582C42.2785 9.30395 33.1521 0.394029 22.082 0.0718569C9.95038 -0.282005 0 9.44655 0 21.5043C0 30.7099 5.80439 38.5583 13.9485 41.6004C13.1721 40.7871 12.6017 39.7941 12.2531 38.6217C11.7091 36.8101 11.725 34.6711 12.2954 32.2046L15.2319 19.8881H9.16343L10.1564 15.5837L10.4257 14.4429H16.5259L16.6368 13.9411L18.0628 7.76175L26.9727 6.05582L25.1506 13.9411L23.8408 19.8881L20.8197 33.2609C20.3602 35.2626 20.5398 36.8101 21.3743 37.8928C21.3743 37.8928 22.6207 39.6832 27.3002 39.5829ZM29.4128 13.4605C31.8951 12.9904 34.0288 15.1242 33.5588 17.6065C33.2947 18.9902 32.1803 20.1099 30.7912 20.374C28.3089 20.8441 26.1752 18.7103 26.6453 16.228C26.9093 14.8443 28.0237 13.7246 29.4128 13.4605Z" fill="#40A944"/></svg>
+                </a>
+                <button class="al-panel-toggle" onclick="document.getElementById('alPanel').classList.toggle('open');document.getElementById('alPanelOverlay').classList.toggle('open')" title="Categories">
+                    <i class="fa-sharp fa-light fa-bars"></i>
+                </button>
+                <div class="tp-categories-wrapper">
+                    <button class="tp-categories-btn" onclick="toggleCategoriesDropdown()"><i class="fa-sharp fa-light fa-grid-2"></i><span>Categories</span><i class="fa-sharp fa-light fa-chevron-down"></i></button>
+                    <div class="tp-categories-dropdown category-menu-adjustment" id="categoriesDropdown">
+                        <button class="tp-categories-close" onclick="closeCategoriesDropdown()"><i class="fa-sharp fa-light fa-xmark"></i></button>
+                        <div class="tp-categories-header-title"><h2>Explore <span>Categories</span></h2><p>Find the perfect tutorial for your learning journey</p></div>
+                        <div class="tp-categories-grid">
+                            <a href="https://www.tutorialspoint.com/python_technologies_tutorials.htm" class="tp-cat-link">Python Technologies</a><a href="https://www.tutorialspoint.com/database_tutorials.htm" class="tp-cat-link">Databases</a><a href="https://www.tutorialspoint.com/computer_programming_tutorials.htm" class="tp-cat-link">Computer Programming</a><a href="https://www.tutorialspoint.com/web_development_tutorials.htm" class="tp-cat-link">Web Development</a><a href="https://www.tutorialspoint.com/java_technology_tutorials.htm" class="tp-cat-link">Java Technologies</a><a href="https://www.tutorialspoint.com/computer_science_tutorials.htm" class="tp-cat-link">Computer Science</a><a href="https://www.tutorialspoint.com/mobile_development_tutorials.htm" class="tp-cat-link">Mobile Development</a><a href="https://www.tutorialspoint.com/big_data_tutorials.htm" class="tp-cat-link">Big Data &amp; Analytics</a><a href="https://www.tutorialspoint.com/microsoft_technologies_tutorials.htm" class="tp-cat-link">Microsoft Technologies</a><a href="https://www.tutorialspoint.com/devops_tutorials.htm" class="tp-cat-link">DevOps</a><a href="https://www.tutorialspoint.com/latest_technologies.htm" class="tp-cat-link">Latest Technologies</a><a href="https://www.tutorialspoint.com/machine_learning_tutorials.htm" class="tp-cat-link">Machine Learning</a><a href="https://www.tutorialspoint.com/digital_marketing_tutorials.htm" class="tp-cat-link">Digital Marketing</a><a href="https://www.tutorialspoint.com/software_quality_tutorials.htm" class="tp-cat-link">Software Quality</a><a href="https://www.tutorialspoint.com/management_tutorials.htm" class="tp-cat-link">Management Tutorials</a><a href="https://www.tutorialspoint.com/top-categories.htm" class="tp-cat-link-all"><i class="fa-sharp fa-light fa-grid-2"></i> View All Categories</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tp-header-right">
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/tutorialslibrary.htm"><i class="fa-sharp fa-light fa-books" style="margin-right:6px;"></i> Tutorials</a>
+                <a class="tp-nav-link" href="https://market.tutorialspoint.com/index.asp"><i class="fa-sharp fa-light fa-circle-play" style="margin-right:6px;color:#ff0000;"></i> Courses</a>
+                <a class="tp-nav-link" href="https://www.tutorialspoint.com/jobs/index.htm" style="display:flex!important"><i class="fa-sharp fa-light fa-briefcase" style="margin-right:6px;"></i> Jobs</a>
+                <a class="tp-login-btn" href="https://market.tutorialspoint.com/login.jsp">Login</a>
+            </div>
+        </div>
+    </header>
+    <script>
+    function toggleCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.toggle('active');}
+    function closeCategoriesDropdown(){document.getElementById('categoriesDropdown').classList.remove('active');}
+    document.addEventListener('click',function(e){var dd=document.getElementById('categoriesDropdown');var btn=document.querySelector('.tp-categories-btn');if(dd&&dd.classList.contains('active')&&!dd.contains(e.target)&&!btn.contains(e.target)){dd.classList.remove('active');}});
+    </script>
+
+<main class="al-main">
+<div class="tp-header-inner-page al-main-inner">
+<div class="articles-layout-row">
+
+<!-- LEFT PANEL: Tutorial TOC -->
+<div class="al-panel-overlay" id="alPanelOverlay" onclick="document.getElementById('alPanel').classList.remove('open');this.classList.remove('open')"></div>
+<div class="al-panel" id="alPanel">
+    <div class="al-panel-header">
+        <button class="al-panel-close" onclick="document.getElementById('alPanel').classList.remove('open');document.getElementById('alPanelOverlay').classList.remove('open')"><i class="fa-sharp fa-light fa-xmark"></i></button>
+    </div>
+    <script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+tex2jax: { inlineMath: [["$","$"],["\\(","\\)"]] },
+"HTML-CSS": {
+linebreaks: { automatic: true, width: "container" }          
+}
+});
+</script>
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<div class="mini-logo">
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/data-structure-mini-logo.jpg" alt="Data Structures &amp; Algorithms Tutorial" />
+</div>
+<ul class="toc chapters">
+<li><a href="index.htm">DSA - Home</a></li>
+<li><a href="data_structure_overview.htm">DSA - Overview</a></li>
+<li><a href="data_structure_environment.htm">DSA - Environment Setup</a></li>
+<li><a href="algorithms_basics.htm">DSA - Algorithms Basics</a></li>
+<li><a href="asymptotic_analysis.htm">DSA - Asymptotic Analysis</a></li>
+<li class="heading">Data Structures</li>
+<li><a href="data_structures_basics.htm">DSA - Data Structure Basics</a></li>
+<li><a href="data_structures_and_types.htm">DSA - Data Structures and Types</a></li>
+<li><a href="array_data_structure.htm">DSA - Array Data Structure</a></li>
+<li><a href="skip_list_data_structure.htm">DSA - Skip List Data Structure</a></li>
+<li class="heading">Linked Lists</a></li>
+<li><a href="linked_list_algorithms.htm">DSA - Linked List Data Structure</a></li>
+<li><a href="doubly_linked_list_algorithm.htm">DSA - Doubly Linked List Data Structure</a></li>
+<li><a href="circular_linked_list_algorithm.htm">DSA - Circular Linked List Data Structure</a></li>
+<li class="heading">Stack &amp; Queue</li>
+<li><a href="stack_algorithm.htm">DSA - Stack Data Structure</a></li>
+<li><a href="expression_parsing.htm">DSA - Expression Parsing</a></li>
+<li><a href="dsa_queue.htm">DSA - Queue Data Structure</a></li>
+<li><a href="circular_queue_data_structure.htm">DSA - Circular Queue Data Structure</a></li>
+<li><a href="priority_queue.htm">DSA - Priority Queue Data Structure</a></li>
+<li><a href="deque_data_structure.htm">DSA - Deque Data Structure</a></li>
+<li class="heading">Searching Algorithms</li>
+<li><a href="searching_algorithms.htm">DSA - Searching Algorithms</a></li>
+<li><a href="linear_search_algorithm.htm">DSA - Linear Search Algorithm</a></li>
+<li><a href="binary_search_algorithm.htm">DSA - Binary Search Algorithm</a></li>
+<li><a href="interpolation_search_algorithm.htm">DSA - Interpolation Search</a></li>
+<li><a href="jump_search_algorithm.htm">DSA - Jump Search Algorithm</a></li>
+<li><a href="exponential_search.htm">DSA - Exponential Search</a></li>
+<li><a href="fibonacci_search.htm">DSA - Fibonacci Search</a></li>
+<li><a href="sublist_search.htm">DSA - Sublist Search</a></li>
+<li><a href="hash_data_structure.htm">DSA - Hash Table</a></li>
+<li class="heading">Sorting Algorithms</li>
+<li><a href="sorting_algorithms.htm">DSA - Sorting Algorithms</a></li>
+<li><a href="bubble_sort_algorithm.htm">DSA - Bubble Sort Algorithm</a></li>
+<li><a href="insertion_sort_algorithm.htm">DSA - Insertion Sort Algorithm</a></li>
+<li><a href="selection_sort_algorithm.htm">DSA - Selection Sort Algorithm</a></li>
+<li><a href="merge_sort_algorithm.htm">DSA - Merge Sort Algorithm</a></li>
+<li><a href="shell_sort_algorithm.htm">DSA - Shell Sort Algorithm</a></li>
+<li><a href="heap_sort_algorithm.htm">DSA - Heap Sort Algorithm</a></li>
+<li><a href="bucket_sort_algorithm.htm">DSA - Bucket Sort Algorithm</a></li>
+<li><a href="counting_sort_algorithm.htm">DSA - Counting Sort Algorithm</a></li>
+<li><a href="radix_sort_algorithm.htm">DSA - Radix Sort Algorithm</a></li>
+<li><a href="quick_sort_algorithm.htm">DSA - Quick Sort Algorithm</a></li>
+<li class="heading">Matrices Data Structure</li>
+<li><a href="matrices_in_data_structures.htm">DSA - Matrices Data Structure</a></li>
+<li><a href="lup_decomposition_in_matrices.htm">DSA - Lup Decomposition In Matrices</a></li>
+<li><a href="lu_decomposition_in_matrices.htm">DSA - Lu Decomposition In Matrices</a></li>
+<li class="heading">Graph Data Structure</li>
+<li><a href="graph_data_structure.htm">DSA - Graph Data Structure</a></li>
+<li><a href="depth_first_traversal.htm">DSA - Depth First Traversal</a></li>
+<li><a href="breadth_first_traversal.htm">DSA - Breadth First Traversal</a></li>
+<li><a href="spanning_tree.htm">DSA - Spanning Tree</a></li>
+<li><a href="topological_sorting.htm">DSA - Topological Sorting</a></li>
+<li><a href="strongly_connected_components.htm">DSA - Strongly Connected Components</a></li>
+<li><a href="biconnected_components.htm">DSA - Biconnected Components</a></li>
+<li><a href="augmenting_path_algorithm.htm">DSA - Augmenting Path</a></li>
+<li><a href="network_flow_problems.htm">DSA - Network Flow Problems</a></li>
+<li><a href="flow_networks.htm">DSA - Flow Networks In Data Structures</a></li>
+<li><a href="edmonds_blossom_algorithm.htm">DSA - Edmonds Blossom Algorithm</a></li>
+<li><a href="maxflow_mincut_theorem.htm">DSA - Maxflow Mincut Theorem</a></li>
+<li class="heading">Tree Data Structure</li>
+<li><a href="tree_data_structure.htm">DSA - Tree Data Structure</a></li>
+<li><a href="tree_traversal.htm">DSA - Tree Traversal</a></li>
+<li><a href="binary_search_tree.htm">DSA - Binary Search Tree</a></li>
+<li><a href="avl_tree_algorithm.htm">DSA - AVL Tree</a></li>
+<li><a href="red_black_trees.htm">DSA - Red Black Trees</a></li>
+<li><a href="b_trees.htm">DSA - B Trees</a></li>
+<li><a href="b_plus_trees.htm">DSA - B+ Trees</a></li>
+<li><a href="splay_trees.htm">DSA - Splay Trees</a></li>
+<li><a href="range_queries.htm">DSA - Range Queries</a></li>
+<li><a href="segment_trees.htm">DSA - Segment Trees</a></li>
+<li><a href="fenwick_tree.htm">DSA - Fenwick Tree</a></li>
+<li><a href="fusion_tree.htm">DSA - Fusion Tree</a></li>
+<li><a href="hashed_array_tree.htm">DSA - Hashed Array Tree</a></li>
+<li><a href="k_ary_tree.htm">DSA - K-Ary Tree</a></li>
+<li><a href="k_d_trees.htm">DSA - Kd Trees</a></li>
+<li><a href="priority_search_tree.htm">DSA - Priority Search Tree Data Structure</a></li> 
+<li class="heading">Recursion</li>
+<li><a href="recursion_basics.htm">DSA - Recursion Algorithms</a></li>
+<li><a href="tower_of_hanoi.htm">DSA - Tower of Hanoi Using Recursion</a></li>
+<li><a href="fibonacci_series.htm">DSA - Fibonacci Series Using Recursion</a></li>
+<li class="heading">Divide and Conquer</li>
+<li><a href="divide_and_conquer.htm">DSA - Divide and Conquer</a></li>
+<li><a href="max_min_problem.htm">DSA - Max-Min Problem</a></li>
+<li><a href="strassens_matrix_multiplication_algorithm.htm">DSA - Strassen's Matrix Multiplication</a></li>
+<li><a href="karatsuba_algorithm.htm">DSA - Karatsuba Algorithm</a></li>
+<li class="heading">Greedy Algorithms</li>
+<li><a href="greedy_algorithms.htm">DSA - Greedy Algorithms</a></li>
+<li><a href="travelling_salesman_problem.htm">DSA - Travelling Salesman Problem (Greedy Approach)</a></li>
+<li><a href="prims_spanning_tree_algorithm.htm">DSA - Prim's Minimal Spanning Tree</a></li>
+<li><a href="kruskals_spanning_tree_algorithm.htm">DSA - Kruskal's Minimal Spanning Tree</a></li>
+<li><a href="dijkstras_shortest_path_algorithm.htm">DSA - Dijkstra's Shortest Path Algorithm</a></li>
+<li><a href="map_colouring_algorithm.htm">DSA - Map Colouring Algorithm</a></li>
+<li><a href="fractional_knapsack_problem.htm">DSA - Fractional Knapsack Problem</a></li>
+<li><a href="job_sequencing_with_deadline.htm">DSA - Job Sequencing with Deadline</a></li>
+<li><a href="optimal_merge_pattern_algorithm.htm">DSA - Optimal Merge Pattern Algorithm</a></li>
+<li class="heading">Dynamic Programming</li>
+<li><a href="dynamic_programming.htm">DSA - Dynamic Programming</a></li>
+<li><a href="matrix_chain_multiplication.htm">DSA - Matrix Chain Multiplication</a></li>
+<li><a href="floyd_warshall_algorithm.htm">DSA - Floyd Warshall Algorithm</a></li>
+<li><a href="01_knapsack_problem.htm">DSA - 0-1 Knapsack Problem</a></li>
+<li><a href="longest_common_subsequence.htm">DSA - Longest Common Sub-sequence Algorithm</a></li>
+<li><a href="travelling_salesman_problem_dynamic_programming.htm">DSA - Travelling Salesman Problem (Dynamic Approach)</a></li>
+<li class="heading">Hashing</li>
+<li><a href="hashing_data_structure.htm">DSA - Hashing Data Structure</a></li>
+<li><a href="collision_in_hashing.htm">DSA - Collision In Hashing</a></li>
+<li class="heading">Disjoint Set</li>
+<li><a href="disjoint_set.htm">DSA - Disjoint Set</a></li>
+<li><a href="path_compression_union_by_rank.htm">DSA - Path Compression And Union By Rank</a></li>
+<li class="heading">Heap</li>
+<li><a href="heap_data_structure.htm">DSA - Heap Data Structure</a></li>
+<li><a href="binary_heaps.htm">DSA - Binary Heap</a></li>
+<li><a href="binomial_heap.htm">DSA - Binomial Heap</a></li>
+<li><a href="fibonacci_heap.htm">DSA - Fibonacci Heap</a></li>
+<li class="heading">Tries Data Structure</li>
+<li><a href="tries.htm">DSA - Tries</a></li>
+<li><a href="standard_tries.htm">DSA - Standard Tries</a></li>
+<li><a href="compressed_tries.htm">DSA - Compressed Tries</a></li>
+<li><a href="suffix_tries.htm">DSA - Suffix Tries</a></li>
+<li class="heading">Treaps</li>
+<li><a href="treaps.htm">DSA - Treaps Data Structure</a></li>
+<li class="heading">Bit Mask</li>
+<li><a href="bit_mask_in_data_structures.htm">DSA - Bit Mask In Data Structures </a></li>
+<li class="heading">Bloom Filter</li>
+<li><a href="bloom_filter_data_structure.htm">DSA - Bloom Filter Data Structure</a></li>
+<li class="heading">Approximation Algorithms</li>
+<li><a href="dsa_approximation_algorithms.htm">DSA - Approximation Algorithms</a></li>
+<li><a href="vertex_cover_algorithm.htm">DSA - Vertex Cover Algorithm</a></li>
+<li><a href="dsa_set_cover_problem.htm">DSA - Set Cover Problem</a></li>
+<li><a href="dsa_travelling_salesman_approximation_algorithm.htm">DSA - Travelling Salesman Problem (Approximation Approach)</a></li>
+<li class="heading">Randomized Algorithms</li>
+<li><a href="dsa_randomized_algorithms.htm">DSA - Randomized Algorithms</a></li>
+<li><a href="dsa_randomized_quick_sort_algorithm.htm">DSA - Randomized Quick Sort Algorithm</a></li>
+<li><a href="dsa_kargers_minimum_cut_algorithm.htm">DSA - Karger’s Minimum Cut Algorithm</a></li>
+<li><a href="dsa_fisher_yates_shuffle_algorithm.htm">DSA - Fisher-Yates Shuffle Algorithm</a></li>
+<li class="heading">Miscellaneous</li>
+<li><a href="infix_to_postfix.htm">DSA - Infix to Postfix</a></li>
+<li><a href="bellmon_ford_shortest_path.htm">DSA - Bellmon Ford Shortest Path</a></li>
+<li><a href="maximum_bipartite_matching.htm">DSA - Maximum Bipartite Matching</a></li>
+<li class="heading">DSA Useful Resources</li>
+<li><a href="data_structures_algorithms_questions_answers.htm">DSA - Questions and Answers</a></li>
+<li><a href="selection_sort_interview_questions.htm">DSA - Selection Sort Interview Questions</a></li>
+<li><a href="merge_sort_interview_questions.htm">DSA - Merge Sort Interview Questions</a></li>
+<li><a href="insertion_sort_interview_questions.htm">DSA - Insertion Sort Interview Questions</a></li>
+<li><a href="heap_sort_interview_questions.htm">DSA - Heap Sort Interview Questions</a></li>
+<li><a href="bubble_sort_interview_questions.htm">DSA - Bubble Sort Interview Questions</a></li>
+<li><a href="bucket_sort_interview_questions_and_answers.htm">DSA - Bucket Sort Interview Questions</a></li>
+<li><a href="radix_sort_interview_questions_and_answers.htm">DSA - Radix Sort Interview Questions</a></li>
+<li><a href="cycle_sort_interview_questions_and_answers.htm">DSA - Cycle Sort Interview Questions</a></li>
+<li><a href="dsa_quick_guide.htm">DSA - Quick Guide</a></li>
+<li><a href="dsa_useful_resources.htm">DSA - Useful Resources</a></li>
+<li><a href="dsa_discussion.htm">DSA - Discussion</a></li>
+</ul>
+    <div class="al-reading-header"><svg class="svg-inline--fa fa-book-open-reader" style="color: #6366f1;" aria-hidden="true" focusable="false" data-prefix="fasdl" data-icon="book-open-reader" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><g class="fa-duotone-group"><path class="fa-secondary" fill="currentColor" d="M32 224.5l0 208.1c68.5 2.7 124.2 13.5 164.4 24.5c17.5 4.8 32.1 9.6 43.6 13.7L240 268l-2.9-2.2c-.2-.1-.5-.3-1.1-.7c-1.3-.8-3.7-2.2-7.4-4c-7.3-3.6-19.6-9-37.9-14.5C158.6 237 107.5 226.8 32 224.5zM192 96a64 64 0 1 0 128 0A64 64 0 1 0 192 96zm80 172l0 202.9c11.5-4.2 26.1-9 43.6-13.7c40.3-11 96-21.8 164.4-24.5l0-208.1c-75.5 2.3-126.6 12.5-158.8 22.2c-18.3 5.5-30.6 10.8-37.9 14.5c-3.7 1.8-6.1 3.2-7.4 4c-.6 .3-.9 .6-1.1 .7L272 268z"></path><path class="fa-primary" fill="currentColor" d="M256 32a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm0 160A96 96 0 1 0 256 0a96 96 0 1 0 0 192zm0 48s-56.8-42.6-224-47.5c-10.2-.3-20.9-.5-32-.5l0 32L0 432l0 32c160 0 256 48 256 48s96-48 256-48l0-32 0-208 0-32c-11.1 0-21.8 .2-32 .5C312.8 197.4 256 240 256 240zm224-15.5l0 208.1c-68.5 2.7-124.2 13.5-164.4 24.5c-17.5 4.8-32.1 9.6-43.6 13.7L272 268l2.9-2.2c.2-.1 .5-.3 1.1-.7c1.3-.8 3.7-2.2 7.4-4c7.3-3.6 19.6-9 37.9-14.5c32.2-9.7 83.3-19.9 158.8-22.2zM240 470.9c-11.5-4.2-26.1-9-43.6-13.7c-40.3-11-96-21.8-164.4-24.5l0-208.1c75.5 2.3 126.6 12.5 158.8 22.2c18.3 5.5 30.6 10.8 37.9 14.5c3.7 1.8 6.1 3.2 7.4 4c.6 .3 .9 .6 1.1 .7L240 268l0 202.9z"></path></g></svg> Selected Reading</div>
+    <ul class="al-reading-list">
+        <li><a href="https://www.tutorialspoint.com/upsc_ias_exams.htm">UPSC IAS Exams Notes</a></li>
+        <li><a href="https://www.tutorialspoint.com/developers_best_practices/index.htm">Developer's Best Practices</a></li>
+        <li><a href="https://www.tutorialspoint.com/questions_and_answers.htm">Questions and Answers</a></li>
+        <li><a href="https://www.tutorialspoint.com/online-resume-builder.htm">Online Resume Builder</a></li>
+        <li><a href="https://www.tutorialspoint.com/hr_interview_questions/index.htm">HR Interview Questions</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_glossary.htm">Computer Glossary</a></li>
+        <li><a href="https://www.tutorialspoint.com/computer_whoiswho.htm">Who is Who</a></li>
+    </ul>
+</div>
+
+<!-- MIDDLE PANEL: Tutorial Content -->
+<div class="al-content">
+    <div class="al-detail-card">
+        <nav aria-label="Breadcrumb" style="font-size:13px;color:#6b7280;margin-bottom:16px;">
+            <a href="https://www.tutorialspoint.com/" style="color:#6366f1;text-decoration:none;">Home</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+                        <a href="index.htm" style="color:#6366f1;text-decoration:none;">Data_structures_algorithms</a>
+            <i class="fa-sharp fa-light fa-angle-right" style="font-size:11px;margin:0 4px;color:#bbb;"></i>
+            <span>Skip List: Alternative to Balanced Trees</span>
+                    </nav>
+
+        <div class="al-detail-answer tutorial-content" id="mainContent">
+            <h1>Skip List: Alternative to Balanced Trees</h1>
+<hr>
+   <div class="adp_top_ads" style="height:90px; overflow: hidden; display: block;width: 728px;">
+      <!-- TAGNAME: 728x90_Top -->
+      <div id='tutorialspointcom47470'></div>
+    </div>
+<hr>
+<div class="library-page-top-nav">
+   <div class="button button--neutral" id="btn_top_previous">
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M1.03117 8.48836C0.64065 8.09783 0.64065 7.46467 1.03117 7.07414L7.39514 0.710183C7.78566 0.319658 8.41883 0.319658 8.80935 0.710183C9.19987 1.10071 9.19987 1.73387 8.80935 2.1244L3.15249 7.78125L8.80935 13.4381C9.19987 13.8286 9.19987 14.4618 8.80935 14.8523C8.41882 15.2428 7.78566 15.2428 7.39513 14.8523L1.03117 8.48836ZM3.12109 8.78125L1.73828 8.78125L1.73828 6.78125L3.12109 6.78125L3.12109 8.78125Z" fill="black" /></svg>
+   <a href="array_data_structure.htm">
+      Previous
+   </a>
+   </div>
+   <div class="flex-group">
+      <a href="quiz_on_skip_list_data_structure.htm" target="_blank" title="Practice Quiz on Skip List: Alternative to Balanced Trees"><span class="button button--neutral">Quiz</span></a>
+      <div class="button " id="btn_top_next">
+   <a href="linked_list_algorithms.htm">
+    Next
+   </a>
+   <svg xmlns="http://www.w3.org/2000/svg" width="10" height="16" viewBox="0 0 10 16" fill="none"><path
+   d="M8.87117 8.48836C9.26169 8.09783 9.26169 7.46467 8.87117 7.07414L2.50721 0.710183C2.11668 0.319658 1.48352 0.319658 1.09299 0.710183C0.70247 1.10071 0.70247 1.73387 1.09299 2.1244L6.74985 7.78125L1.093 13.4381C0.702471 13.8286 0.702471 14.4618 1.093 14.8523C1.48352 15.2428 2.11668 15.2428 2.50721 14.8523L8.87117 8.48836ZM6.78125 8.78125L8.16406 8.78125L8.16406 6.78125L6.78125 6.78125L6.78125 8.78125Z" fill="white" /></svg>
+   </div>
+   </div>
+</div>
+
+<div class="clearer"></div>
+<p><strong>Skip List</strong> is an advanced data structure that is used for storing a sorted list of elements.</p>
+<p>Let's suppose, you are working on a project called "Music Player". You have a list of songs that you want to play in a specific order. You want to store these songs in a data structure that allows you to quickly search for a song, insert a new song, and delete a song. You also want to maintain the order of the songs. This is where the <strong>Skip List</strong> data structure comes in use.</p>
+<h2>What is a Skip List?</h2>
+<p>A <strong>Skip List </strong> is a data structure that help us to search, insert, and delete elements in a sorted list. It is similar to a linked list, but with additional pointers that allow us to skip over some elements. This makes searching for an element faster than a linked list.</p>
+<p>A Skip List is a probabilistic data structure, which means that the structure of the list is determined by random choices. The Skip List is a versatile data structure that can be used in a variety of applications, such as databases, search engines, and network routing algorithms.</p>
+<div class="inserted-div"><script async="true" id="PS_67ebd889ca6f1325b65a5242" type="text/javascript" src="https://player.play-stream.tech/scripts/67ebd889ca6f1325b65a5242.min.js"></script></div><h2>How does a Skip List work?</h2>
+<p>Skip list has multiple levels. The bottom level is a sorted linked list that contains all the elements. Then, each higher level contains a subset of the elements from the lower level. The higher levels have pointers that allow us to skip over some elements. This makes searching for an element faster than a linked list. </p>
+<h2>Representation of Skip List</h2>
+<p>A Skip List is represented as a series of linked lists, where each list is a level of the Skip List. Each node in the Skip List contains a key and a value. The key is used to sort the elements in the list, and the value is the data associated with the key.</p>
+<p>Each node also contains pointers to the next node in the same level, and pointers to the next node in the level below. The top level of the Skip List contains only one node, which is the head of the list. The head node contains pointers to the first node in each level of the Skip List.</p>
+<img src="https://www.tutorialspoint.com/data_structures_algorithms/images/skip_list.jpg" alt="Skip List" class="img-fluid">
+<h2>Types of Skip List</h2>
+<p>There are more than one type of Skip Lists:</p>
+<ul class="list">
+<li><strong>Randomized Skip List:</strong> In a randomized skip list, the elements promoted to higher levels are chosen randomly. This makes the structure of the skip list unpredictable.</li>
+<li><strong>Deterministic Skip List</strong>:In the deterministic skip list, the elements promoted to higher levels are chosen based on a deterministic rule. This makes the structure of the skip list predictable. For example, in a deterministic skip list, every 2nd element is promoted to the next level.</li>
+</ul>
+<h2>Operations on Skip List</h2>
+<p>A Skip List supports the following operations:</p>
+<ul class="list">
+<li><strong>Search</strong>: Search for an element in the Skip List.</li>
+<li><strong>Insert</strong>: Insert an element into the Skip List.</li>
+<li><strong>Delete</strong>: Delete an element from the Skip List.</li>
+</ul>
+<h2>Implementing a Skip List</h2>
+<p>A Skip List can be implemented using a linked list data structure. Each node in the Skip List contains a key, a value, and an array of pointers to the next node in each level. The Skip List also contains a head node that points to the first node in each level. Here is an example of a Skip List implemented in C, C++, Java and Python:</p>
+<h3>Algorithm to implement Skip List</h3>
+<p>In order to implement a Skip List, we need to follow these steps:</p>
+<pre class="just-code language-none">
+</pre><li>Create a Node structure, with key, value, and an array of pointers.</li>
+<li>Create a SkipList structure, with a head node and the level of the Skip List.</li>
+<li>Create a function to create a new node.</li>
+<li>Create a function to create a new Skip List.</li>
+<li>Create a function to generate a random level for a node.</li>
+<li>Create a function to insert a node into the Skip List.</li>
+<li>Create a function to display the Skip List.</li>
+<li>At last, create a main function to test the Skip List.</li>
+
+<h3>Example of Skip List</h3>
+<p>Following is an example of a Skip List implemented in C, C++, Java, and Python that demonstrates the insertion of elements into the Skip List and displays the Skip List:</p>
+<div id="tabs1">
+<div class="tab-header">
+<a href="javascript:void(0);" class="tab-title active" data-title="tabs1-c">C</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs1-cpp">C++</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs1-java">Java</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs1-python">Python</a>
+</div>
+<div class="tab-container">
+<div class="tab-content active" data-content="tabs1-c">
+<pre class="demo-code notranslate language-c" data-lang="c">
+//C Program to implement Skip List
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;limits.h&gt;
+#include &lt;time.h&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   struct Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   struct Node *header;
+   int level;
+};
+// Create a node
+struct Node* createNode(int key, int level) {
+   struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+struct SkipList* createSkipList() {
+   struct SkipList *list = (struct SkipList*)malloc(sizeof(struct SkipList));
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL)
+      level++;
+   return level;
+}
+// Insert a node
+void insertNode(struct SkipList *list, int key) {
+   struct Node *current = list-&gt;header;
+   struct Node *update[MAX_LEVEL];
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current == NULL || current-&gt;key != key) {
+      int rlevel = randomLevel();
+      if (rlevel &gt; list-&gt;level) {
+         for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+            update[i] = list-&gt;header;
+         list-&gt;level = rlevel;
+      }
+      struct Node *newNode = createNode(key, rlevel);
+      for (int i = 0; i &lt;= rlevel; i++) {
+         newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+         update[i]-&gt;forward[i] = newNode;
+      }
+   }
+}
+// Display the SkipList
+void displayList(struct SkipList *list) {
+   printf("\nSkip List\n");
+   for (int i = 0; i &lt;= list-&gt;level; i++) {
+      struct Node *node = list-&gt;header-&gt;forward[i];
+      printf("Level %d: ", i);
+      while (node != NULL) {
+         printf("%d ", node-&gt;key);
+         node = node-&gt;forward[i];
+      }
+      printf("\n");
+   }
+}
+int main() {
+   srand((unsigned)time(0));
+   struct SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   displayList(list);
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output obtained is as follows −</p>
+<pre class="result notranslate">
+Skip List
+Level 0: 3 6 7 9 12 17 19 21 25 26 
+Level 1: 6 9 12 17 21 26 
+Level 2: 9 
+</pre>
+</div>
+<div class="tab-content" data-content="tabs1-cpp">
+<pre class="demo-code notranslate language-cpp" data-lang="cpp">
+//C++ Program to implement Skip List
+#include &lt;iostream&gt;
+#include &lt;climits&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   Node *header;
+   int level;
+};
+// Create a node
+Node* createNode(int key, int level) {
+   Node *newNode = new Node;
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+SkipList* createSkipList() {
+   SkipList *list = new SkipList;
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL - 1)
+      level++;
+   return level;
+}
+// Insert a node
+void insertNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   Node *update[MAX_LEVEL];
+   for (int i = 0; i &lt; MAX_LEVEL; i++) {
+      update[i] = list-&gt;header;
+   }
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current == NULL || current-&gt;key != key) {
+      int rlevel = randomLevel();
+      if (rlevel &gt; list-&gt;level) {
+         for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+            update[i] = list-&gt;header;
+         list-&gt;level = rlevel;
+      }
+      Node *newNode = createNode(key, rlevel);
+      for (int i = 0; i &lt;= rlevel; i++) {
+         newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+         update[i]-&gt;forward[i] = newNode;
+      }
+   }
+}
+// Display the SkipList
+void displayList(SkipList *list) {
+   std::cout &lt;&lt; "Skip List" &lt;&lt; std::endl;
+   for (int i = 0; i &lt;= list-&gt;level; i++) {
+      Node *node = list-&gt;header-&gt;forward[i];
+      std::cout &lt;&lt; "Level " &lt;&lt; i &lt;&lt; ": ";
+      while (node != NULL) {
+         std::cout &lt;&lt; node-&gt;key &lt;&lt; " ";
+         node = node-&gt;forward[i];
+      }
+      std::cout &lt;&lt; std::endl;
+   }
+}
+int main() {
+   srand((unsigned)time(0));
+   SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   displayList(list);
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output produced is as follows −</p>
+<pre class="result notranslate">
+Skip List
+Level 0: 3 6 7 9 12 17 19 21 25 26 
+Level 1: 3 19 25 26 
+Level 2: 3 19 25 26 
+Level 3: 3 26 
+Level 4: 3 26 
+Level 5: 3 
+</pre>
+</div>
+<div class="tab-content" data-content="tabs1-java">
+<pre class="demo-code notranslate language-java" data-lang="java">
+//Java Program to implement Skip List
+import java.util.Random;
+
+class Node {
+    int key;
+    Node[] forward;
+    Node(int key, int level) {
+        this.key = key;
+        forward = new Node[level + 1];
+    }
+}
+
+class SkipList {
+   static final int MAX_LEVEL = 6;
+   Node header;
+   int level;
+   SkipList() {
+      header = new Node(Integer.MIN_VALUE, MAX_LEVEL);
+      this.level = 0;
+   }
+   int randomLevel() {
+      int level = 0;
+      Random rand = new Random();
+      while (rand.nextBoolean() &amp;&amp; level &lt; MAX_LEVEL)
+         level++;
+      return level;
+   }
+   void insertNode(int key) {
+      Node current = header;
+      Node[] update = new Node[MAX_LEVEL + 1];
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+         update[i] = current;
+      }
+      current = current.forward[0];
+      if (current == null || current.key != key) {
+         int rlevel = randomLevel();
+         if (rlevel &gt; level) {
+            for (int i = level + 1; i &lt;= rlevel; i++)
+               update[i] = header;
+            level = rlevel;
+         }
+         Node newNode = new Node(key, rlevel);
+         for (int i = 0; i &lt;= rlevel; i++) {
+            newNode.forward[i] = update[i].forward[i];
+            update[i].forward[i] = newNode;
+         }
+      }
+   }
+   void displayList() {
+      System.out.println("\nSkip List");
+      for (int i = 0; i &lt;= level; i++) {
+         Node node = header.forward[i];
+         System.out.print("Level " + i + ": ");
+         while (node != null) {
+            System.out.print(node.key + " ");
+            node = node.forward[i];
+         }
+         System.out.println("null");
+      }
+   }
+}
+
+public class Main {
+   public static void main(String[] args) {
+      SkipList list = new SkipList();
+      list.insertNode(3);
+      list.insertNode(6);
+      list.insertNode(7);
+      list.insertNode(9);
+      list.insertNode(12);
+      list.insertNode(19);
+      list.insertNode(17);
+      list.insertNode(26);
+      list.insertNode(21);
+      list.insertNode(25);
+      list.displayList();
+   }
+}
+</pre>
+<h3>Output</h3>
+<p>The output is as follows −</p>
+<pre class="result notranslate">
+Skip List
+Level 0: 3 6 7 9 12 17 19 21 25 26 null
+Level 1: 3 6 25 null
+</pre>
+</div>
+<div class="tab-content" data-content="tabs1-python">
+<pre class="demo-code notranslate language-python" data-lang="python">
+#Python Program to implement Skip List
+import random
+
+class Node:
+    def __init__(self, key, level):
+        self.key = key
+        self.forward = [None] * (level + 1)
+
+class SkipList:
+    def __init__(self, max_level):
+        self.header = Node(float("-inf"), max_level)
+        self.level = 0
+        self.MAX_LEVEL = max_level
+
+    def randomLevel(self):
+        level = 0
+        while random.random() &lt; 0.5 and level &lt; self.MAX_LEVEL:
+            level += 1
+        return level
+
+    def insertNode(self, key):
+        current = self.header
+        update = [None] * (self.MAX_LEVEL + 1)
+
+        # Traverse levels from top to bottom
+        for i in range(self.level, -1, -1):
+            while current.forward[i] and current.forward[i].key &lt; key:
+                current = current.forward[i]
+            update[i] = current
+
+        # Move to the next level
+        current = current.forward[0]
+
+        # Insert if key not present
+        if current is None or current.key != key:
+            rlevel = self.randomLevel()
+
+            # Adjust the list's current level
+            if rlevel &gt; self.level:
+                for i in range(self.level + 1, rlevel + 1):
+                    update[i] = self.header
+                self.level = rlevel
+
+            # Create a new node and update forward pointers
+            newNode = Node(key, rlevel)
+            for i in range(rlevel + 1):
+                newNode.forward[i] = update[i].forward[i]
+                update[i].forward[i] = newNode
+
+    def displayList(self):
+        print("\nSkip List")
+        for i in range(self.level + 1):
+            node = self.header.forward[i]
+            print("Level {}: ".format(i), end="")
+            while node is not None:
+                print(node.key, end=" ")
+                node = node.forward[i]
+            print()
+
+# Driver code
+MAX_LEVEL = 6
+list = SkipList(MAX_LEVEL)
+list.insertNode(3)
+list.insertNode(6)
+list.insertNode(7)
+list.insertNode(9)
+list.insertNode(12)
+list.insertNode(19)
+list.insertNode(17)
+list.insertNode(26)
+list.insertNode(21)
+list.insertNode(25)
+list.displayList()
+</pre>
+<h3>Output</h3>
+<p>Following is the output of the above code −</p>
+<pre class="result notranslate">
+Skip List
+Level 0: 3 6 7 9 12 17 19 21 25 26 
+Level 1: 6 9 12 17 19 
+Level 2: 6 19 
+Level 3: 6 
+Level 4: 6 
+Level 5: 6 
+</pre>
+</div>
+<p><strong>Note:</strong> output may vary as the level of the Skip List is generated randomly.</p>
+</div>
+</div>
+<h2>Search Operation in Skip List</h2>
+<p>The search operation in a Skip List is similar to a linked list. We start from the top level and move to the next level if the key is greater than the current node. We continue this process until we find the key or reach the bottom level. If the key is found, we return the node; otherwise, we return NULL.</p>
+<h3>Algorithm</h3>
+<p>Following are steps to search for a key in a Skip List:</p>
+<pre class="just-code language-none">
+</pre><li>Start from the top level of the Skip List.</li>
+<li>Move to the next level if the key is greater than the current node.</li>
+<li>Continue this process until we find the key or reach the bottom level.</li>
+<li>If the key is found, return the node; otherwise, return NULL.</li>
+
+<h3>Example of Search Operation in Skip List</h3>
+<p>Let's search for the key 12 in the Skip List. The search operation is as follows:</p>
+<div id="tabs2">
+<div class="tab-header">
+<a href="javascript:void(0);" class="tab-title active" data-title="tabs2-c">C</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs2-cpp">C++</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs2-java">Java</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs2-python">Python</a>
+</div>
+<div class="tab-container">
+<div class="tab-content active" data-content="tabs2-c">
+<pre class="demo-code notranslate language-c" data-lang="c">
+//C Program to search for a key in Skip List
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;limits.h&gt;
+#include &lt;time.h&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   struct Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   struct Node *header;
+   int level;
+};
+// Create a node
+struct Node* createNode(int key, int level) {
+   struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+struct SkipList* createSkipList() {
+   struct SkipList *list = (struct SkipList*)malloc(sizeof(struct SkipList));
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL)
+      level++;
+   return level;
+}
+// Search for a key
+struct Node* searchNode(struct SkipList *list, int key) {
+   struct Node *current = list-&gt;header;
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key)
+      return current;
+   return NULL;
+}
+// create node
+void insertNode(struct SkipList *list, int key) {
+    struct Node *current = list-&gt;header;
+    struct Node *update[MAX_LEVEL];
+    for (int i = list-&gt;level; i &gt;= 0; i--) {
+       while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+          current = current-&gt;forward[i];
+       update[i] = current;
+    }
+    current = current-&gt;forward[0];
+    if (current == NULL || current-&gt;key != key) {
+       int rlevel = randomLevel();
+       if (rlevel &gt; list-&gt;level) {
+          for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+             update[i] = list-&gt;header;
+          list-&gt;level = rlevel;
+       }
+       struct Node *newNode = createNode(key, rlevel);
+       for (int i = 0; i &lt;= rlevel; i++) {
+          newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+          update[i]-&gt;forward[i] = newNode;
+       }
+    }
+}
+int main() {
+   srand((unsigned)time(0));
+   struct SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   struct Node *node = searchNode(list, 12);
+   if (node != NULL)
+      printf("Key found: %d\n", node-&gt;key);
+   else
+      printf("Key not found\n");
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output obtained is as follows −</p>
+<pre class="result notranslate">
+Key found: 12
+</pre>
+</div>
+<div class="tab-content" data-content="tabs2-cpp">
+<pre class="demo-code notranslate language-cpp" data-lang="cpp">
+//C++ Program to search for a key in Skip List
+#include &lt;iostream&gt;
+#include &lt;climits&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   Node *header;
+   int level;
+};
+// Create a node
+Node* createNode(int key, int level) {
+   Node *newNode = new Node;
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+SkipList* createSkipList() {
+   SkipList *list = new SkipList;
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL - 1)
+      level++;
+   return level;
+}
+// Search for a key
+Node* searchNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key)
+      return current;
+   return NULL;
+}
+// Insert a node
+void insertNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   Node *update[MAX_LEVEL];
+   for (int i = 0; i &lt; MAX_LEVEL; i++) {
+      update[i] = list-&gt;header;
+   }
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current == NULL || current-&gt;key != key) {
+      int rlevel = randomLevel();
+      if (rlevel &gt; list-&gt;level) {
+         for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+            update[i] = list-&gt;header;
+         list-&gt;level = rlevel;
+      }
+      Node *newNode = createNode(key, rlevel);
+      for (int i = 0; i &lt;= rlevel; i++) {
+         newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+         update[i]-&gt;forward[i] = newNode;
+      }
+   }
+}
+int main() {
+   srand((unsigned)time(0));
+   SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   Node *node = searchNode(list, 12);
+   if (node != NULL)
+      std::cout &lt;&lt; "Key found: " &lt;&lt; node-&gt;key &lt;&lt; std::endl;
+   else
+      std::cout &lt;&lt; "Key not found" &lt;&lt; std::endl;
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output produced is as follows −</p>
+<pre class="result notranslate">
+Key found: 12
+</pre>
+</div>
+<div class="tab-content" data-content="tabs2-java">
+<pre class="demo-code notranslate language-java" data-lang="java">
+//Java Program to search for a key in Skip List
+import java.util.Random;
+
+class Node {
+   int key;
+   Node[] forward;
+   Node(int key, int level) {
+      this.key = key;
+      forward = new Node[level + 1];
+   }
+}
+
+class SkipList {
+   static final int MAX_LEVEL = 6;
+   Node header;
+   int level;
+   SkipList() {
+      header = new Node(Integer.MIN_VALUE, MAX_LEVEL);
+      this.level = 0;
+   }
+   int randomLevel() {
+      int level = 0;
+      Random rand = new Random();
+      while (rand.nextBoolean() &amp;&amp; level &lt; MAX_LEVEL)
+         level++;
+      return level;
+   }
+   Node searchNode(int key) {
+      Node current = header;
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+      }
+      current = current.forward[0];
+      if (current != null &amp;&amp; current.key == key)
+         return current;
+      return null;
+   }
+   void insertNode(int key) {
+      Node current = header;
+      Node[] update = new Node[MAX_LEVEL + 1];
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+         update[i] = current;
+      }
+      current = current.forward[0];
+      if (current == null || current.key != key) {
+         int rlevel = randomLevel();
+         if (rlevel &gt; level) {
+            for (int i = level + 1; i &lt;= rlevel; i++)
+               update[i] = header;
+            level = rlevel;
+         }
+         Node newNode = new Node(key, rlevel);
+         for (int i = 0; i &lt;= rlevel; i++) {
+            newNode.forward[i] = update[i].forward[i];
+            update[i].forward[i] = newNode;
+         }
+      }
+   }
+}
+public class Main {
+   public static void main(String[] args) {
+      SkipList list = new SkipList();
+      list.insertNode(3);
+      list.insertNode(6);
+      list.insertNode(7);
+      list.insertNode(9);
+      list.insertNode(12);
+      list.insertNode(19);
+      list.insertNode(17);
+      list.insertNode(26);
+      list.insertNode(21);
+      list.insertNode(25);
+      Node node = list.searchNode(12);
+      if (node != null)
+         System.out.println("Key found: " + node.key);
+      else
+         System.out.println("Key not found");
+   }
+}
+</pre>
+
+<h3>Output</h3>
+<p>The output is as follows −</p>
+<pre class="result notranslate">
+Key found: 12
+</pre>
+</div>
+<div class="tab-content" data-content="tabs2-python">
+<pre class="demo-code notranslate language-python" data-lang="python">
+#Python Program to search for a key in Skip List
+import random
+
+class Node:
+   def __init__(self, key, level):
+      self.key = key
+      self.forward = [None] * (level + 1)
+
+class SkipList:
+   def __init__(self, max_level):
+      self.header = Node(float("-inf"), max_level)
+      self.level = 0
+      self.MAX_LEVEL = max_level
+
+   def randomLevel(self):
+      level = 0
+      while random.random() &lt; 0.5 and level &lt; self.MAX_LEVEL:
+         level += 1
+      return level
+
+   def searchNode(self, key):
+      current = self.header
+      for i in range(self.level, -1, -1):
+         while current.forward[i] and current.forward[i].key &lt; key:
+            current = current.forward[i]
+      current = current.forward[0]
+      if current and current.key == key:
+         return current
+      return None
+
+   def insertNode(self, key):
+      current = self.header
+      update = [None] * (self.MAX_LEVEL + 1)
+      for i in range(self.level, -1, -1):
+         while current.forward[i] and current.forward[i].key &lt; key:
+            current = current.forward[i]
+         update[i] = current
+      current = current.forward[0]
+      if current is None or current.key != key:
+         rlevel = self.randomLevel()
+         if rlevel &gt; self.level:
+            for i in range(self.level + 1, rlevel + 1):
+               update[i] = self.header
+            self.level = rlevel
+         newNode = Node(key, rlevel)
+         for i in range(rlevel + 1):
+            newNode.forward[i] = update[i].forward[i]
+            update[i].forward[i] = newNode
+
+   def displayList(self):
+      print("\nSkip List")
+      for i in range(self.level + 1):
+         node = self.header.forward[i]
+         print("Level {}: ".format(i), end="")
+         while node is not None:
+            print(node.key, end=" ")
+            node = node.forward[i]
+         print()
+
+# Driver code
+MAX_LEVEL = 6
+list = SkipList(MAX_LEVEL)
+list.insertNode(3)
+list.insertNode(6)
+list.insertNode(7)
+list.insertNode(9)
+list.insertNode(12)
+list.insertNode(19)
+list.insertNode(17)
+list.insertNode(26)
+list.insertNode(21)
+list.insertNode(25)
+node = list.searchNode(12)
+if node:
+    print("Key found:", node.key)
+else:
+    print("Key not found")
+list.displayList()
+</pre>
+<h3>Output</h3>
+<p>Following is the output of the above code −</p>
+<pre class="result notranslate">
+Key found: 12
+
+Skip List
+Level 0: 3 6 7 9 12 17 19 21 25 26 
+Level 1: 6 9 26 
+Level 2: 9 26 
+Level 3: 9 
+</pre>
+</div>
+</div>
+</div>
+<h2>Delete Operation in Skip List</h2>
+<p>The delete operation in a Skip List is similar to a linked list. We search for the key to be deleted and update the pointers to remove the node from the list. The delete operation is as follows:</p>
+<h3>Algorithm</h3>
+<p>Following are the steps to delete a key in a Skip List:</p>
+<pre class="just-code language-none">
+</pre><li>Search for the key to be deleted in the Skip List.</li>
+<li>Update the pointers to remove the node from the list.</li>
+<li>Repeat this process for all levels of the Skip List.</li>
+
+<h3>Example of Delete Operation in Skip List</h3>
+<p>Let's delete the key 12 from the Skip List. The delete operation is as follows:</p>
+<div id="tabs3">
+<div class="tab-header">
+<a href="javascript:void(0);" class="tab-title active" data-title="tabs3-c">C</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs3-cpp">C++</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs3-java">Java</a>
+<a href="javascript:void(0);" class="tab-title" data-title="tabs3-python">Python</a>
+</div>
+<div class="tab-container">
+<div class="tab-content active" data-content="tabs3-c">
+<pre class="demo-code notranslate language-c" data-lang="c">
+//C Program to delete a key in Skip List
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;limits.h&gt;
+#include &lt;time.h&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   struct Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   struct Node *header;
+   int level;
+};
+// Create a node
+struct Node* createNode(int key, int level) {
+   struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+struct SkipList* createSkipList() {
+   struct SkipList *list = (struct SkipList*)malloc(sizeof(struct SkipList));
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL)
+      level++;
+   return level;
+}
+// Search for a key
+struct Node* searchNode(struct SkipList *list, int key) {
+   struct Node *current = list-&gt;header;
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key)
+      return current;
+   return NULL;
+}
+// Delete a key
+void deleteNode(struct SkipList *list, int key) {
+   struct Node *current = list-&gt;header;
+   struct Node *update[MAX_LEVEL];
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key) {
+      for (int i = 0; i &lt;= list-&gt;level; i++) {
+         if (update[i]-&gt;forward[i] != current)
+            break;
+         update[i]-&gt;forward[i] = current-&gt;forward[i];
+      }
+      free(current);
+      while (list-&gt;level &gt; 0 &amp;&amp; list-&gt;header-&gt;forward[list-&gt;level] == NULL)
+         list-&gt;level--;
+   }
+}
+// Insert a node
+
+void insertNode(struct SkipList *list, int key) {
+    struct Node *current = list-&gt;header;
+    struct Node *update[MAX_LEVEL];
+    for (int i = list-&gt;level; i &gt;= 0; i--) {
+       while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+          current = current-&gt;forward[i];
+       update[i] = current;
+    }
+    current = current-&gt;forward[0];
+    if (current == NULL || current-&gt;key != key) {
+       int rlevel = randomLevel();
+       if (rlevel &gt; list-&gt;level) {
+          for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+             update[i] = list-&gt;header;
+          list-&gt;level = rlevel;
+       }
+       struct Node *newNode = createNode(key, rlevel);
+       for (int i = 0; i &lt;= rlevel; i++) {
+          newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+          update[i]-&gt;forward[i] = newNode;
+       }
+    }
+}
+
+//display list 
+void displayList(struct SkipList *list) {
+   printf("\nSkip List\n");
+   for (int i = 0; i &lt;= list-&gt;level; i++) {
+      struct Node *node = list-&gt;header-&gt;forward[i];
+      printf("Level %d: ", i);
+      while (node != NULL) {
+         printf("%d ", node-&gt;key);
+         node = node-&gt;forward[i];
+      }
+      printf("\n");
+   }
+}
+int main() {
+   srand((unsigned)time(0));
+   struct SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   deleteNode(list, 12);
+   struct Node *node = searchNode(list, 12);
+   printf("\nBefore deleting 12:\n");
+   displayList(list);
+   if (node != NULL)
+      printf("Key found: %d\n", node-&gt;key);
+   else
+      printf("Key not found:\n");
+   
+   printf("\nAfter deleting 12:\n");
+   displayList(list);
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output obtained is as follows −</p>
+<pre class="result notranslate">
+Before deleting 12:
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 6 7 21 
+Level 2: 6 
+Key not found:
+
+After deleting 12:
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 6 7 21 
+Level 2: 6 
+</pre>
+</div>
+<div class="tab-content" data-content="tabs3-cpp">
+<pre class="demo-code notranslate language-cpp" data-lang="cpp">
+//C++ Program to delete a key in Skip List
+#include &lt;iostream&gt;
+#include &lt;climits&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+#define MAX_LEVEL 6
+// Node structure
+struct Node {
+   int key;
+   Node *forward[MAX_LEVEL];
+};
+// SkipList structure
+struct SkipList {
+   Node *header;
+   int level;
+};
+// Create a node
+Node* createNode(int key, int level) {
+   Node *newNode = new Node;
+   newNode-&gt;key = key;
+   for (int i = 0; i &lt; level; i++)
+      newNode-&gt;forward[i] = NULL;
+   return newNode;
+}
+// Create a SkipList
+SkipList* createSkipList() {
+   SkipList *list = new SkipList;
+   list-&gt;header = createNode(INT_MIN, MAX_LEVEL);
+   list-&gt;level = 0;
+   return list;
+}
+// Generate random level for node
+int randomLevel() {
+   int level = 0;
+   while (rand() &lt; RAND_MAX / 2 &amp;&amp; level &lt; MAX_LEVEL - 1)
+      level++;
+   return level;
+}
+// Search for a key
+Node* searchNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key)
+      return current;
+   return NULL;
+}
+// Delete a key
+void deleteNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   Node *update[MAX_LEVEL];
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current != NULL &amp;&amp; current-&gt;key == key) {
+      for (int i = 0; i &lt;= list-&gt;level; i++) {
+         if (update[i]-&gt;forward[i] != current)
+            break;
+         update[i]-&gt;forward[i] = current-&gt;forward[i];
+      }
+      delete current;
+      while (list-&gt;level &gt; 0 &amp;&amp; list-&gt;header-&gt;forward[list-&gt;level] == NULL)
+         list-&gt;level--;
+   }
+}
+// Insert a node
+void insertNode(SkipList *list, int key) {
+   Node *current = list-&gt;header;
+   Node *update[MAX_LEVEL];
+   for (int i = list-&gt;level; i &gt;= 0; i--) {
+      while (current-&gt;forward[i] != NULL &amp;&amp; current-&gt;forward[i]-&gt;key &lt; key)
+         current = current-&gt;forward[i];
+      update[i] = current;
+   }
+   current = current-&gt;forward[0];
+   if (current == NULL || current-&gt;key != key) {
+      int rlevel = randomLevel();
+      if (rlevel &gt; list-&gt;level) {
+         for (int i = list-&gt;level + 1; i &lt;= rlevel; i++)
+            update[i] = list-&gt;header;
+         list-&gt;level = rlevel;
+      }
+      Node *newNode = createNode(key, rlevel);
+      for (int i = 0; i &lt;= rlevel; i++) {
+         newNode-&gt;forward[i] = update[i]-&gt;forward[i];
+         update[i]-&gt;forward[i] = newNode;
+      }
+   }
+}
+// Display the Skip List
+void displayList(SkipList *list) {
+   std::cout &lt;&lt; "\nSkip List\n";
+   for (int i = 0; i &lt;= list-&gt;level; i++) {
+      Node *node = list-&gt;header-&gt;forward[i];
+      std::cout &lt;&lt; "Level " &lt;&lt; i &lt;&lt; ": ";
+      while (node != NULL) {
+         std::cout &lt;&lt; node-&gt;key &lt;&lt; " ";
+         node = node-&gt;forward[i];
+      }
+      std::cout &lt;&lt; std::endl;
+   }
+}
+int main() {
+   srand((unsigned)time(0));
+   SkipList *list = createSkipList();
+   insertNode(list, 3);
+   insertNode(list, 6);
+   insertNode(list, 7);
+   insertNode(list, 9);
+   insertNode(list, 12);
+   insertNode(list, 19);
+   insertNode(list, 17);
+   insertNode(list, 26);
+   insertNode(list, 21);
+   insertNode(list, 25);
+   deleteNode(list, 12);
+   Node *node = searchNode(list, 12);
+   std::cout &lt;&lt; "Before deletion" &lt;&lt; std::endl;
+   displayList(list);
+   if (node != NULL)
+      std::cout &lt;&lt; "Key found: " &lt;&lt; node-&gt;key &lt;&lt; std::endl;
+   else
+      std::cout &lt;&lt; "Key not found" &lt;&lt; std::endl;
+   
+   std::cout &lt;&lt; "After deletion" &lt;&lt; std::endl;
+   displayList(list);
+   return 0;
+}
+</pre>
+<h3>Output</h3>
+<p>The output produced is as follows −</p>
+<pre class="result notranslate">
+Before deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 3 7 9 21 
+Level 2: 3 9 21 
+Key not found
+After deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 3 7 9 21 
+Level 2: 3 9 21 
+</pre>
+</div>
+<div class="tab-content" data-content="tabs3-java">
+<pre class="demo-code notranslate language-java" data-lang="java">
+//Java Program to delete a key in Skip List
+import java.util.Random;
+
+class Node {
+    int key;
+    Node[] forward;
+    Node(int key, int level) {
+        this.key = key;
+        forward = new Node[level + 1];
+    }
+}
+
+class SkipList {
+   static final int MAX_LEVEL = 6;
+   Node header;
+   int level;
+   SkipList() {
+      header = new Node(Integer.MIN_VALUE, MAX_LEVEL);
+      this.level = 0;
+   }
+   int randomLevel() {
+      int level = 0;
+      Random rand = new Random();
+      while (rand.nextBoolean() &amp;&amp; level &lt; MAX_LEVEL)
+         level++;
+      return level;
+   }
+   Node searchNode(int key) {
+      Node current = header;
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+      }
+      current = current.forward[0];
+      if (current != null &amp;&amp; current.key == key)
+         return current;
+      return null;
+   }
+   void deleteNode(int key) {
+      Node current = header;
+      Node[] update = new Node[MAX_LEVEL + 1];
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+         update[i] = current;
+      }
+      current = current.forward[0];
+      if (current != null &amp;&amp; current.key == key) {
+         for (int i = 0; i &lt;= level; i++) {
+            if (update[i].forward[i] != current)
+               break;
+            update[i].forward[i] = current.forward[i];
+         }
+         while (level &gt; 0 &amp;&amp; header.forward[level] == null)
+            level--;
+      }
+   }
+   void insertNode(int key) {
+      Node current = header;
+      Node[] update = new Node[MAX_LEVEL + 1];
+      for (int i = level; i &gt;= 0; i--) {
+         while (current.forward[i] != null &amp;&amp; current.forward[i].key &lt; key)
+            current = current.forward[i];
+         update[i] = current;
+      }
+      current = current.forward[0];
+      if (current == null || current.key != key) {
+         int rlevel = randomLevel();
+         if (rlevel &gt; level) {
+            for (int i = level + 1; i &lt;= rlevel; i++)
+               update[i] = header;
+            level = rlevel;
+         }
+         Node newNode = new Node(key, rlevel);
+         for (int i = 0; i &lt;= rlevel; i++) {
+            newNode.forward[i] = update[i].forward[i];
+            update[i].forward[i] = newNode;
+         }
+      }
+   }
+   void displayList() {
+      System.out.println("\nSkip List");
+      for (int i = 0; i &lt;= level; i++) {
+         Node node = header.forward[i];
+         System.out.print("Level " + i + ": ");
+         while (node != null) {
+            System.out.print(node.key + " ");
+            node = node.forward[i];
+         }
+         System.out.println();
+      }
+   }
+
+}
+// Create Node
+
+public class Main {
+   public static void main(String[] args) {
+      SkipList list = new SkipList();
+      list.insertNode(3);
+      list.insertNode(6);
+      list.insertNode(7);
+      list.insertNode(9);
+      list.insertNode(12);
+      list.insertNode(19);
+      list.insertNode(17);
+      list.insertNode(26);
+      list.insertNode(21);
+      list.insertNode(25);
+      list.deleteNode(12);
+      Node node = list.searchNode(12);
+      System.out.println("Before deletion");
+      list.displayList();
+      if (node != null)
+         System.out.println("Key found: " + node.key);
+      else
+         System.out.println("Key not found:");
+      System.out.println("After deletion");
+      list.displayList();
+   }
+}
+</pre>
+<h3>Output</h3>
+<p>The output is as follows −</p>
+<pre class="result notranslate">
+Before deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 7 17 19 26 
+Level 2: 7 17 26 
+Level 3: 26 
+Level 4: 26 
+Level 5: 26 
+Key not found: 
+After deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 7 17 19 26 
+Level 2: 7 17 26 
+Level 3: 26 
+Level 4: 26 
+Level 5: 26 
+</pre>
+</div>
+<div class="tab-content" data-content="tabs3-python">
+<pre class="demo-code notranslate language-python" data-lang="python">
+#Python Program to delete a key in Skip List
+import random
+
+class Node:
+   def __init__(self, key, level):
+      self.key = key
+      self.forward = [None] * (level + 1)
+
+class SkipList:
+   def __init__(self, max_level):
+      self.header = Node(float("-inf"), max_level)
+      self.level = 0
+      self.MAX_LEVEL = max_level
+
+   def randomLevel(self):
+      level = 0
+      while random.random() &lt; 0.5 and level &lt; self.MAX_LEVEL:
+         level += 1
+      return level
+
+   def searchNode(self, key):
+      current = self.header
+      for i in range(self.level, -1, -1):
+         while current.forward[i] and current.forward[i].key &lt; key:
+            current = current.forward[i]
+      current = current.forward[0]
+      if current and current.key == key:
+         return current
+      return None
+
+   def deleteNode(self, key):
+      current = self.header
+      update = [None] * (self.MAX_LEVEL + 1)
+      for i in range(self.level, -1, -1):
+         while current.forward[i] and current.forward[i].key &lt; key:
+            current = current.forward[i]
+         update[i] = current
+      current = current.forward[0]
+      if current and current.key == key:
+         for i in range(self.level + 1):
+            if update[i].forward[i] != current:
+               break
+            update[i].forward[i] = current.forward[i]
+         while self.level &gt; 0 and self.header.forward[self.level] is None:
+            self.level -= 1
+         del current
+   def insertNode(self, key):
+      current = self.header
+      update = [None] * (self.MAX_LEVEL + 1)
+      for i in range(self.level, -1, -1):
+         while current.forward[i] and current.forward[i].key &lt; key:
+            current = current.forward[i]
+         update[i] = current
+      current = current.forward[0]
+      if current is None or current.key != key:
+         rlevel = self.randomLevel()
+         if rlevel &gt; self.level:
+            for i in range(self.level + 1, rlevel + 1):
+               update[i] = self.header
+            self.level = rlevel
+         newNode = Node(key, rlevel)
+         for i in range(rlevel + 1):
+            newNode.forward[i] = update[i].forward[i]
+            update[i].forward[i] = newNode
+   def displayList(self):
+      print("\nSkip List")
+      for i in range(self.level + 1):
+         node = self.header.forward[i]
+         print("Level {}: ".format(i), end="")
+         while node is not None:
+            print(node.key, end=" ")
+            node = node.forward[i]
+         print()
+
+# Driver code
+MAX_LEVEL = 6
+list = SkipList(MAX_LEVEL)
+list.insertNode(3)
+list.insertNode(6)
+list.insertNode(7)
+list.insertNode(9)
+list.insertNode(12)
+list.insertNode(19)
+list.insertNode(17)
+list.insertNode(26)
+list.insertNode(21)
+list.insertNode(25)
+list.deleteNode(12)
+node = list.searchNode(12)
+print("Before deletion")
+list.displayList()
+if node:
+    print("Key found:", node.key)
+else:
+    print("Key not found")
+print("After deletion")
+list.displayList()
+</pre>
+<h3>Output</h3>
+<p>Following is the output of the above code −</p>
+<pre class="result notranslate">
+Before deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 6 17 19 25 
+Level 2: 6 17 19 25 
+Level 3: 6 17 25 
+Key not found
+After deletion
+
+Skip List
+Level 0: 3 6 7 9 17 19 21 25 26 
+Level 1: 6 17 19 25 
+Level 2: 6 17 19 25 
+Level 3: 6 17 25 
+</pre>
+</div>
+</div>
+</div>
+<h2>Time Complexity and Space Complexity of Skip List</h2>
+<ul class="list">
+   <li><strong>The time complexity</strong> of search, insert, and delete operations in a Skip List is <strong>O(log n)</strong> on average.</li>
+   <li><strong>The time complexity</strong> of these operations is the same as that of a balanced binary search tree.</li>
+   <li><strong>The space complexity</strong> of a Skip List is <strong>O(n)</strong>.</li>
+</ul>
+<h2>Applications of Skip List</h2>
+<p>The Skip List data structure is used in the following applications:</p>
+<ul class="list">
+<li><strong>Database Indexing</strong>: Skip Lists are used in databases to index data efficiently.</li>
+<li><strong>Search Engines</strong>: Skip Lists are also used in search engines to store and retrieve web pages.</li>
+<li><strong>Network Routing Algorithms</strong>: This data structure also used in network routing algorithms to find the shortest path between two nodes.</li>
+</ul>
+<h2>Advantages of Skip List</h2>
+<p>Following are the advantages of Skip List −</p>
+<ul class="list">
+<li><strong>Efficient Operations</strong>: Skip Lists provide efficient search, insert, and delete operations.</li>
+<li><strong>Simple Implementation</strong>: Skip Lists are easy to implement compared to other data structures like AVL trees and Red-Black trees.</li>
+<li><strong>Space Efficiency</strong>: Skip Lists are space-efficient and require less memory compared to other data structures.</li>
+</ul>
+<h2>Disadvantages of Skip List</h2>
+<p>Following are the disadvantages of Skip List −</p>
+<ul class="list">
+<li><strong>Complexity</strong>: Skip Lists are complex data structures compared to linked lists.</li>
+<li><strong>Randomness</strong>: The performance of Skip Lists depends on the randomness of the levels.</li>
+</ul>
+<h2>Conclusion</h2>
+<p>In this tutorial, we learned about the Skip List data structure, its operations, and its implementation in C, C++, Java, and Python. Skip Lists are efficient data structures that provide fast search, insert, and delete operations. Skip Lists are used in various applications like database indexing, search engines, and network routing algorithms.</p>
+        </div>
+        <div class="clear"></div>
+	<div style="max-width: 920px; margin: 0 auto;">
+           <a href="https://ai.tutorix.com" target="_blank" rel="noopener noreferrer" style="display: block; text-decoration: none;">
+             <img src="https://www.tutorialspoint.com/images/tutorix_banner_920x250_v3.png" alt="Tutorix - AI Tutor" style="width: 100%; height: auto; display: block; border-radius: 8px;" />
+           </a>
+        </div>
+
+        <!-- Bottom Navigation -->
+    <div class="al-bottom-nav">
+        <button class="al-btn al-btn-print" id="print-page">
+            <i class="fa-sharp fa-light fa-print"></i> Print Page
+        </button>
+        <div style="display:flex;gap:8px;">
+            <a href="array_data_structure.htm" class="al-btn al-btn-prev"><i class="fa-sharp fa-light fa-chevron-left"></i> Previous</a>
+                        <a href="quiz_on_skip_list_data_structure.htm" target="_blank" title="Practice Quiz on Skip List: Alternative to Balanced Trees" class="al-btn al-btn-prev">Quiz</a>
+                        <a href="linked_list_algorithms.htm" class="al-btn al-btn-next">Next <i class="fa-sharp fa-light fa-chevron-right"></i></a>
+        </div>
+    </div>
+    
+    <!-- Bottom Ads -->
+    <div class="bottom-library-ads" style="margin:16px auto 5px;text-align:center;">
+        <div class="google-bottom-ads" id="google-bottom-ads">
+            <div>Advertisements</div>
+	    	     <!-- TAGNAME: 750x300_Bottom_Ad -->
+             <div style="width:750px;height:400px;margin:0 auto;max-width:100%;"><div id='tutorialspointcom47468'></div></div>
+                     </div>
+    </div>
+
+    </div><!-- /.al-detail-card -->
+</div>
+
+<!-- RIGHT PANEL: ADS -->
+<div class="al-right-panel">
+    <div class="data-sticky" id="google-right-ads">
+         <!-- TAGNAME: 336x280_Right_Sidebar_1 -->
+        <div class="google-right-ad" style="margin-top:5px;min-height:280px!important"><div id='tutorialspointcom47465'></div></div>
+	<!-- TAGNAME: 336x280_Right_Sidebar_2 -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47466'></div></div>
+	<!-- TAGNAME: 300x600_Right_Sidebar -->
+        <div class="google-right-ad" style="margin-top:16px;min-height:280px!important"><div id='tutorialspointcom47467'></div></div>
+    </div>
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <ul class="footer__list container">
+        <li><a href="https://www.tutorialspoint.com/about/index.htm">ABOUT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_team.htm">OUR TEAM</a></li><li><a href="https://www.tutorialspoint.com/about/about_careers.htm">CAREERS</a></li><li><a href="https://www.tutorialspoint.com/jobs/index.htm">JOBS</a></li><li><a href="https://www.tutorialspoint.com/about/contact_us.htm">CONTACT US</a></li><li><a href="https://www.tutorialspoint.com/about/about_terms_of_use.htm">TERMS OF USE</a></li><li><a href="https://www.tutorialspoint.com/about/about_privacy.htm">PRIVACY POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/return_refund_policy.htm">REFUND POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/about_cookies.htm">COOKIES POLICY</a></li><li><a href="https://www.tutorialspoint.com/about/faq.htm">FAQ'S</a></li>
+    </ul>
+    <div class="footer__socials container">
+        <img class="footer__logo" src="https://www.tutorialspoint.com/static/images/logo-footer.svg" alt="tutorials point logo">
+        <div class="footer__social-icons">
+            <a rel="nofollow" target="_blank" href="https://www.facebook.com/tutorialspointindia"><i class="fa-brands fa-facebook-f"></i></a>
+            <a target="_blank" href="https://x.com/tutorialspoint" rel="nofollow"><i class="fa-brands fa-x-twitter"></i></a>
+            <a target="_blank" href="https://www.youtube.com/channel/UCVLbzhxVTiTLiVKeGV7WEBg" rel="nofollow"><i class="fa-brands fa-youtube"></i></a>
+            <a target="_blank" href="https://www.linkedin.com/company/tutorialspoint/" rel="nofollow"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a target="_blank" href="https://www.instagram.com/tutorialspoint_/" rel="nofollow"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div class="footer__apps">
+            <a href="https://play.google.com/store/apps/details?id=com.tutorialspoint.onlineviewer" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/googleplay.svg" alt="Download Android App"></a>
+            <a href="https://itunes.apple.com/us/app/tutorials-point/id914891263?ls=1&mt=8" target="_blank" rel="nofollow"><img src="https://www.tutorialspoint.com/static/images/appstore.svg" alt="Download IOS App"></a>
+        </div>
+    </div>
+    <div class="footer__legal-wrapper">
+        <div class="footer__legal container">
+            <p>Tutorials Point is a leading Ed Tech company striving to provide the best learning material on technical and non-technical subjects.</p>
+            <p class="footer__copyright">Copyright 2026. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* Print page */
+var printBtn = document.getElementById('print-page');
+if (printBtn) { printBtn.addEventListener('click', function() { window.print(); }); }
+
+/* Toggle FAQ chevron rotation */
+document.querySelectorAll('.toggle label, .toggle button, .toggle__toggle').forEach(function(el) {
+    el.addEventListener('click', function() {
+        this.classList.toggle('open');
+    });
+});
+</script>
+<!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
+<!-- Change Consent Option FundingChoices -->
+<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'"
+  onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<script>
+   const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
+window.googlefc = window.googlefc || { callbackQueue: [] };
+window.googlefc.ccpa = window.googlefc.ccpa || {};
+window.googlefc.ccpa.overrideDnsLink = true;
+window.googlefc.callbackQueue.push(
+  {
+    "CONSENT_API_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+      !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+        if (success && tcData.gdprApplies) {
+          privacyOptOutLink.innerText = "Change GDPR Consent";
+          privacyOptOutLink.addEventListener("click", () => googlefc.showRevocationMessage());
+          return;
+        }
+      });
+    }
+  });
+window.googlefc.callbackQueue.push(
+  {
+    "INITIAL_CCPA_DATA_READY": () => {
+      if (!privacyOptOutLink) {
+        return;
+      }
+
+      if (googlefc.ccpa.getInitialCcpaStatus() && googlefc.ccpa.getInitialCcpaStatus() === googlefc.ccpa.InitialCcpaStatusEnum.NOT_OPTED_OUT) {
+        privacyOptOutLink.innerText = "Don't sell or share my personal info";
+        privacyOptOutLink.addEventListener("click", () => googlefc.ccpa.openConfirmationDialog((optedOut) => {
+          if (optedOut) {
+            privacyOptOutLink.style.display = "none";
+          }
+        }));
+        return
+      }
+    }
+  });
+
+</script>
+<script src="https://www.tutorialspoint.com/static/js/new-lib-script.js?v-11"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9ZP4VY84"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EX9ZP4VY84');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','854536859149047');fbq('track','PageView');</script>
+</body>
+</html>
