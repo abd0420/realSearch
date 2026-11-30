@@ -20,13 +20,15 @@ realSearch: $(SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) -o $@ $(SRCS)
 
 # build/<test> (normal) and build/<test>_san (AddressSanitizer + UBSan)
-build/%_san: tests/%.cpp $(HEADERS)
-	@mkdir -p build
-	$(CXX) $(CXXFLAGS) $(SAN) -o $@ $<
 
-build/%: tests/%.cpp $(HEADERS)
+build/%_san: tests/%.cpp $(wildcard src/core/*.cpp) $(HEADERS)
 	@mkdir -p build
-	$(CXX) $(CXXFLAGS) -o $@ $<
+	$(CXX) $(CXXFLAGS) $(SAN) -o $@ $< $(wildcard src/core/*.cpp)
+
+build/%: tests/%.cpp $(wildcard src/core/*.cpp) $(HEADERS)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) -o $@ $< $(wildcard src/core/*.cpp)
+
 
 # make test_parser        -> build and run just that test (normal + sanitizer)
 $(TEST_NAMES): %: build/% build/%_san
